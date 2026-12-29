@@ -63,8 +63,8 @@ window.PAPERHWI_DATA = {
       titleEn: 'PBISC-Diffusion: Bulk-to-Single-Cell Generative Modeling',
       titleKo: 'PBISC-Diffusion: Bulk-to-Single-Cell 생성 확산 모델',
       status: 'review',
-      statusEn: 'Under Transfer · Nat Commun',
-      statusKo: '트랜스퍼 진행 · Nat Commun',
+      statusEn: 'Submitted · Science Advances',
+      statusKo: '투고 진행 · Science Advances',
       modalityEn: 'Generative AI · scRNA-seq',
       modalityKo: '생성형 AI · scRNA-seq',
       summaryEn: 'A diffusion-based generative framework that infers single-cell transcriptional profiles from patient bulk RNA-seq cohorts to sharpen disease discrimination and rare-population resolution across COVID-19 and sepsis benchmarks.',
@@ -278,14 +278,14 @@ window.PAPERHWI_DATA = {
       category: 'generative-ai',
       categoryLabelEn: 'Generative AI',
       categoryLabelKo: '생성형 AI',
-      venue: 'Nature Communications (Transfer)',
-      venueMeta: 'Manuscript under transfer decision',
-      statusEn: 'Under Transfer',
-      statusKo: '트랜스퍼 진행',
+      venue: 'Science Advances (Submitted)',
+      venueMeta: 'Manuscript under submission',
+      statusEn: 'Submitted',
+      statusKo: '투고 진행',
       title: 'PBISC-Diffusion: Bulk-to-Single-Cell Generative Diffusion Modeling for Clinical Disease Discrimination',
       authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
-      roleEn: 'Lead Developer',
-      roleKo: '주 개발·연구',
+      roleEn: '1st Author',
+      roleKo: '제1저자',
       links: [
         { labelEn: 'Project page ↗', labelKo: '프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
         { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/PBISC_scRNAseq' }
@@ -311,9 +311,9 @@ window.PAPERHWI_DATA = {
       statusEn: 'In Preparation',
       statusKo: '투고 준비',
       title: 'Axial HOX methylation and focal cranial ALX3 regionalization define positional programs in meningioma, with beyond-dosage anterior ALX3 silencing emerging downstream of 1p-loss progression',
-      authorsHtml: 'Collaborating Neurosurgery & Computational Team (incl. <strong>Jong Hwi Kim</strong>)',
-      roleEn: 'Computational Co-Author',
-      roleKo: '전산 분석 공동저자',
+      authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
+      roleEn: '1st Author',
+      roleKo: '제1저자',
       links: [
         { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/Meningioma_Positional_Programs' }
       ],
@@ -338,9 +338,9 @@ window.PAPERHWI_DATA = {
       statusEn: 'In Preparation',
       statusKo: '투고 준비',
       title: 'Lineage and melanocytic state govern basal GPX4 dependency across IDH-wildtype glioblastoma and melanoma',
-      authorsHtml: 'Collaborating Neurosurgery & Computational Team (incl. <strong>Jong Hwi Kim</strong>)',
-      roleEn: 'Computational Co-Author',
-      roleKo: '전산 분석 공동저자',
+      authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
+      roleEn: '1st Author',
+      roleKo: '제1저자',
       links: [
         { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/BRAF_pigmentation_GPX4_lineage' }
       ],
@@ -366,8 +366,8 @@ window.PAPERHWI_DATA = {
       statusKo: '투고 준비',
       title: 'Four-Organ Transcriptomic and Metabolomic Remodeling Across Bone, Skeletal Muscle, Adipose Tissue, and Liver Under Ovariectomy and Chronic Ethanol Exposure',
       authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
-      roleEn: 'Lead Bioinformatics & Statistical Analysis',
-      roleKo: '주 생물정보·통계 분석',
+      roleEn: '1st Author',
+      roleKo: '제1저자',
       links: [
         { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/OVXE_WholeBone_Muscle_axis' }
       ],
@@ -386,10 +386,10 @@ window.PAPERHWI_DATA = {
     {
       date: 'Dec 2026',
       kind: 'project',
-      kindEn: 'MANUSCRIPT',
-      kindKo: '투고 진행',
-      htmlEn: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell generative diffusion manuscript entered transfer consideration for <em>Nature Communications</em>. Reproducible code is public on <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>.',
-      htmlKo: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell 생성 확산 모델 논문이 <em>Nature Communications</em> 트랜스퍼 절차를 진행 중입니다. 재현 코드는 <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>에 공개되어 있습니다.'
+      kindEn: 'SUBMISSION',
+      kindKo: '논문 투고',
+      htmlEn: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell generative diffusion manuscript was submitted to <em>Science Advances</em> (1st author). Reproducible code is public on <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>.',
+      htmlKo: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell 생성 확산 모델 논문을 <em>Science Advances</em>에 투고했습니다 (제1저자). 재현 코드는 <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>에 공개되어 있습니다.'
     },
     {
       date: 'Nov 17, 2026',

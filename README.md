@@ -8,7 +8,7 @@ Built as a **zero-build static multi-page site** combining the warm-paper + deep
 
 - `/` (`index.html`) — Home: Who I am, interactive 4-pillar research manifold, project/publication snapshot strip, 4 research pillars, recent milestones, and latest notes.
 - `/projects/` — Research Portfolio: 4 signature pillars with interactive HTML5 canvas visualizations (`Pause`/`Resume`) + complete filterable 9-project ledger.
-- `/publications/` — Peer-reviewed articles (2026) and active manuscripts under transfer/preparation, with category filters, live search, and expandable bilingual plain-language summaries.
+- `/publications/` — Peer-reviewed articles (2026) and active 1st-author manuscripts under submission/preparation, with category filters, live search, and expandable bilingual plain-language summaries.
 - `/notes/` — Markdown-powered thoughts & essays archive (`notes/posts/*.md`), individual essay reader (`notes/post.html`), and in-browser Markdown Draft Studio (`notes/write.html`).
 - `/about/` — Researcher profile, research philosophy, education/leadership/grants timeline, and wet-lab + dry-lab toolkit.
 - `/consulting/` — Preserved **MediBioDraft** clinical & omics consulting landing page (Services, Methods, Pricing, FAQ, and Formspree inquiry form).
