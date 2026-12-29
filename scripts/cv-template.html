@@ -6,329 +6,189 @@
   <style>
     @page {
       size: A4;
-      margin: 14mm 15mm 14mm 15mm;
+      margin: 10.5mm 14mm 12.5mm 14mm;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Malgun Gothic", sans-serif;
-      color: #1f2a33;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #111111;
       background: #ffffff;
-      font-size: 9.4pt;
-      line-height: 1.45;
-      word-break: keep-all;
+      font-size: 8.65pt;
+      line-height: 1.29;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: #1c8c7c; text-decoration: none; }
+    a {
+      color: #111111;
+      text-decoration: none;
+    }
+
     .header {
-      border-bottom: 2px solid #0f2942;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
+      text-align: center;
+      margin-bottom: 7px;
     }
     .header h1 {
-      font-size: 20pt;
+      font-size: 19pt;
       font-weight: 700;
-      color: #0f2942;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 3px;
     }
-    .header .sub {
-      font-size: 9.5pt;
-      color: #1c8c7c;
-      font-weight: 600;
-      margin-top: 4px;
+    .header .subtitle {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 2.5px;
     }
-    .header .affil {
-      font-size: 8.8pt;
-      color: #525f6a;
-      margin-top: 2px;
+    .header .contact {
+      font-size: 8.2pt;
+      color: #1f1f1f;
+      line-height: 1.3;
     }
-    .contact {
-      text-align: right;
-      font-size: 8.3pt;
-      color: #4a5560;
-      line-height: 1.55;
-      white-space: nowrap;
-    }
-    .contact strong { color: #0f2942; }
 
     h2 {
-      font-size: 9.5pt;
+      font-size: 9.1pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #0f2942;
-      border-bottom: 1px solid #d5dce2;
-      padding-bottom: 3px;
-      margin: 11px 0 7px;
-    }
-    .summary {
-      font-size: 9pt;
-      color: #34404a;
-      line-height: 1.5;
-      margin-bottom: 4px;
-    }
-    .row {
-      display: grid;
-      grid-template-columns: 98px 1fr;
-      gap: 10px;
-      margin-bottom: 6px;
-      break-inside: avoid;
-    }
-    .period {
-      font-size: 8.2pt;
-      font-weight: 600;
-      color: #1c8c7c;
-      padding-top: 1px;
-    }
-    .entry-title {
-      font-weight: 700;
-      color: #0f2942;
-      font-size: 9.3pt;
-    }
-    .entry-org {
-      font-size: 8.7pt;
-      color: #4a5560;
-    }
-    .entry-desc {
-      font-size: 8.5pt;
-      color: #525f6a;
-      margin-top: 1px;
+      letter-spacing: 0.02em;
+      margin: 7px 0 2.5px;
+      color: #000000;
     }
 
-    ol.pubs {
-      margin-left: 16px;
-    }
-    ol.pubs li {
-      margin-bottom: 5.5px;
-      font-size: 8.7pt;
-      line-height: 1.44;
-      break-inside: avoid;
-    }
-    .pub-tag {
-      display: inline-block;
-      font-size: 7.4pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #166b5f;
-      background: #e6f4f1;
-      padding: 0.5px 5px;
-      margin-right: 4px;
-      vertical-align: 0.5px;
-    }
-    .pub-tag.prep {
-      color: #0f2942;
-      background: #edf1f5;
-    }
-    .pub-tag.sub {
-      color: #a94c19;
-      background: #fcf0e8;
+    p {
+      margin-bottom: 2.5px;
+      text-align: left;
     }
 
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px 16px;
+    .exp-item {
+      margin-bottom: 4.5px;
     }
-    .skill-box {
-      font-size: 8.5pt;
-      line-height: 1.45;
-      break-inside: avoid;
-    }
-    .skill-box strong {
-      display: block;
-      font-size: 8.3pt;
-      color: #0f2942;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .exp-head {
+      font-size: 8.75pt;
       margin-bottom: 1px;
     }
-    .open-box {
-      background: #f6f4ef;
-      border-left: 3px solid #1c8c7c;
-      padding: 7px 10px;
-      font-size: 8.5pt;
-      color: #34404a;
-      line-height: 1.48;
-      break-inside: avoid;
+    .exp-head strong {
+      font-weight: 700;
     }
-    .open-box strong { color: #0f2942; }
-    .footer-note {
-      margin-top: 10px;
-      padding-top: 6px;
-      border-top: 1px solid #e3ded4;
-      display: flex;
-      justify-content: space-between;
-      font-size: 7.8pt;
-      color: #7a8590;
+    .exp-head .org {
+      font-weight: 400;
+      color: #222222;
+    }
+
+    ul.bullets {
+      margin-left: 15px;
+      margin-bottom: 1.5px;
+    }
+    ul.bullets li {
+      margin-bottom: 1.5px;
+      padding-left: 1px;
+    }
+
+    .highlight-item {
+      margin-bottom: 2.5px;
+    }
+    .highlight-item strong {
+      font-weight: 700;
+    }
+
+    .skill-line,
+    .edu-line,
+    .pub-line {
+      margin-bottom: 2px;
+    }
+
+    .pub-line em {
+      font-style: italic;
+    }
+
+    .page-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 8pt;
+      color: #888888;
     }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <div>
-      <h1>Jong-Hwi Kim <span style="font-size:12pt;font-weight:500;color:#66707a;">(김종휘)</span></h1>
-      <div class="sub">Full-Stack Biologist · Wet Lab × Multi-Omics × Generative Bio-AI</div>
-      <div class="affil">Integrated MS/PhD Candidate, School of Biological Sciences, Seoul National University<br>Lab of Development &amp; Disease Modeling (Advisor: Prof. Young-Yun Kong)</div>
-    </div>
+  <header class="header">
+    <h1>JONG-HWI KIM</h1>
+    <div class="subtitle">COMPUTATIONAL BIOLOGY &amp; BIOINFORMATICS | AI MODEL EVALUATION</div>
     <div class="contact">
-      <div><strong>Email:</strong> <a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></div>
-      <div><strong>Web:</strong> <a href="https://paperhwi.github.io/">paperhwi.github.io</a></div>
-      <div><strong>ORCID:</strong> <a href="https://orcid.org/0009-0008-1835-9659">0009-0008-1835-9659</a></div>
-      <div><strong>GitHub:</strong> <a href="https://github.com/paperhwi">github.com/paperhwi</a></div>
-      <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/">jong-hwi-kim</a> · Seoul, KR</div>
+      Seoul, Republic of Korea &bull; <a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a> &bull; <a href="https://paperhwi.github.io/">paperhwi.github.io</a> &bull; <a href="https://github.com/paperhwi">github.com/paperhwi</a> &bull; <a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/">linkedin.com/in/jong-hwi-kim-49a9b9224</a>
     </div>
-  </div>
+  </header>
 
-  <p class="summary">
-    Full-stack biomedical researcher bridging hands-on murine wet-lab stem cell and tissue immunology experiments with clinical biostatistics, single-cell/multi-organ omics, generative diffusion models (Virtual Human Lab), and biology-specific evaluation benchmarks. Founder &amp; Principal Bio Data Analyst of MediBioDraft, Chair of the SNU School of Biological Sciences Graduate Student Council, and Lead Organizer of the SNU Bio Symposium.
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <p>
+    Trained across immunology, developmental biology, and computational omics, I integrate wet-lab grounding with bioinformatics to decipher complex cellular and molecular states across physiological and disease conditions. My computational work sits at the intersection of single-cell transcriptomics, generative biological modeling, and biology-specific AI model evaluation—benchmarking generated single-cell data against real clinical cohorts, auditing statistical assumptions and metrics, and translating complex computational findings into clear, reproducible, evidence-based recommendations.
   </p>
 
-  <h2>Education</h2>
-  <div class="row">
-    <div class="period">2022.09 – Present</div>
-    <div>
-      <div class="entry-title">Integrated MS/PhD Candidate, School of Biological Sciences</div>
-      <div class="entry-org">Seoul National University · Lab of Development &amp; Disease Modeling (Advisor: Prof. Young-Yun Kong)</div>
-      <div class="entry-desc">Murine stem cell &amp; mammary tissue immunology wet-lab research alongside single-cell/multi-organ bioinformatics and generative AI modeling.</div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="period">2016.03 – 2022.08</div>
-    <div>
-      <div class="entry-title">B.S. in Biological Sciences</div>
-      <div class="entry-org">College of Natural Sciences, Seoul National University, Seoul, Republic of Korea</div>
-    </div>
+  <h2>CORE EXPERTISE</h2>
+  <p>
+    Single-cell &amp; spatial RNA-seq &bull; Transcriptomic &amp; multi-omics analysis &bull; Generative biological modeling &bull; Biology-specific AI benchmarking &bull; Differential-expression &amp; survival analysis &bull; Batch integration &amp; confounder auditing &bull; Statistical validation &amp; sensitivity analysis &bull; Reproducible pipelines &bull; Scientific reporting
+  </p>
+
+  <h2>RESEARCH EXPERIENCE</h2>
+
+  <div class="exp-item">
+    <div class="exp-head"><strong>Computational Biology Researcher — PBiSC Project</strong> <span class="org">| Virtual Human Lab</span></div>
+    <ul class="bullets">
+      <li>Developed and evaluated a label-free, bulk-conditioned sparse diffusion model (pretrained on 33.1M PBMCs) for generating single-cell gene-expression profiles, benchmarking against VAE baselines and LoRA adaptation using &ge;5 paired donors per cohort.</li>
+      <li>Analyzed real and generated single-cell transcriptomic datasets across sepsis, COVID-19, systemic lupus erythematosus (SLE), and end-stage kidney disease (ESKD) cohorts, recovering 25/27 rare immune states and doubling severity-linked populations.</li>
+      <li>Designed biology-specific benchmarks comparing generated and observed profiles across expression fidelity, zero-sparsity preservation, differential expression, cell composition, and disease-direction signals (<em>Science Advances</em>, submitted, Co-1st Author).</li>
+    </ul>
   </div>
 
-  <h2>Research Experience &amp; Leadership</h2>
-  <div class="row">
-    <div class="period">2026 – Present</div>
-    <div>
-      <div class="entry-title">Founder &amp; Principal Bio Data Analyst — MediBioDraft</div>
-      <div class="entry-org"><a href="https://paperhwi.github.io/consulting/">paperhwi.github.io/consulting</a></div>
-      <div class="entry-desc">End-to-end clinical biostatistics, spatial/single-cell/bulk RNA-seq pipelines, publication-ready vector figures, reviewer revision defense, and reproducible manuscript consulting for clinicians and academic labs.</div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="period">2026 – Present</div>
-    <div>
-      <div class="entry-title">Chair, Graduate Student Council &amp; Lead Organizer, SNU Bio Symposium</div>
-      <div class="entry-org">School of Biological Sciences, Seoul National University</div>
-      <div class="entry-desc">Representing graduate researchers and directing the 4th (2026) and 5th (2027) annual SNU Bio Symposiums.</div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="period">2024 – 2027</div>
-    <div>
-      <div class="entry-title">Participating Researcher, MSIT Basic Research Programs</div>
-      <div class="entry-org">Seoul National University R&amp;DB Foundation</div>
-      <div class="entry-desc">Systems Aging Research Center (2024–2025) · Sex Hormone-Mediated Muscle Stem Cell Rejuvenation (2024–2025) · Cellular Reprogramming Research Programs (2025–2027).</div>
-    </div>
+  <div class="exp-item">
+    <div class="exp-head"><strong>Clinical Multi-Omics Researcher — Neuro-Oncology Projects</strong> <span class="org">| Asan Medical Center (Collaborative)</span></div>
+    <ul class="bullets">
+      <li>Conducted clinical survival, bulk/single-cell transcriptomic, DNA methylation, and pharmacogenomic analyses across pediatric diffuse high-grade glioma, IDH-wildtype glioblastoma, and meningioma cohorts (<em>Cancers</em> 2026 &amp; <em>Neurochirurgie</em> 2026, published).</li>
+      <li>Integrated public multi-omics cohorts (OpenPedCan, TCGA, DepMap, GEO) with clinical hypotheses co-developed with neurosurgeons, enforcing confounder-audited survival sensitivity models and reproducible GitHub pipelines.</li>
+    </ul>
   </div>
 
-  <h2>Peer-Reviewed Publications</h2>
-  <ol class="pubs">
-    <li>
-      <span class="pub-tag">Published</span>
-      Chung S, <strong>Kim JH</strong>, Cho YH†. Transcriptomic Immune States and Survival in Pediatric Diffuse High-Grade Gliomas. <em>Cancers</em> 2026; 18(22): 3680. (2nd Author)
-      <a href="https://doi.org/10.3390/cancers18223680">doi:10.3390/cancers18223680</a> · <a href="https://github.com/paperhwi/pediatric_glioma_immuneprofiling">GitHub</a>
-    </li>
-    <li>
-      <span class="pub-tag">Published</span>
-      Chung S*, Lee S*, <strong>Kim JH</strong>, Kim JH, Hong SH, Hong CK, Kim YH, Song SW, Chong S, Cho YH†. ZIC3 expression identifies a developmental transcriptional axis in IDH-wildtype glioblastoma. <em>Neurochirurgie</em> 2026; 101864. PMID: 42562067. (2nd Author)
-      <a href="https://doi.org/10.1016/j.neuchi.2026.101864">doi:10.1016/j.neuchi.2026.101864</a>
-    </li>
-  </ol>
-
-  <h2>Manuscripts Under Submission &amp; In Preparation</h2>
-  <ol class="pubs">
-    <li>
-      <span class="pub-tag sub">Submitted</span>
-      Lee SJ*, <strong>Kim JH*</strong>, Yang S, Lee G, Hur K, Lee LE†, Song JJ†. PBiSC: a diffusion model for label-free generation of single-cell profiles from bulk blood RNA-seq. Submitted to <em>Science Advances</em>. (Co-1st Author · Virtual Human Lab) · <a href="https://github.com/paperhwi/PBISC_scRNAseq">GitHub</a>
-    </li>
-    <li>
-      <span class="pub-tag prep">1st Author</span>
-      <strong>Kim JH</strong>, Chung S, Cho YH†. Axial HOX methylation and focal cranial ALX3 regionalization define positional programs in meningioma, with beyond-dosage anterior ALX3 silencing emerging downstream of 1p-loss progression. Target: <em>J. Neuro-Oncology</em>. · <a href="https://github.com/paperhwi/Meningioma_Positional_Programs">GitHub</a>
-    </li>
-    <li>
-      <span class="pub-tag prep">1st Author</span>
-      <strong>Kim JH</strong>, Chung S, Cho YH†. Lineage and melanocytic state govern basal GPX4 dependency across IDH-wildtype glioblastoma and melanoma. Target: <em>Cancers</em>. · <a href="https://github.com/paperhwi/BRAF_pigmentation_GPX4_lineage">GitHub</a>
-    </li>
-    <li>
-      <span class="pub-tag prep">1st Author</span>
-      <strong>Kim JH</strong> et al. Four-Organ Transcriptomic and Metabolomic Remodeling Across Bone, Skeletal Muscle, Adipose Tissue, and Liver Under Ovariectomy and Chronic Ethanol Exposure. Target: <em>J. Cachexia Sarcopenia Muscle</em>. · <a href="https://github.com/paperhwi/OVXE_WholeBone_Muscle_axis">GitHub</a>
-    </li>
-    <li>
-      <span class="pub-tag prep">2nd Author</span>
-      Song IW, <strong>Kim JH</strong>, Woo HY, Yoo K, Kim JH, Kong YY†. Lobulo-alveologenesis requires focal fusion with haematopoietic stem cells. Target: <em>Developmental Cell</em>.
-    </li>
-    <li>
-      <span class="pub-tag prep">2nd Author</span>
-      Jin S*, Kim G*, Jin S*, <strong>Kim J</strong>, Kim JH†, Jeong Y†. Lysosomal fate is governed by the rate of oxidative damage relative to membrane repair. Target: <em>Nature Chemical Biology</em>.
-    </li>
-  </ol>
-
-  <h2>Fellowships &amp; Honors</h2>
-  <div class="row">
-    <div class="period">2025 – Present</div>
-    <div><span class="entry-title">Woosan Scholarship Foundation Doctoral Fellow</span> <span class="entry-org">— Woosan Scholarship Foundation (우산육영회 박사과정 장학생)</span></div>
-  </div>
-  <div class="row">
-    <div class="period">2025</div>
-    <div><span class="entry-title">SK Park Mahn-Hoon Scholarship Fellow</span> <span class="entry-org">— SK Park Mahn-Hoon Scholarship (SK 박만훈 장학생)</span></div>
-  </div>
-  <div class="row">
-    <div class="period">2025</div>
-    <div><span class="entry-title">Excellent Poster Presentation Award</span> <span class="entry-org">— 3rd SNU Bio Symposium, School of Biological Sciences, SNU</span></div>
-  </div>
-  <div class="row">
-    <div class="period">2023 – 2024</div>
-    <div><span class="entry-title">Woosan Scholarship Foundation Master's Fellow</span> <span class="entry-org">— Woosan Scholarship Foundation (우산육영회 석사과정 장학생)</span></div>
+  <div class="exp-item">
+    <div class="exp-head"><strong>Graduate Researcher (Wet &amp; Dry Lab) &amp; Principal Analyst</strong> <span class="org">| Seoul National University &middot; MediBioDraft</span></div>
+    <ul class="bullets">
+      <li>Lead murine stem cell and tissue immunology wet-lab experiments alongside BD Rhapsody scRNA-seq, paired multiome neural dynamics, and four-organ 2&times;2 factorial RNA-seq/metabolomics auditing; founder of MediBioDraft clinical &amp; omics consulting platform.</li>
+    </ul>
   </div>
 
-  <h2>Technical &amp; Research Toolkit</h2>
-  <div class="skills-grid">
-    <div class="skill-box">
-      <strong>Wet Lab (Murine &amp; Primary Cell Systems)</strong>
-      Murine models, primary cell isolation &amp; co-culture, organoids, lentiviral transduction, multiparameter FACS, spinning-disk confocal imaging, qPCR
-    </div>
-    <div class="skill-box">
-      <strong>Single-Cell, Spatial &amp; Multi-Omics</strong>
-      Seurat v5, Scanpy/scverse, scvi-tools, Harmony, BD Rhapsody, 10x Multiome (RNA+ATAC), Squidpy, CellChat, nf-core/rnaseq, DESeq2/edgeR/limma-voom, DNA methylation, targeted metabolomics
-    </div>
-    <div class="skill-box">
-      <strong>Generative AI, ML &amp; Biology Benchmarks</strong>
-      PyTorch, conditional sparse diffusion, LoRA, Neural SDE, biology-specific evaluation harnesses, SHAP, survival &amp; clinical biostatistics (survival, rms, brms)
-    </div>
-    <div class="skill-box">
-      <strong>Engineering &amp; Reproducibility</strong>
-      Python, R, Bash, Nextflow, Git, Docker, conda/uv, Jupyter, Quarto, MCP &amp; AI-agent–assisted code auditing
-    </div>
-  </div>
+  <h2>SELECTED PROJECT HIGHLIGHTS</h2>
+  <p class="highlight-item">
+    <strong>Biology-specific AI single-cell benchmarking</strong> — Evaluated generated transcriptomes against real reference cohorts across expression fidelity, rare-state recovery, OOD generalization, and disease-associated directional signals.
+  </p>
+  <p class="highlight-item">
+    <strong>Patient-level confounder &amp; metric validation</strong> — Reconciled biological-replicate units versus cell-level pseudoreplication, audited survival sensitivity across autopsy/library confounders (HR 0.62 &rarr; 0.76), and separated verified findings from exploratory hypotheses.
+  </p>
+  <p class="highlight-item">
+    <strong>Cross-cohort analysis &amp; technical communication</strong> — Delivered reproducible codebases, analytical QA checklists, and technical reports clarifying model behavior, dataset limits, statistical choices, and interpretation boundaries.
+  </p>
 
-  <h2>Selected Open-Source Repositories</h2>
-  <ol class="pubs">
-    <li><strong>PBISC_scRNAseq</strong> — Label-free bulk-to-single-cell sparse diffusion reproducibility code (<a href="https://github.com/paperhwi/PBISC_scRNAseq">github.com/paperhwi/PBISC_scRNAseq</a>)</li>
-    <li><strong>pediatric_glioma_immuneprofiling</strong> — Pediatric diffuse HGG immune-state &amp; survival sensitivity pipeline, <em>Cancers</em> 2026 (<a href="https://github.com/paperhwi/pediatric_glioma_immuneprofiling">github.com/paperhwi/pediatric_glioma_immuneprofiling</a>)</li>
-    <li><strong>Meningioma_Positional_Programs</strong> — Multi-omics HOX methylation &amp; cranial ALX3 positional program analysis (<a href="https://github.com/paperhwi/Meningioma_Positional_Programs">github.com/paperhwi/Meningioma_Positional_Programs</a>)</li>
-    <li><strong>BRAF_pigmentation_GPX4_lineage</strong> — Cross-lineage pharmacogenomic analysis of basal GPX4 dependency (<a href="https://github.com/paperhwi/BRAF_pigmentation_GPX4_lineage">github.com/paperhwi/BRAF_pigmentation_GPX4_lineage</a>)</li>
-    <li><strong>OVXE_WholeBone_Muscle_axis</strong> — Four-organ 2×2 factorial transcriptomic &amp; targeted metabolomic auditing pipeline (<a href="https://github.com/paperhwi/OVXE_WholeBone_Muscle_axis">github.com/paperhwi/OVXE_WholeBone_Muscle_axis</a>)</li>
-  </ol>
+  <h2>TECHNICAL SKILLS</h2>
+  <p class="skill-line"><strong>Programming &amp; Workflow:</strong> Python, R, Bash, Linux, Git, Docker, conda/uv, Nextflow, Bioconductor, Quarto/Jupyter, MCP/AI-agent code auditing</p>
+  <p class="skill-line"><strong>Single-Cell &amp; Omics:</strong> AnnData/H5AD, Scanpy/scverse, Seurat v5, scvi-tools, Squidpy, Harmony, nf-core/rnaseq, DESeq2, edgeR, limma-voom, BLAST</p>
+  <p class="skill-line"><strong>Statistics, ML &amp; Wet Lab:</strong> Survival analysis (Cox PH, competing risks), sensitivity auditing, PyTorch, diffusion/LoRA, SHAP; murine models, FACS, confocal, qPCR</p>
 
-  <h2>Open Research Collaborations</h2>
-  <div class="open-box">
-    Actively seeking academic collaborators across four areas: <strong>(1) Clinical Multi-Omics &amp; Neuro-Oncology</strong>, <strong>(2) Generative Virtual Cell &amp; Perturbation Modeling</strong>, <strong>(3) Biology-Specific AI/Omics Benchmarks &amp; Evaluation Toolkits</strong>, and <strong>(4) Small-n Statistical Auditing &amp; Open Reanalysis</strong>. Inquiries: <a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a> · <a href="https://paperhwi.github.io/about/#collaborate">paperhwi.github.io/about/#collaborate</a>
-  </div>
+  <h2>EDUCATION &amp; HONORS</h2>
+  <p class="edu-line"><strong>MS-PhD Integrated Course, School of Biological Sciences</strong>, Seoul National University, 2022.09 – Present (Expected 2027) &bull; Lab of Development &amp; Disease Modeling</p>
+  <p class="edu-line"><strong>B.S., School of Biological Sciences</strong>, Seoul National University, 2016.03 – 2022.08 (Mandatory military service: 2018–2020)</p>
+  <p class="edu-line"><strong>Honors &amp; Leadership:</strong> Woosan Doctoral Fellow (2025–) &bull; SK Park Mahn-Hoon Fellow (2025) &bull; Best Poster Award (2025) &bull; Chair, SNU Bio Grad Council &amp; Lead Organizer, SNU Bio Symposium (2026–2027)</p>
 
-  <div class="footer-note">
-    <span>* Co-first author · † Corresponding author</span>
-    <span>Updated December 2026 · https://paperhwi.github.io</span>
-  </div>
+  <h2>PUBLICATIONS &amp; MANUSCRIPTS</h2>
+  <p class="pub-line">Chung S, <strong>Kim JH</strong>, Cho YH&dagger;. Transcriptomic Immune States and Survival in Pediatric Diffuse High-Grade Gliomas. <em>Cancers</em>, 2026; 18(22): 3680. <a href="https://doi.org/10.3390/cancers18223680">(Published)</a></p>
+  <p class="pub-line">Chung S*, Lee S*, <strong>Kim JH</strong>, et al. ZIC3 Expression Identifies a Developmental Transcriptional Axis in IDH-Wildtype Glioblastoma. <em>Neurochirurgie</em>, 2026; 101864 (PMID: 42562067). <a href="https://doi.org/10.1016/j.neuchi.2026.101864">(Published)</a></p>
+  <p class="pub-line">Lee SJ*, <strong>Kim JH*</strong>, et al. PBiSC: A Diffusion Model for Label-Free Generation of Single-Cell Profiles from Bulk Blood RNA-seq. <em>Science Advances</em>, 2026 (Submitted, Co-1st Author) &bull; 5 additional 1st/2nd-author manuscripts in prep (<em>J. Neuro-Oncol.</em>, <em>Cancers</em>, <em>JCSM</em>, <em>Dev. Cell</em>, <em>Nat. Chem. Biol.</em>).</p>
+
+  <h2>LANGUAGES</h2>
+  <p>Korean: Native &bull; English: Native</p>
+
+  <div class="page-footer">Jong-Hwi Kim | Computational Biology &amp; Bioinformatics</div>
 
 </body>
 </html>
