@@ -1,43 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Jong-Hwi Kim — Research Notes &amp; Thoughts</title>
+    <title>김종휘 (Jong-Hwi Kim) — Research Notes &amp; MediBioDraft</title>
     <link>https://paperhwi.github.io/notes/</link>
     <atom:link href="https://paperhwi.github.io/notes/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Working notes and essays on wet-lab biology, multi-omics statistics, and AI agents by Jong-Hwi Kim (Seoul National University).</description>
-    <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 03:37:48 GMT</lastBuildDate>
+    <description>생물학, 임상 생물통계, 단일세포·멀티오믹스, 생성형 바이오 AI에 관한 연구 노트 — 김종휘 (서울대학교 생명과학부 · MediBioDraft).</description>
+    <language>ko</language>
+    <lastBuildDate>Tue, 29 Dec 2026 05:41:21 GMT</lastBuildDate>
     <item>
-      <title>Why an Adjusted HR of 0.62 Attenuated to 0.76 in 343 Pediatric High-Grade Gliomas</title>
-      <link>https://paperhwi.github.io/notes/post.html?slug=pediatric-hgg-hr-confounding</link>
-      <guid isPermaLink="true">https://paperhwi.github.io/notes/post.html?slug=pediatric-hgg-hr-confounding</guid>
+      <title>소아 뇌종양 343례 생존분석에서 HR 0.62가 0.76으로 바뀐 이유 (Why an Adjusted HR of 0.62 Attenuated to 0.76 in 343 Pediatric High-Grade Gliomas)</title>
+      <link>https://paperhwi.github.io/notes/pediatric-hgg-hr-confounding/</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/pediatric-hgg-hr-confounding/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
       <category>Statistical Rigor</category>
-      <description>Behind our published Cancers (2026) study: why transcriptomic immune states remained biologically robust while the survival hazard ratio attenuated from 0.62 to 0.76 after accounting for autopsy specimens and RNA-library preparation.</description>
+      <description>출판된 Cancers(2026) 논문의 생존분석 비하인드: 생물학적 면역 상태는 견고했지만, 부검 검체와 RNA 라이브러리를 보정하자 예후 신호가 약화된 과정과 민감도 감사의 원칙을 정리했습니다.</description>
     </item>
     <item>
-      <title>Why I Work Across Both the Wet Bench and the Terminal</title>
-      <link>https://paperhwi.github.io/notes/post.html?slug=wet-and-dry-biology</link>
-      <guid isPermaLink="true">https://paperhwi.github.io/notes/post.html?slug=wet-and-dry-biology</guid>
+      <title>외주 Bulk RNA-seq 결과, 왜 TPM으로 DEG를 검정하면 안 되는가 (Why Bulk RNA-seq Differential Expression Starts with Raw Counts, Not TPM)</title>
+      <link>https://paperhwi.github.io/notes/bulk-rnaseq-raw-count-vs-tpm/</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/bulk-rnaseq-raw-count-vs-tpm/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Bioinformatics</category>
+      <description>시퀀싱 업체에서 받은 TPM·FPKM 표로 바로 t-test를 돌리면 생기는 통계적 오류와, DESeq2·edgeR 기반으로 논문 투고 수준의 재분석을 수행하는 실무 체크리스트를 정리했습니다.</description>
+    </item>
+    <item>
+      <title>실험대와 터미널을 함께 오가는 이유 (Why I Work Across Both the Wet Bench and the Terminal)</title>
+      <link>https://paperhwi.github.io/notes/wet-and-dry-biology/</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/wet-and-dry-biology/</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
       <category>Essay</category>
-      <description>How hands-on experience with tissue dissociation, sorting, and primary culture exposes hidden assumptions in single-cell and multi-omics pipelines.</description>
+      <description>직접 조직을 해리하고 세포를 정렬해 본 경험이 어떻게 단일세포 분석과 통계 모델링의 잘못된 가정을 걸러내는지 정리한 기록입니다.</description>
     </item>
     <item>
-      <title>Statistical Discipline in Small-n Omics: Replicates Are Not Cells</title>
-      <link>https://paperhwi.github.io/notes/post.html?slug=small-n-omics-discipline</link>
-      <guid isPermaLink="true">https://paperhwi.github.io/notes/post.html?slug=small-n-omics-discipline</guid>
+      <title>임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정 (Five Survival Analysis Traps Peer Reviewers Catch Immediately)</title>
+      <link>https://paperhwi.github.io/notes/clinical-survival-analysis-reviewer-traps/</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/clinical-survival-analysis-reviewer-traps/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Statistical Rigor</category>
+      <description>Kaplan-Meier 곡선, Cox 비례위험 가정, 최적 컷오프 이분화, 경쟁위험(Competing Risk), 그리고 기술적 교란변수까지 임상·바이오마커 생존분석 논문의 핵심 방어 포인트를 정리했습니다.</description>
+    </item>
+    <item>
+      <title>오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트 (15 Pre-Submission Audit Checks to Defend Clinical &amp; Omics Manuscripts)</title>
+      <link>https://paperhwi.github.io/notes/omics-reviewer-defense-15-checks/</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/omics-reviewer-defense-15-checks/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Research Notes</category>
+      <description>표본 수 산정, 다중검정, 배치 교락, 외부 검증, 본문-표 수치 일치까지 실제 리뷰어 코멘트에서 반복되는 15개 크리틱과 투고 전 방어 전략을 요약했습니다.</description>
+    </item>
+    <item>
+      <title>소표본 오믹스에서의 통계적 규율: 세포 수는 표본 수가 아니다 (Statistical Discipline in Small-n Omics: Replicates Are Not Cells)</title>
+      <link>https://paperhwi.github.io/notes/small-n-omics-discipline/</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/small-n-omics-discipline/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
       <category>Statistical Rigor</category>
-      <description>Five recurring statistical pitfalls in small-n single-cell and multi-organ omics — and the concrete auditing checklist I enforce before drafting any claim.</description>
+      <description>단일세포 및 다장기 소표본 오믹스 분석에서 반복해서 마주치는 5가지 통계적 함정과, 이를 피하기 위한 감사 체크리스트를 정리했습니다.</description>
     </item>
     <item>
-      <title>AI Agents in Biomedical Research: Accelerating Pipelines Without Outsourcing Judgment</title>
-      <link>https://paperhwi.github.io/notes/post.html?slug=ai-agents-in-biology</link>
-      <guid isPermaLink="true">https://paperhwi.github.io/notes/post.html?slug=ai-agents-in-biology</guid>
+      <title>바이오 연구에서의 AI 에이전트: 파이프라인은 가속하되 판단은 위임하지 않기 (AI Agents in Biomedical Research: Accelerating Pipelines Without Outsourcing Judgment)</title>
+      <link>https://paperhwi.github.io/notes/ai-agents-in-biology/</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/ai-agents-in-biology/</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <category>Biology × AI</category>
-      <description>How coding agents and MCP-connected biomedical databases reshape day-to-day bioinformatics — and where human scientific judgment must stay strictly in the loop.</description>
+      <description>코딩 에이전트와 생의학 DB 연동(MCP)이 연구 워크플로우를 어떻게 바꾸고 있으며, 인간 연구자가 끝까지 붙잡아야 할 검증 원칙은 무엇인지 정리했습니다.</description>
     </item>
   </channel>
 </rss>

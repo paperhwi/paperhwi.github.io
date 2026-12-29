@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="직접 조직을 해리하고 세포를 정렬해 본 경험이 어떻게 단일세포 분석과 통계 모델링의 잘못된 가정을 걸러내는지 정리한 기록입니다.">
+  <meta name="author" content="Jong-Hwi Kim">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jong-Hwi Kim | paperhwi">
+  <meta property="og:url" content="https://paperhwi.github.io/notes/wet-and-dry-biology/">
+  <meta property="og:title" content="실험대와 터미널을 함께 오가는 이유 | 김종휘 (Jong-Hwi Kim)">
+  <meta property="og:description" content="직접 조직을 해리하고 세포를 정렬해 본 경험이 어떻게 단일세포 분석과 통계 모델링의 잘못된 가정을 걸러내는지 정리한 기록입니다.">
+  <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why I Work Across Both the Wet Bench and the Terminal | Jong-Hwi Kim">
+  <meta name="twitter:description" content="How hands-on experience with tissue dissociation, sorting, and primary culture exposes hidden assumptions in single-cell and multi-omics pipelines.">
+  <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <link rel="canonical" href="https://paperhwi.github.io/notes/wet-and-dry-biology/">
+  <link rel="alternate" type="application/rss+xml" title="Jong-Hwi Kim — Notes RSS" href="https://paperhwi.github.io/notes/feed.xml">
+  <title data-title-en="Why I Work Across Both the Wet Bench and the Terminal | Jong-Hwi Kim">실험대와 터미널을 함께 오가는 이유 | 김종휘 (Jong-Hwi Kim)</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "실험대와 터미널을 함께 오가는 이유",
+  "alternativeHeadline": "Why I Work Across Both the Wet Bench and the Terminal",
+  "description": "직접 조직을 해리하고 세포를 정렬해 본 경험이 어떻게 단일세포 분석과 통계 모델링의 잘못된 가정을 걸러내는지 정리한 기록입니다.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "url": "https://paperhwi.github.io/notes/wet-and-dry-biology/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://paperhwi.github.io/notes/wet-and-dry-biology/"
+  },
+  "image": "https://paperhwi.github.io/assets/img/og-card.png",
+  "keywords": "Wet-Dry, Single-Cell, Research Craft",
+  "author": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "alternateName": "김종휘",
+    "url": "https://paperhwi.github.io/",
+    "sameAs": "https://orcid.org/0009-0008-1835-9659"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "url": "https://paperhwi.github.io/"
+  }
+}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../projects/" data-en="Projects">Projects</a>
+      <a href="../../publications/" data-en="Publications">Publications</a>
+      <a href="../" class="active" data-en="Notes">Notes</a>
+      <a href="../../about/" data-en="About">About</a>
+      <a href="../../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <a href="../" class="article-back" data-en="← Back to all notes">← 전체 노트 목록으로</a>
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="cat">Essay</span>
+            <span>·</span><span>2026-12-28</span>
+            <span>·</span><span data-en="2 min read">2분 읽기</span>
+          </div>
+          <h1 data-en="Why I Work Across Both the Wet Bench and the Terminal">실험대와 터미널을 함께 오가는 이유</h1>
+          <p class="article-summary" data-en="How hands-on experience with tissue dissociation, sorting, and primary culture exposes hidden assumptions in single-cell and multi-omics pipelines.">직접 조직을 해리하고 세포를 정렬해 본 경험이 어떻게 단일세포 분석과 통계 모델링의 잘못된 가정을 걸러내는지 정리한 기록입니다.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;"><span class="badge">Wet-Dry</span><span class="badge">Single-Cell</span><span class="badge">Research Craft</span></div>
+        </header>
+
+        <div class="md-body" id="post-body-ko">
+<p>생물정보학 파이프라인이 점점 정교해질수록, 데이터 매트릭스만 들여다보며 결론을 내리려는 유혹도 커집니다. <code>.h5ad</code>나 count matrix는 깔끔한 행렬처럼 보이지만, 그 숫자 하나하나의 뒤에는 효소 처리 시간, 세포 생존율, 정렬 게이팅, 라이브러리 포화도 같은 물리적 현실이 숨어 있습니다.</p>
+<h2 id="행렬-밖에서-시작되는-생물학적-신호와-노이즈">행렬 밖에서 시작되는 생물학적 신호와 노이즈</h2>
+<p>직접 마우스 조직을 해리하고 유세포 분석기(FACS) 앞에서 게이팅을 잡아 본 연구자라면, 데이터 속의 이상한 클러스터나 발현 차이를 볼 때 가장 먼저 떠오르는 질문이 달라집니다.</p>
+<ul><li>이 발현 차이는 정말 생물학적 상태 변화인가, 아니면 효소 해리 스트레스와 ambient RNA가 만든 흔적인가?</li><li>서로 다른 날짜에 제작된 단일 라이브러리(n = 1/group)의 차이를 조건 효과라고 부를 수 있는가?</li><li>FACS에서 보이지 않던 표면 단백질 신호가 mRNA와 어긋날 때, 전사 단계 문제인지 번역 이후·시료 처리 단계 문제인지 어떻게 가를 것인가?</li></ul>
+<blockquote><p>계산 모델은 데이터 안에 존재하는 패턴을 놀랍도록 잘 찾아냅니다. 그러나 그 패턴이 <strong>생물학인지, 실험 아티팩트인지</strong>를 구분하는 감각은 대개 실험대 위에서 길러집니다.</p></blockquote>
+<h2 id="반대로-계산이-실험-설계를-바꾸는-순간">반대로, 계산이 실험 설계를 바꾸는 순간</h2>
+<p>물론 일방통행은 아닙니다. 전산 분석과 통계적 사고를 깊게 파고들면, 다음 주에 수행할 wet-lab 실험의 설계 자체가 바뀝니다.</p>
+<ol><li><strong>교란변수 분리(Confounder control)</strong>: 배치와 조건이 겹치지 않도록 시료 처리 순서를 먼저 설계합니다.</li><li><strong>정량 동적 범위 확인</strong>: qPCR 곡선이나 ELISA/LC-MS 농도가 정량 한계(<code>LLOQ</code>–<code>ULOQ</code>) 안에 들어오는지 미리 점검합니다.</li><li><strong>판별 가능한 대조군 설계</strong>: 단순히 &quot;차이가 나는가&quot;보다 두 경쟁 가설을 한 번에 갈라낼 수 있는 positive/negative control을 우선 배치합니다.</li></ol>
+<h2 id="이-공간에-남기고-싶은-기록들">이 공간에 남기고 싶은 기록들</h2>
+<p>앞으로 이곳 <code>Notes</code>에는 논문의 정제된 문장 뒤에 남아 있는 고민들 — 실험과 계산 사이에서 마주친 함정, 새로 읽은 바이오 AI 논문과 벤치마크에 대한 단상, 통계적 해석의 경계선에 관한 메모를 꾸준히 정리해 두려 합니다.</p>
+        </div>
+        <div class="md-body" id="post-body-en" hidden>
+<p>As bioinformatics pipelines grow more automated, it becomes tempting to treat an <code>.h5ad</code> object or a count matrix as a self-contained reality. Yet behind every tidy matrix lies physical biology: enzymatic digestion timing, cell viability, FACS gating boundaries, and library saturation.</p>
+<h2 id="where-biological-signal-meets-experimental-artifact">Where Biological Signal Meets Experimental Artifact</h2>
+<p>Once you have dissociated primary murine tissue by hand and sat in front of a cell sorter, you ask a different set of first questions whenever a dramatic cluster or fold-change appears on screen:</p>
+<ul><li>Is this transcriptional shift genuine biology, or an imprint of dissociation stress and ambient RNA?</li><li>Are condition and batch completely confounded (<code>n = 1</code> library per group), making cell-level p-values purely descriptive?</li><li>When surface protein readouts diverge from mRNA abundance, did the divergence happen at transcription, splicing, post-translational trafficking, or sample handling?</li></ul>
+<blockquote><p>Computational models are remarkably good at finding structure in numbers. Knowing whether that structure reflects <strong>biology or an experimental artifact</strong> is a discipline forged at the bench.</p></blockquote>
+<h2 id="how-computation-reshapes-wet-lab-design">How Computation Reshapes Wet-Lab Design</h2>
+<p>The traffic runs both ways. Working deeply in statistics and generative modeling changes how I design next week's bench experiment:</p>
+<ol><li><strong>Breaking confounders upstream</strong>: structuring sample processing so technical batches do not collapse onto biological groups.</li><li><strong>Respecting dynamic range</strong>: checking <code>LLOQ</code>–<code>ULOQ</code> bounds and curve saturation before treating fold-changes as quantitative.</li><li><strong>Designing discriminating controls</strong>: prioritizing perturbations and rescue controls that cleanly separate competing mechanisms rather than merely confirming correlation.</li></ol>
+<h2 id="what-this-notebook-is-for">What This Notebook Is For</h2>
+<p>This <code>Notes</code> section is my working space for thoughts that rarely fit inside the formal prose of a manuscript — pitfalls encountered between wet and dry workflows, critical notes on biomedical AI benchmarks, and reflections on statistical honesty in modern omics.</p>
+        </div>
+
+        <aside class="note-cta-box" aria-label="Collaboration and consulting">
+          <div class="note-cta-kicker" data-en="COLLABORATE · CONSULT">협업 · 분석 컨설팅</div>
+          <h3 data-en="Need a second pair of eyes on your data or looking to collaborate?">비슷한 데이터 분석이 막히셨거나, 공동연구를 논의하고 싶으신가요?</h3>
+          <p data-en="I partner with clinicians, wet-lab PIs, and computational researchers through academic collaborations or structured MediBioDraft consulting (free 1–2 business day initial data review).">임상의·웻랩 연구실·전산 연구자와 학술 공동연구 및 MediBioDraft 분석 컨설팅(1–2 영업일 무료 사전 검토)으로 함께 일합니다.</p>
+          <div class="note-cta-actions">
+            <a href="../../consulting/#contact" class="btn btn-primary btn-sm"><span data-en="Request free data review">무료 데이터 검토 신청</span><span class="arr">→</span></a>
+            <a href="../../consulting/checklist/" class="btn btn-ghost btn-sm" data-en="Reviewer defense checklist">리뷰어 방어 체크리스트</a>
+            <a href="../../about/#collaborate" class="inline-action secondary" data-en="Academic collaboration →">학술 공동연구 안내 →</a>
+          </div>
+        </aside>
+
+        <div id="share-bar" style="margin-top:36px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0.06em;" data-en="SHARE THIS NOTE">이 글 공유하기</span>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="inline-action" id="btn-copy-url" data-en="Copy link">링크 복사</button>
+            <a class="inline-action secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fwet-and-dry-biology%2F" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="inline-action secondary" href="https://twitter.com/intent/tweet?text=%EC%8B%A4%ED%97%98%EB%8C%80%EC%99%80%20%ED%84%B0%EB%AF%B8%EB%84%90%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EC%98%A4%EA%B0%80%EB%8A%94%20%EC%9D%B4%EC%9C%A0%20%E2%80%94%20Jong-Hwi%20Kim&amp;url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fwet-and-dry-biology%2F" target="_blank" rel="noopener">X / Twitter ↗</a>
+            <a class="inline-action secondary" href="../feed.xml" target="_blank" rel="noopener">RSS ↗</a>
+          </div>
+        </div>
+
+        <nav id="post-nav" style="margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <a class="inline-action" href="../bulk-rnaseq-raw-count-vs-tpm/" data-en="← Why Bulk RNA-seq Differential Expression Starts with Raw Counts, Not TPM">← 외주 Bulk RNA-seq 결과, 왜 TPM으로 DEG를 검정하면 안 되는가</a>
+          <a class="inline-action" href="../clinical-survival-analysis-reviewer-traps/" data-en="Five Survival Analysis Traps Peer Reviewers Catch Immediately →">임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정 →</a>
+        </nav>
+      </article>
+
+      <aside class="toc-box" id="toc-box" aria-label="Table of contents">
+        <h4 data-en="On this page">목차</h4>
+        <div id="toc-links-ko"><a href="#행렬-밖에서-시작되는-생물학적-신호와-노이즈" class="toc-h2">행렬 밖에서 시작되는 생물학적 신호와 노이즈</a><a href="#반대로-계산이-실험-설계를-바꾸는-순간" class="toc-h2">반대로, 계산이 실험 설계를 바꾸는 순간</a><a href="#이-공간에-남기고-싶은-기록들" class="toc-h2">이 공간에 남기고 싶은 기록들</a></div>
+        <div id="toc-links-en" hidden><a href="#where-biological-signal-meets-experimental-artifact" class="toc-h2">Where Biological Signal Meets Experimental Artifact</a><a href="#how-computation-reshapes-wet-lab-design" class="toc-h2">How Computation Reshapes Wet-Lab Design</a><a href="#what-this-notebook-is-for" class="toc-h2">What This Notebook Is For</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="../../projects/" data-en="Projects (11)">프로젝트 (11)</a></li>
+          <li><a href="../../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="../" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="../../consulting/checklist/" data-en="Reviewer Checklist">리뷰어 방어 체크리스트</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../../about/#collaborate" data-en="Open Collaborations">열린 공동연구</a></li>
+          <li><a href="../../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Jong Hwi Kim</span>
+      <span>Self driven researcher in the post singularity era</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+<script>
+(function () {
+  function syncPostLang(lang) {
+    var en = lang === 'en';
+    var koBody = document.getElementById('post-body-ko');
+    var enBody = document.getElementById('post-body-en');
+    var koToc = document.getElementById('toc-links-ko');
+    var enToc = document.getElementById('toc-links-en');
+    if (koBody) koBody.hidden = en;
+    if (enBody) enBody.hidden = !en;
+    if (koToc) koToc.hidden = en;
+    if (enToc) enToc.hidden = !en;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncPostLang(window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko');
+    var copyBtn = document.getElementById('btn-copy-url');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var urlToCopy = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToCopy).then(function () {
+            var old = copyBtn.textContent;
+            copyBtn.textContent = window.PAPERHWI_LANG === 'en' ? 'Copied!' : '복사 완료!';
+            setTimeout(function () { copyBtn.textContent = old; }, 1600);
+          });
+        }
+      });
+    }
+  });
+  window.addEventListener('paperhwi:langchange', function (e) {
+    syncPostLang(e.detail.lang);
+  });
+})();
+</script>
+</body>
+</html>

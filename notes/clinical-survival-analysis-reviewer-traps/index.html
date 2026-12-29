@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kaplan-Meier 곡선, Cox 비례위험 가정, 최적 컷오프 이분화, 경쟁위험(Competing Risk), 그리고 기술적 교란변수까지 임상·바이오마커 생존분석 논문의 핵심 방어 포인트를 정리했습니다.">
+  <meta name="author" content="Jong-Hwi Kim">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jong-Hwi Kim | paperhwi">
+  <meta property="og:url" content="https://paperhwi.github.io/notes/clinical-survival-analysis-reviewer-traps/">
+  <meta property="og:title" content="임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정 | 김종휘 (Jong-Hwi Kim)">
+  <meta property="og:description" content="Kaplan-Meier 곡선, Cox 비례위험 가정, 최적 컷오프 이분화, 경쟁위험(Competing Risk), 그리고 기술적 교란변수까지 임상·바이오마커 생존분석 논문의 핵심 방어 포인트를 정리했습니다.">
+  <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Five Survival Analysis Traps Peer Reviewers Catch Immediately | Jong-Hwi Kim">
+  <meta name="twitter:description" content="From minimum-p cutoff dichotomization and unchecked Cox proportional-hazards assumptions to competing risks and specimen confounders — five recurring pitfalls in clinical survival manuscripts.">
+  <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <link rel="canonical" href="https://paperhwi.github.io/notes/clinical-survival-analysis-reviewer-traps/">
+  <link rel="alternate" type="application/rss+xml" title="Jong-Hwi Kim — Notes RSS" href="https://paperhwi.github.io/notes/feed.xml">
+  <title data-title-en="Five Survival Analysis Traps Peer Reviewers Catch Immediately | Jong-Hwi Kim">임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정 | 김종휘 (Jong-Hwi Kim)</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정",
+  "alternativeHeadline": "Five Survival Analysis Traps Peer Reviewers Catch Immediately",
+  "description": "Kaplan-Meier 곡선, Cox 비례위험 가정, 최적 컷오프 이분화, 경쟁위험(Competing Risk), 그리고 기술적 교란변수까지 임상·바이오마커 생존분석 논문의 핵심 방어 포인트를 정리했습니다.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "url": "https://paperhwi.github.io/notes/clinical-survival-analysis-reviewer-traps/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://paperhwi.github.io/notes/clinical-survival-analysis-reviewer-traps/"
+  },
+  "image": "https://paperhwi.github.io/assets/img/og-card.png",
+  "keywords": "Clinical Biostatistics, Survival Analysis, Cox PH, Reviewer Defense",
+  "author": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "alternateName": "김종휘",
+    "url": "https://paperhwi.github.io/",
+    "sameAs": "https://orcid.org/0009-0008-1835-9659"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "url": "https://paperhwi.github.io/"
+  }
+}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../projects/" data-en="Projects">Projects</a>
+      <a href="../../publications/" data-en="Publications">Publications</a>
+      <a href="../" class="active" data-en="Notes">Notes</a>
+      <a href="../../about/" data-en="About">About</a>
+      <a href="../../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <a href="../" class="article-back" data-en="← Back to all notes">← 전체 노트 목록으로</a>
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="cat">Statistical Rigor</span>
+            <span>·</span><span>2026-12-26</span>
+            <span>·</span><span data-en="3 min read">3분 읽기</span>
+          </div>
+          <h1 data-en="Five Survival Analysis Traps Peer Reviewers Catch Immediately">임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정</h1>
+          <p class="article-summary" data-en="From minimum-p cutoff dichotomization and unchecked Cox proportional-hazards assumptions to competing risks and specimen confounders — five recurring pitfalls in clinical survival manuscripts.">Kaplan-Meier 곡선, Cox 비례위험 가정, 최적 컷오프 이분화, 경쟁위험(Competing Risk), 그리고 기술적 교란변수까지 임상·바이오마커 생존분석 논문의 핵심 방어 포인트를 정리했습니다.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;"><span class="badge">Clinical Biostatistics</span><span class="badge">Survival Analysis</span><span class="badge">Cox PH</span><span class="badge">Reviewer Defense</span></div>
+        </header>
+
+        <div class="md-body" id="post-body-ko">
+<p>임상 코호트 논문이나 종양 바이오마커(TCGA·병원 EMR) 논문에서 가장 빈번하게 등장하는 그림이 Kaplan-Meier(KM) 생존곡선과 Cox 회귀 표입니다. 동시에 <strong>통계 리뷰어가 가장 빠르게 결함을 찾아내는 구간</strong>이기도 합니다. 실제 출판·리비전 과정에서 반복적으로 지적되는 5가지 함정을 정리했습니다.</p>
+<h2 id="1-최적-컷오프optimal-cutoff로-환자를-자르는-함정">1. &quot;최적 컷오프(Optimal Cutoff)&quot;로 환자를 자르는 함정</h2>
+<p>연속형 유전자 발현량이나 위험 점수(risk score)를 <code>surv_cutpoint</code> 같은 도구로 <strong>log-rank p값이 가장 작아지는 지점</strong>에서 High/Low 두 군으로 나눈 뒤, 그 p값을 그대로 주 결과로 보고하는 경우가 매우 많습니다.</p>
+<ul><li><strong>무엇이 문제인가</strong>: 수많은 후보 임계값을 탐색해 가장 극단적인 분할을 고른 것이므로, 실제 1종 오류율이 0.05보다 훨씬 커집니다. 외부 코호트에서 재현되지 않는 대표적 원인입니다.</li><li><strong>방어 기준</strong>: 주 분석은 <strong>연속형 변수 그대로 다변량 Cox 모형</strong>에 넣고(예: 1-SD 증가당 HR과 95% CI), KM 곡선 시각화가 필요하면 사전지정 기준(중앙값 또는 삼분위/사분위)을 우선 제시합니다. 최적 컷오프는 독립 외부 검증 코호트에 고정 적용할 때만 의미를 갖습니다.</li></ul>
+<h2 id="2-cox-비례위험proportional-hazards-ph-가정-미검정">2. Cox 비례위험(Proportional Hazards, PH) 가정 미검정</h2>
+<p>Cox 회귀의 Hazard Ratio(HR)는 <strong>&quot;추적 기간 전체에 걸쳐 두 군의 위험비가 일정하다&quot;</strong>는 가정 위에서 성립합니다.</p>
+<ul><li>KM 곡선이 초반에 붙어 있다가 후반에 벌어지거나, 반대로 중간에 <strong>교차(crossing curves)</strong>한다면 단일 HR은 임상적 의미를 왜곡합니다.</li><li><strong>방어 기준</strong>: <code>cox.zph()</code> 기반 <strong>Schoenfeld residual 검정</strong> 결과를 Supplementary에 반드시 수록하세요. PH 가정이 위배되면 시간 구간별 HR, 시간의존 Cox 모형, 또는 <strong>RMST(Restricted Mean Survival Time)</strong> 차이를 병기하는 것이 정석입니다.</li></ul>
+<h2 id="3-hazard-ratio를-위험이-몇-배로-오해하는-서술">3. Hazard Ratio를 &quot;위험이 몇 배&quot;로 오해하는 서술</h2>
+<p><code>HR = 2.0</code>은 &quot;사망 확률이 2배&quot; 또는 &quot;생존 기간이 절반&quot;이라는 뜻이 아닙니다. 특정 시점까지 생존한 대상자에서 단위 시간당 사건이 발생할 <strong>순간 위험률(hazard rate)의 비</strong>입니다.</p>
+<ul><li>항상 HR과 함께 <strong>95% 신뢰구간</strong>, 그리고 임상적 직관을 돕는 <strong>중앙 생존기간(median OS) 또는 1년·3년·5년 생존율</strong>을 병기하면 리뷰어와 임상의 모두에게 설득력이 크게 올라갑니다.</li></ul>
+<h2 id="4-경쟁위험competing-risk-무시">4. 경쟁위험(Competing Risk) 무시</h2>
+<p>암 특이 생존(cancer-specific survival)이나 재발 누적발생률(CIF)을 볼 때, 다른 원인 사망(예: 고령 환자의 심혈관 사망)을 단순 중도절단(censoring)으로 처리하면 일반 KM 곡선은 <strong>발생률을 체계적으로 과대추정</strong>합니다.</p>
+<ul><li><strong>방어 기준</strong>: 경쟁 사건이 상당 비중 존재하면 <strong>Cumulative Incidence Function(Aalen–Johansen)</strong>과 <strong>Fine–Gray subdistribution hazard model</strong>(또는 cause-specific Cox와 병기)을 적용합니다.</li></ul>
+<h2 id="5-분자임상기술적-교란변수의-누락">5. 분자·임상·기술적 교란변수의 누락</h2>
+<p>실제 소아 고등급 신경교종 연구(<em>Cancers</em>, 2026)에서도 초기 모형에서 유의하게 보였던 면역 상태의 생존 이점(<code>adjusted HR 0.62</code>)이 <strong>부검 검체(post-mortem specimen) 포함 여부와 RNA 라이브러리 차이를 추가 보정하자 <code>HR 0.76</code>으로 크게 약화</strong>되었습니다.</p>
+<blockquote><p>생존분석에서 &quot;유의한 바이오마커&quot;를 찾는 것보다 어려운 일은, 그 신호가 <strong>병기·치료·검체 채취 시점·라이브러리 배치의 대리변수(proxy)</strong>가 아님을 증명하는 것입니다.</p></blockquote>
+<h2 id="투고-전-빠른-점검표">투고 전 빠른 점검표</h2>
+<ul><li>☐ 주 분석에 연속형 Cox 모형(HR + 95% CI)이 포함되어 있는가?</li><li>☐ <code>Schoenfeld residual</code> PH 가정 검정 결과를 확인·보고했는가?</li><li>☐ KM 그림 아래에 <strong>Number at risk</strong> 표와 추적 중도절단 표시를 넣었는가?</li><li>☐ 핵심 임상 교란변수(연령, 병기, 치료, 검체/배치) 보정 전후 민감도 분석을 수행했는가?</li><li>☐ 외부 코호트 검증 또는 <code>REMARK</code> / <code>STROBE</code> 체크리스트를 준비했는가?</li></ul>
+        </div>
+        <div class="md-body" id="post-body-en" hidden>
+<p>Kaplan–Meier curves and Cox proportional-hazards tables are staples of clinical cohort and biomarker papers — and also the first places statistical reviewers look for methodological flaws. Below are five recurring traps that trigger major revisions or rejections.</p>
+<h2 id="1-minimum-p-optimal-cutoff-dichotomization">1. Minimum-p (&quot;Optimal Cutoff&quot;) Dichotomization</h2>
+<p>Splitting a continuous gene signature at whichever cutoff minimizes the log-rank <code>p</code>-value inflates Type I error and produces curves that fail external validation.</p>
+<ul><li><strong>Defense</strong>: Model the biomarker <strong>continuously</strong> in the primary multivariable Cox model (e.g., HR per 1-SD with 95% CI). Use pre-specified cutoffs (median or quantiles) for visual KM plots, and only lock a derived cutoff when evaluating an independent external cohort.</li></ul>
+<h2 id="2-skipping-the-proportional-hazards-ph-assumption-check">2. Skipping the Proportional-Hazards (PH) Assumption Check</h2>
+<p>A single Hazard Ratio assumes the relative hazard stays constant across follow-up. Crossing or late-diverging KM curves violate this assumption.</p>
+<ul><li><strong>Defense</strong>: Report <code>Schoenfeld residual</code> (<code>cox.zph</code>) diagnostics in Supplementary Information. When PH is violated, supplement with time-stratified HRs or <strong>Restricted Mean Survival Time (RMST)</strong> differences.</li></ul>
+<h2 id="3-misinterpreting-hazard-ratios-as-relative-risk">3. Misinterpreting Hazard Ratios as Relative Risk</h2>
+<p><code>HR = 2.0</code> does not mean &quot;twice the probability of death&quot; or &quot;half the survival time.&quot; Pair every adjusted HR and 95% CI with absolute landmarks such as median survival or 1-/3-/5-year survival rates.</p>
+<h2 id="4-ignoring-competing-risks">4. Ignoring Competing Risks</h2>
+<p>When analyzing recurrence or disease-specific mortality, treating non-disease deaths as ordinary right-censoring overestimates cumulative incidence under standard Kaplan–Meier estimation. Use <strong>Aalen–Johansen cumulative incidence</strong> and <strong>Fine–Gray / cause-specific</strong> models when competing events are non-trivial.</p>
+<h2 id="5-missing-clinical-and-technical-confounders">5. Missing Clinical and Technical Confounders</h2>
+<p>In our pediatric diffuse high-grade glioma study (<em>Cancers</em>, 2026), an apparent survival advantage for Immune-high tumors (<code>adjusted HR 0.62</code>) attenuated meaningfully (<code>HR 0.76</code>) once post-mortem specimen inclusion and RNA library protocol were controlled.</p>
+<blockquote><p>The hardest part of clinical survival modeling is rarely finding a <code>p &lt; 0.05</code> biomarker — it is proving the signal is not a proxy for stage, treatment, specimen timing, or technical batch.</p></blockquote>
+        </div>
+
+        <aside class="note-cta-box" aria-label="Collaboration and consulting">
+          <div class="note-cta-kicker" data-en="COLLABORATE · CONSULT">협업 · 분석 컨설팅</div>
+          <h3 data-en="Need a second pair of eyes on your data or looking to collaborate?">비슷한 데이터 분석이 막히셨거나, 공동연구를 논의하고 싶으신가요?</h3>
+          <p data-en="I partner with clinicians, wet-lab PIs, and computational researchers through academic collaborations or structured MediBioDraft consulting (free 1–2 business day initial data review).">임상의·웻랩 연구실·전산 연구자와 학술 공동연구 및 MediBioDraft 분석 컨설팅(1–2 영업일 무료 사전 검토)으로 함께 일합니다.</p>
+          <div class="note-cta-actions">
+            <a href="../../consulting/#contact" class="btn btn-primary btn-sm"><span data-en="Request free data review">무료 데이터 검토 신청</span><span class="arr">→</span></a>
+            <a href="../../consulting/checklist/" class="btn btn-ghost btn-sm" data-en="Reviewer defense checklist">리뷰어 방어 체크리스트</a>
+            <a href="../../about/#collaborate" class="inline-action secondary" data-en="Academic collaboration →">학술 공동연구 안내 →</a>
+          </div>
+        </aside>
+
+        <div id="share-bar" style="margin-top:36px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0.06em;" data-en="SHARE THIS NOTE">이 글 공유하기</span>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="inline-action" id="btn-copy-url" data-en="Copy link">링크 복사</button>
+            <a class="inline-action secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fclinical-survival-analysis-reviewer-traps%2F" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="inline-action secondary" href="https://twitter.com/intent/tweet?text=%EC%9E%84%EC%83%81%20%EC%83%9D%EC%A1%B4%EB%B6%84%EC%84%9D%20%EB%85%BC%EB%AC%B8%EC%97%90%EC%84%9C%20%EB%A6%AC%EB%B7%B0%EC%96%B4%EA%B0%80%20%EA%B0%80%EC%9E%A5%20%EC%9E%90%EC%A3%BC%20%EC%A7%9A%EB%8A%94%205%EA%B0%80%EC%A7%80%20%ED%86%B5%EA%B3%84%20%ED%95%A8%EC%A0%95%20%E2%80%94%20Jong-Hwi%20Kim&amp;url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fclinical-survival-analysis-reviewer-traps%2F" target="_blank" rel="noopener">X / Twitter ↗</a>
+            <a class="inline-action secondary" href="../feed.xml" target="_blank" rel="noopener">RSS ↗</a>
+          </div>
+        </div>
+
+        <nav id="post-nav" style="margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <a class="inline-action" href="../wet-and-dry-biology/" data-en="← Why I Work Across Both the Wet Bench and the Terminal">← 실험대와 터미널을 함께 오가는 이유</a>
+          <a class="inline-action" href="../omics-reviewer-defense-15-checks/" data-en="15 Pre-Submission Audit Checks to Defend Clinical &amp; Omics Manuscripts →">오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트 →</a>
+        </nav>
+      </article>
+
+      <aside class="toc-box" id="toc-box" aria-label="Table of contents">
+        <h4 data-en="On this page">목차</h4>
+        <div id="toc-links-ko"><a href="#1-최적-컷오프optimal-cutoff로-환자를-자르는-함정" class="toc-h2">1. &quot;최적 컷오프(Optimal Cutoff)&quot;로 환자를 자르는 함정</a><a href="#2-cox-비례위험proportional-hazards-ph-가정-미검정" class="toc-h2">2. Cox 비례위험(Proportional Hazards, PH) 가정 미검정</a><a href="#3-hazard-ratio를-위험이-몇-배로-오해하는-서술" class="toc-h2">3. Hazard Ratio를 &quot;위험이 몇 배&quot;로 오해하는 서술</a><a href="#4-경쟁위험competing-risk-무시" class="toc-h2">4. 경쟁위험(Competing Risk) 무시</a><a href="#5-분자임상기술적-교란변수의-누락" class="toc-h2">5. 분자·임상·기술적 교란변수의 누락</a><a href="#투고-전-빠른-점검표" class="toc-h2">투고 전 빠른 점검표</a></div>
+        <div id="toc-links-en" hidden><a href="#1-minimum-p-optimal-cutoff-dichotomization" class="toc-h2">1. Minimum-p (&quot;Optimal Cutoff&quot;) Dichotomization</a><a href="#2-skipping-the-proportional-hazards-ph-assumption-check" class="toc-h2">2. Skipping the Proportional-Hazards (PH) Assumption Check</a><a href="#3-misinterpreting-hazard-ratios-as-relative-risk" class="toc-h2">3. Misinterpreting Hazard Ratios as Relative Risk</a><a href="#4-ignoring-competing-risks" class="toc-h2">4. Ignoring Competing Risks</a><a href="#5-missing-clinical-and-technical-confounders" class="toc-h2">5. Missing Clinical and Technical Confounders</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="../../projects/" data-en="Projects (11)">프로젝트 (11)</a></li>
+          <li><a href="../../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="../" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="../../consulting/checklist/" data-en="Reviewer Checklist">리뷰어 방어 체크리스트</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../../about/#collaborate" data-en="Open Collaborations">열린 공동연구</a></li>
+          <li><a href="../../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Jong Hwi Kim</span>
+      <span>Self driven researcher in the post singularity era</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+<script>
+(function () {
+  function syncPostLang(lang) {
+    var en = lang === 'en';
+    var koBody = document.getElementById('post-body-ko');
+    var enBody = document.getElementById('post-body-en');
+    var koToc = document.getElementById('toc-links-ko');
+    var enToc = document.getElementById('toc-links-en');
+    if (koBody) koBody.hidden = en;
+    if (enBody) enBody.hidden = !en;
+    if (koToc) koToc.hidden = en;
+    if (enToc) enToc.hidden = !en;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncPostLang(window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko');
+    var copyBtn = document.getElementById('btn-copy-url');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var urlToCopy = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToCopy).then(function () {
+            var old = copyBtn.textContent;
+            copyBtn.textContent = window.PAPERHWI_LANG === 'en' ? 'Copied!' : '복사 완료!';
+            setTimeout(function () { copyBtn.textContent = old; }, 1600);
+          });
+        }
+      });
+    }
+  });
+  window.addEventListener('paperhwi:langchange', function (e) {
+    syncPostLang(e.detail.lang);
+  });
+})();
+</script>
+</body>
+</html>

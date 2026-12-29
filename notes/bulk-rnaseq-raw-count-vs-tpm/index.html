@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="시퀀싱 업체에서 받은 TPM·FPKM 표로 바로 t-test를 돌리면 생기는 통계적 오류와, DESeq2·edgeR 기반으로 논문 투고 수준의 재분석을 수행하는 실무 체크리스트를 정리했습니다.">
+  <meta name="author" content="Jong-Hwi Kim">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jong-Hwi Kim | paperhwi">
+  <meta property="og:url" content="https://paperhwi.github.io/notes/bulk-rnaseq-raw-count-vs-tpm/">
+  <meta property="og:title" content="외주 Bulk RNA-seq 결과, 왜 TPM으로 DEG를 검정하면 안 되는가 | 김종휘 (Jong-Hwi Kim)">
+  <meta property="og:description" content="시퀀싱 업체에서 받은 TPM·FPKM 표로 바로 t-test를 돌리면 생기는 통계적 오류와, DESeq2·edgeR 기반으로 논문 투고 수준의 재분석을 수행하는 실무 체크리스트를 정리했습니다.">
+  <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Bulk RNA-seq Differential Expression Starts with Raw Counts, Not TPM | Jong-Hwi Kim">
+  <meta name="twitter:description" content="Why running differential expression tests on vendor-supplied TPM or FPKM tables breaks negative-binomial modeling — and how to audit outsourced bulk RNA-seq before submission.">
+  <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <link rel="canonical" href="https://paperhwi.github.io/notes/bulk-rnaseq-raw-count-vs-tpm/">
+  <link rel="alternate" type="application/rss+xml" title="Jong-Hwi Kim — Notes RSS" href="https://paperhwi.github.io/notes/feed.xml">
+  <title data-title-en="Why Bulk RNA-seq Differential Expression Starts with Raw Counts, Not TPM | Jong-Hwi Kim">외주 Bulk RNA-seq 결과, 왜 TPM으로 DEG를 검정하면 안 되는가 | 김종휘 (Jong-Hwi Kim)</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "외주 Bulk RNA-seq 결과, 왜 TPM으로 DEG를 검정하면 안 되는가",
+  "alternativeHeadline": "Why Bulk RNA-seq Differential Expression Starts with Raw Counts, Not TPM",
+  "description": "시퀀싱 업체에서 받은 TPM·FPKM 표로 바로 t-test를 돌리면 생기는 통계적 오류와, DESeq2·edgeR 기반으로 논문 투고 수준의 재분석을 수행하는 실무 체크리스트를 정리했습니다.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "url": "https://paperhwi.github.io/notes/bulk-rnaseq-raw-count-vs-tpm/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://paperhwi.github.io/notes/bulk-rnaseq-raw-count-vs-tpm/"
+  },
+  "image": "https://paperhwi.github.io/assets/img/og-card.png",
+  "keywords": "Bulk RNA-seq, DESeq2, edgeR, Outsourced Reanalysis",
+  "author": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "alternateName": "김종휘",
+    "url": "https://paperhwi.github.io/",
+    "sameAs": "https://orcid.org/0009-0008-1835-9659"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "url": "https://paperhwi.github.io/"
+  }
+}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../projects/" data-en="Projects">Projects</a>
+      <a href="../../publications/" data-en="Publications">Publications</a>
+      <a href="../" class="active" data-en="Notes">Notes</a>
+      <a href="../../about/" data-en="About">About</a>
+      <a href="../../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <a href="../" class="article-back" data-en="← Back to all notes">← 전체 노트 목록으로</a>
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="cat">Bioinformatics</span>
+            <span>·</span><span>2026-12-29</span>
+            <span>·</span><span data-en="3 min read">3분 읽기</span>
+          </div>
+          <h1 data-en="Why Bulk RNA-seq Differential Expression Starts with Raw Counts, Not TPM">외주 Bulk RNA-seq 결과, 왜 TPM으로 DEG를 검정하면 안 되는가</h1>
+          <p class="article-summary" data-en="Why running differential expression tests on vendor-supplied TPM or FPKM tables breaks negative-binomial modeling — and how to audit outsourced bulk RNA-seq before submission.">시퀀싱 업체에서 받은 TPM·FPKM 표로 바로 t-test를 돌리면 생기는 통계적 오류와, DESeq2·edgeR 기반으로 논문 투고 수준의 재분석을 수행하는 실무 체크리스트를 정리했습니다.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;"><span class="badge">Bulk RNA-seq</span><span class="badge">DESeq2</span><span class="badge">edgeR</span><span class="badge">Outsourced Reanalysis</span></div>
+        </header>
+
+        <div class="md-body" id="post-body-ko">
+<p>임상의나 웻랩 연구실에서 Bulk RNA-seq 외주를 맡기면 흔히 Excel 표(<code>TPM</code>, <code>FPKM</code>, <code>Fold Change</code>, <code>p-value</code>)와 HTML 요약 리포트를 받습니다. 그런데 논문을 쓰거나 리뷰어 리비전에 들어가면 가장 자주 막히는 지점이 바로 <strong>정규화 값(<code>TPM</code>/<code>FPKM</code>)으로 차등발현(DEG)을 검정하려다 생기는 통계적 문제</strong>입니다.</p>
+<h2 id="1-raw-count가-deg-모형의-출발점인-이유">1. Raw count가 DEG 모형의 출발점인 이유</h2>
+<p>Bulk RNA-seq의 차등발현 검정은 두 그룹 평균을 단순히 빼는 계산이 아닙니다. 유전자마다 실제로 읽힌 횟수(<strong>integer raw count</strong>)와 표본 간 변동(dispersion)을 함께 모델링해, 관찰된 차이가 우연한 흔들림보다 큰지 판별하는 과정입니다.</p>
+<ul><li><strong>정보량의 보존</strong>: read가 3개 vs 6개 읽힌 유전자와 300개 vs 600개 읽힌 유전자는 둘 다 2배(log2FC = 1) 차이지만, 통계적 신뢰도는 하늘과 땅 차이입니다. Raw count는 이 관측 정밀도를 그대로 담고 있습니다.</li><li><strong>평균-분산 관계(Mean-Variance Relationship)</strong>: RNA-seq count 자료는 발현량이 커질수록 분산도 비선형으로 커지는 과분산(overdispersion) 구조를 따르므로, <code>DESeq2</code>와 <code>edgeR</code>는 <strong>음이항 모형(Negative Binomial Model)</strong>을 사용합니다.</li></ul>
+<h2 id="2-왜-tpmfpkm을-deg-입력으로-쓰면-안-되는가">2. 왜 TPM·FPKM을 DEG 입력으로 쓰면 안 되는가</h2>
+<p><code>TPM</code>과 <code>FPKM</code>은 유전자 길이와 library size를 나눠 만든 상대 비율입니다. 같은 샘플 안에서 유전자끼리 발현 순위를 보거나 히트맵·탐색 그림을 그릴 때는 유용하지만, DEG 검정 입력으로는 치명적 결함이 생깁니다.</p>
+<ol><li><strong>원본 count 규모 소실</strong>: 변환 과정에서 정수 count와 sequencing depth 정보가 사라져 음이항 모형의 분산 추정이 깨집니다.</li><li><strong>RNA 조성 편향(Composition Bias) 미해결</strong>: 특정 고발현 유전자군(예: 종양 미세환경이나 분비 단백질 유전자)이 한 그룹에서 급증하면, 전체 합을 100만으로 맞추는 <code>TPM</code> 특성상 <strong>실제로 변하지 않은 나머지 유전자들이 일제히 감소한 것처럼</strong> 왜곡됩니다.</li></ol>
+<blockquote><p><code>DESeq2</code>의 median-of-ratios size factor와 <code>edgeR</code>의 TMM normalization은 원본 count를 변형하는 대신 모형 내부의 <strong>offset</strong>으로 반영해 library 규모와 조성 차이를 동시에 보정합니다.</p></blockquote>
+<h2 id="3-외주-rna-seq-결과-수령-직후-점검할-5가지">3. 외주 RNA-seq 결과 수령 직후 점검할 5가지</h2>
+<table><thead><tr><th>점검 항목</th><th>논문 투고 최소 기준</th></tr></thead><tbody><tr><td>원본 파일 확보</td><td><code>FASTQ</code> 또는 유전자별 <strong>integer raw count matrix</strong> (Tximport <code>abundance</code> + <code>counts</code> + <code>length</code> 포함)</td></tr><tr><td>참조 유전체·주석</td><td><code>GRCh38</code> 및 GENCODE/Ensembl 릴리스 버전 기록 (<code>GRCh37</code> 혼용 여부 확인)</td></tr><tr><td>저발현 필터링</td><td>그룹 크기와 설계식(<code>design formula</code>)에 맞춘 사전 필터링 (<code>baseMean</code> 극저발현 노이즈 flags)</td></tr><tr><td>다중검정·민감도</td><td><code>DESeq2</code> + <code>edgeR QL</code> 민감도 일치성 확인, <code>BH FDR q</code>와 <code>log2FC</code> shrinkage 병기</td></tr><tr><td>배치 교란 확인</td><td>시퀀싱 런·라이브러리 배치 × 실험군 교차표 및 PCA 확인</td></tr></tbody></table>
+<h2 id="정리">정리</h2>
+<p><code>TPM</code>과 <code>VST</code>/<code>rlog</code> 같은 정규화 값은 시각화(히트맵, PCA, 상관분석)에 쓰고, <strong>DEG 통계 검정은 반드시 raw count와 명시적 설계식에서 출발</strong>해야 합니다. 외주 리포트에 <code>design formula</code>, 배치 보정, <code>padj</code> 기준이 빠져 있다면 논문 투고 전에 raw count 또는 <code>FASTQ</code>부터 재현 가능한 파이프라인(<code>nf-core/rnaseq</code> → <code>DESeq2</code>/<code>edgeR</code>)으로 다시 정리하는 것이 리비전 시간을 가장 크게 아끼는 길입니다.</p>
+        </div>
+        <div class="md-body" id="post-body-en" hidden>
+<p>When wet-lab teams or clinicians outsource bulk RNA-seq, the deliverable is often an Excel spreadsheet packed with <code>TPM</code>, <code>FPKM</code>, fold changes, and nominal <code>p</code>-values. Yet one of the fastest ways to trigger a harsh statistical critique during peer review is treating normalized <code>TPM</code> or <code>FPKM</code> tables as inputs for differential expression (DEG) testing.</p>
+<h2 id="1-why-integer-raw-counts-are-non-negotiable-for-deg">1. Why Integer Raw Counts Are Non-Negotiable for DEG</h2>
+<p>Differential expression in bulk RNA-seq is not a simple subtraction of group averages. It models both read abundance and biological dispersion across replicates:</p>
+<ul><li><strong>Preserving precision</strong>: A shift from 3 to 6 reads and a shift from 300 to 600 reads both produce a 2-fold change, yet their statistical certainty is completely different. Integer raw counts preserve that sampling precision.</li><li><strong>Mean–variance structure</strong>: RNA-seq counts exhibit overdispersion where variance scales nonlinearly with mean expression. <code>DESeq2</code> and <code>edgeR</code> explicitly model this structure via negative binomial generalized linear models.</li></ul>
+<h2 id="2-what-breaks-when-you-feed-tpm-or-fpkm-into-deg-tests">2. What Breaks When You Feed TPM or FPKM into DEG Tests</h2>
+<p><code>TPM</code> and <code>FPKM</code> are useful for descriptive tables or within-sample comparisons, but they introduce two core failures in statistical testing:</p>
+<ol><li><strong>Loss of count scale</strong>: Converting counts to relative proportions discards library depth information required to estimate dispersion accurately.</li><li><strong>RNA composition bias</strong>: Because <code>TPM</code> values sum to one million per sample, a large expansion of highly expressed genes in one condition artificially depresses the relative <code>TPM</code> of unchanged genes.</li></ol>
+<blockquote><p>Rather than rescaling counts before testing, <code>DESeq2</code> (median-of-ratios) and <code>edgeR</code> (TMM) incorporate normalization as a model <strong>offset</strong>, correcting library size and composition simultaneously without distorting count variance.</p></blockquote>
+<h2 id="3-five-point-audit-checklist-for-outsourced-rna-seq">3. Five-Point Audit Checklist for Outsourced RNA-seq</h2>
+<table><thead><tr><th>Audit Item</th><th>Publication-Ready Standard</th></tr></thead><tbody><tr><td>Source Files</td><td>Retain raw <code>FASTQ</code> or integer raw count matrix (or <code>tximport</code> counts + lengths)</td></tr><tr><td>Reference Build</td><td>Record exact genome &amp; annotation release (e.g., <code>GRCh38</code> + GENCODE version)</td></tr><tr><td>Pre-Filtering</td><td>Filter low-count genes before testing according to design group size; flag low-<code>baseMean</code> hits</td></tr><tr><td>Sensitivity &amp; FDR</td><td>Confirm concordance between <code>DESeq2</code> and <code>edgeR QL</code>; report <code>BH q</code> and shrunk <code>log2FC</code></td></tr><tr><td>Batch Auditing</td><td>Check sequencing batch × condition cross-tabulation and PCA before interpreting DEGs</td></tr></tbody></table>
+<h2 id="bottom-line">Bottom Line</h2>
+<p>Keep normalized values (<code>TPM</code>, <code>VST</code>) for visualization and exploration, and always anchor differential expression in raw integer counts, an explicit <code>design formula</code>, and a reproducible pipeline (<code>nf-core/rnaseq</code> → <code>DESeq2</code>/<code>edgeR</code>).</p>
+        </div>
+
+        <aside class="note-cta-box" aria-label="Collaboration and consulting">
+          <div class="note-cta-kicker" data-en="COLLABORATE · CONSULT">협업 · 분석 컨설팅</div>
+          <h3 data-en="Need a second pair of eyes on your data or looking to collaborate?">비슷한 데이터 분석이 막히셨거나, 공동연구를 논의하고 싶으신가요?</h3>
+          <p data-en="I partner with clinicians, wet-lab PIs, and computational researchers through academic collaborations or structured MediBioDraft consulting (free 1–2 business day initial data review).">임상의·웻랩 연구실·전산 연구자와 학술 공동연구 및 MediBioDraft 분석 컨설팅(1–2 영업일 무료 사전 검토)으로 함께 일합니다.</p>
+          <div class="note-cta-actions">
+            <a href="../../consulting/#contact" class="btn btn-primary btn-sm"><span data-en="Request free data review">무료 데이터 검토 신청</span><span class="arr">→</span></a>
+            <a href="../../consulting/checklist/" class="btn btn-ghost btn-sm" data-en="Reviewer defense checklist">리뷰어 방어 체크리스트</a>
+            <a href="../../about/#collaborate" class="inline-action secondary" data-en="Academic collaboration →">학술 공동연구 안내 →</a>
+          </div>
+        </aside>
+
+        <div id="share-bar" style="margin-top:36px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0.06em;" data-en="SHARE THIS NOTE">이 글 공유하기</span>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="inline-action" id="btn-copy-url" data-en="Copy link">링크 복사</button>
+            <a class="inline-action secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fbulk-rnaseq-raw-count-vs-tpm%2F" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="inline-action secondary" href="https://twitter.com/intent/tweet?text=%EC%99%B8%EC%A3%BC%20Bulk%20RNA-seq%20%EA%B2%B0%EA%B3%BC%2C%20%EC%99%9C%20TPM%EC%9C%BC%EB%A1%9C%20DEG%EB%A5%BC%20%EA%B2%80%EC%A0%95%ED%95%98%EB%A9%B4%20%EC%95%88%20%EB%90%98%EB%8A%94%EA%B0%80%20%E2%80%94%20Jong-Hwi%20Kim&amp;url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fbulk-rnaseq-raw-count-vs-tpm%2F" target="_blank" rel="noopener">X / Twitter ↗</a>
+            <a class="inline-action secondary" href="../feed.xml" target="_blank" rel="noopener">RSS ↗</a>
+          </div>
+        </div>
+
+        <nav id="post-nav" style="margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <a class="inline-action" href="../pediatric-hgg-hr-confounding/" data-en="← Why an Adjusted HR of 0.62 Attenuated to 0.76 in 343 Pediatric High-Grade Gliomas">← 소아 뇌종양 343례 생존분석에서 HR 0.62가 0.76으로 바뀐 이유</a>
+          <a class="inline-action" href="../wet-and-dry-biology/" data-en="Why I Work Across Both the Wet Bench and the Terminal →">실험대와 터미널을 함께 오가는 이유 →</a>
+        </nav>
+      </article>
+
+      <aside class="toc-box" id="toc-box" aria-label="Table of contents">
+        <h4 data-en="On this page">목차</h4>
+        <div id="toc-links-ko"><a href="#1-raw-count가-deg-모형의-출발점인-이유" class="toc-h2">1. Raw count가 DEG 모형의 출발점인 이유</a><a href="#2-왜-tpmfpkm을-deg-입력으로-쓰면-안-되는가" class="toc-h2">2. 왜 TPM·FPKM을 DEG 입력으로 쓰면 안 되는가</a><a href="#3-외주-rna-seq-결과-수령-직후-점검할-5가지" class="toc-h2">3. 외주 RNA-seq 결과 수령 직후 점검할 5가지</a><a href="#정리" class="toc-h2">정리</a></div>
+        <div id="toc-links-en" hidden><a href="#1-why-integer-raw-counts-are-non-negotiable-for-deg" class="toc-h2">1. Why Integer Raw Counts Are Non-Negotiable for DEG</a><a href="#2-what-breaks-when-you-feed-tpm-or-fpkm-into-deg-tests" class="toc-h2">2. What Breaks When You Feed TPM or FPKM into DEG Tests</a><a href="#3-five-point-audit-checklist-for-outsourced-rna-seq" class="toc-h2">3. Five-Point Audit Checklist for Outsourced RNA-seq</a><a href="#bottom-line" class="toc-h2">Bottom Line</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="../../projects/" data-en="Projects (11)">프로젝트 (11)</a></li>
+          <li><a href="../../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="../" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="../../consulting/checklist/" data-en="Reviewer Checklist">리뷰어 방어 체크리스트</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../../about/#collaborate" data-en="Open Collaborations">열린 공동연구</a></li>
+          <li><a href="../../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Jong Hwi Kim</span>
+      <span>Self driven researcher in the post singularity era</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+<script>
+(function () {
+  function syncPostLang(lang) {
+    var en = lang === 'en';
+    var koBody = document.getElementById('post-body-ko');
+    var enBody = document.getElementById('post-body-en');
+    var koToc = document.getElementById('toc-links-ko');
+    var enToc = document.getElementById('toc-links-en');
+    if (koBody) koBody.hidden = en;
+    if (enBody) enBody.hidden = !en;
+    if (koToc) koToc.hidden = en;
+    if (enToc) enToc.hidden = !en;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncPostLang(window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko');
+    var copyBtn = document.getElementById('btn-copy-url');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var urlToCopy = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToCopy).then(function () {
+            var old = copyBtn.textContent;
+            copyBtn.textContent = window.PAPERHWI_LANG === 'en' ? 'Copied!' : '복사 완료!';
+            setTimeout(function () { copyBtn.textContent = old; }, 1600);
+          });
+        }
+      });
+    }
+  });
+  window.addEventListener('paperhwi:langchange', function (e) {
+    syncPostLang(e.detail.lang);
+  });
+})();
+</script>
+</body>
+</html>

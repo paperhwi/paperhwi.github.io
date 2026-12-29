@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="표본 수 산정, 다중검정, 배치 교락, 외부 검증, 본문-표 수치 일치까지 실제 리뷰어 코멘트에서 반복되는 15개 크리틱과 투고 전 방어 전략을 요약했습니다.">
+  <meta name="author" content="Jong-Hwi Kim">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jong-Hwi Kim | paperhwi">
+  <meta property="og:url" content="https://paperhwi.github.io/notes/omics-reviewer-defense-15-checks/">
+  <meta property="og:title" content="오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트 | 김종휘 (Jong-Hwi Kim)">
+  <meta property="og:description" content="표본 수 산정, 다중검정, 배치 교락, 외부 검증, 본문-표 수치 일치까지 실제 리뷰어 코멘트에서 반복되는 15개 크리틱과 투고 전 방어 전략을 요약했습니다.">
+  <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="15 Pre-Submission Audit Checks to Defend Clinical &amp; Omics Manuscripts | Jong-Hwi Kim">
+  <meta name="twitter:description" content="A field-tested summary of the 15 recurring statistical, omics, and reproducibility objections raised by journal reviewers — paired with an interactive pre-submission checklist.">
+  <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <link rel="canonical" href="https://paperhwi.github.io/notes/omics-reviewer-defense-15-checks/">
+  <link rel="alternate" type="application/rss+xml" title="Jong-Hwi Kim — Notes RSS" href="https://paperhwi.github.io/notes/feed.xml">
+  <title data-title-en="15 Pre-Submission Audit Checks to Defend Clinical &amp; Omics Manuscripts | Jong-Hwi Kim">오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트 | 김종휘 (Jong-Hwi Kim)</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트",
+  "alternativeHeadline": "15 Pre-Submission Audit Checks to Defend Clinical & Omics Manuscripts",
+  "description": "표본 수 산정, 다중검정, 배치 교락, 외부 검증, 본문-표 수치 일치까지 실제 리뷰어 코멘트에서 반복되는 15개 크리틱과 투고 전 방어 전략을 요약했습니다.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "url": "https://paperhwi.github.io/notes/omics-reviewer-defense-15-checks/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://paperhwi.github.io/notes/omics-reviewer-defense-15-checks/"
+  },
+  "image": "https://paperhwi.github.io/assets/img/og-card.png",
+  "keywords": "Peer Review, Reproducibility, STROBE, REMARK, MediBioDraft",
+  "author": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "alternateName": "김종휘",
+    "url": "https://paperhwi.github.io/",
+    "sameAs": "https://orcid.org/0009-0008-1835-9659"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "url": "https://paperhwi.github.io/"
+  }
+}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../projects/" data-en="Projects">Projects</a>
+      <a href="../../publications/" data-en="Publications">Publications</a>
+      <a href="../" class="active" data-en="Notes">Notes</a>
+      <a href="../../about/" data-en="About">About</a>
+      <a href="../../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <a href="../" class="article-back" data-en="← Back to all notes">← 전체 노트 목록으로</a>
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="cat">Research Notes</span>
+            <span>·</span><span>2026-12-20</span>
+            <span>·</span><span data-en="3 min read">3분 읽기</span>
+          </div>
+          <h1 data-en="15 Pre-Submission Audit Checks to Defend Clinical &amp; Omics Manuscripts">오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트</h1>
+          <p class="article-summary" data-en="A field-tested summary of the 15 recurring statistical, omics, and reproducibility objections raised by journal reviewers — paired with an interactive pre-submission checklist.">표본 수 산정, 다중검정, 배치 교락, 외부 검증, 본문-표 수치 일치까지 실제 리뷰어 코멘트에서 반복되는 15개 크리틱과 투고 전 방어 전략을 요약했습니다.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;"><span class="badge">Peer Review</span><span class="badge">Reproducibility</span><span class="badge">STROBE</span><span class="badge">REMARK</span><span class="badge">MediBioDraft</span></div>
+        </header>
+
+        <div class="md-body" id="post-body-ko">
+<p>좋은 데이터와 흥미로운 가설을 갖고도 저널 1차 심사에서 Reject 또는 가혹한 Major Revision을 받는 논문을 들여다보면, 대개 생물학 자체가 틀린 경우보다 <strong>분석 설계·보고 투명성·재현성 누락</strong>이 원인인 경우가 훨씬 많습니다.</p>
+<p>실제 의생명·오믹스 논문 작성과 MediBioDraft 표준 워크플로우 운영 과정에서 정리한 <strong>리뷰어 단골 지적 15가지</strong>를 4개 영역으로 압축해 정리했습니다. 직접 항목별로 체크하고 PDF로 저장하고 싶다면 <a href="/consulting/checklist/">인터랙티브 리뷰어 방어 체크리스트</a>를 바로 사용하실 수 있습니다.</p>
+<h2 id="1-설계-교란-표본수-가장-먼저-보는-4가지">1. 설계 · 교란 · 표본수 (가장 먼저 보는 4가지)</h2>
+<ol><li><strong>표본 크기 산정 근거 부재</strong>: 사전 산정 근거가 없다면 무의미한 사후 검정력(post-hoc power) 대신 편의표본임을 솔직히 밝히고 한계로 기술합니다.</li><li><strong>교란변수 보정 불충분</strong>: 단변량 <code>p &lt; 0.05</code> 기준이 아니라 임상적 사전 지식과 인과 구조(DAG)로 보정 변수를 선정합니다.</li><li><strong>결측치 처리 불명확</strong>: 변수별 결측 비율표, 대체 방식(예: <code>MICE</code>), 그리고 complete-case 민감도 분석을 함께 제시합니다.</li><li><strong>배치효과 미검토</strong>: 배치 × 실험군 교차표와 보정 전후 PCA를 Supplementary에 포함합니다.</li></ol>
+<h2 id="2-통계-검정-모형-가정-리비전-단골-4가지">2. 통계 검정 · 모형 가정 (리비전 단골 4가지)</h2>
+<ol><li><strong>다중검정 보정 누락</strong>: 전체 검정 수(<code>m</code>), 보정 방법(<code>BH FDR</code>), exact <code>p</code>와 <code>q</code>를 빠짐없이 보고합니다.</li><li><strong>Cox 비례위험 가정 미검정</strong>: <code>Schoenfeld residual</code> 결과를 확인하고, 위배 시 시간의존 Cox나 RMST를 보완합니다.</li><li><strong>자의적 컷오프 선택</strong>: 주 분석은 연속형으로, 이분화는 사전지정 기준(중앙값 등)으로 수행합니다.</li><li><strong>관찰연구에서의 과도한 인과 표현</strong>: <code>caused</code> · <code>proved</code> 대신 <code>associated with</code>로 원고 전체의 동사를 통일합니다.</li></ol>
+<h2 id="3-검증-해석의-정직성-임팩트-저널-핵심-3가지">3. 검증 · 해석의 정직성 (임팩트 저널 핵심 3가지)</h2>
+<ol><li><strong>검증 코호트 부재</strong>: 최소한 TCGA·GEO 등 독립 공개 코호트 재현을 시도하고, 불가하면 외부 타당도 한계를 명시합니다.</li><li><strong>기능적 검증 부재 방어</strong>: wet-lab 검증이 없다면 직교 근거(단백질·약물 스크리닝·외부 코호트)를 보강하고 주장 수위를 가설 단계로 정확히 맞춥니다.</li><li><strong>형식적인 제한점(Limitations)</strong>: 단순히 &quot;소표본·후향적&quot;을 나열하지 않고, 각 한계가 결론의 방향에 어떤 편향을 줄 수 있는지 구체적으로 씁니다.</li></ol>
+<h2 id="4-재현성-수치-일관성-신뢰도를-결정하는-4가지">4. 재현성 · 수치 일관성 (신뢰도를 결정하는 4가지)</h2>
+<ol><li><strong>본문·표·그림 수치 불일치</strong>: 초록, Results, Table, Figure의 숫자가 하나라도 어긋나면 리뷰어 신뢰도가 급락합니다. 최종 CSV 기준 자동 교차검증을 실행합니다.</li><li><strong>그림 통계 표기 누락</strong>: 모든 캡션에 표본 단위 <code>n</code>, 오차막대 정의(<code>SD</code>/<code>SEM</code>/<code>CI</code>), 검정법, 보정 규칙을 적습니다.</li><li><strong>코드·데이터 접근 불가</strong>: 투고 전 GitHub 저장소, Zenodo DOI, GEO/SRA 접근번호(비공개 리뷰어 토큰)를 준비합니다.</li><li><strong>소프트웨어·참조 버전 누락</strong>: 핵심 패키지 버전(<code>sessionInfo()</code> / <code>pip freeze</code>), 참조 유전체·주석 버전, random seed를 기록합니다.</li></ol>
+<hr>
+<blockquote><p>투고 직전 10분만 투자해 <a href="/consulting/checklist/">MediBioDraft 무료 인터랙티브 체크리스트 (25항목)</a>로 원고를 점검해 보세요. 브라우저에서 체크 상태가 자동 저장되며 그대로 PDF로 출력할 수 있습니다.</p></blockquote>
+        </div>
+        <div class="md-body" id="post-body-en" hidden>
+<p>Most rejections and punishing major revisions in clinical and omics journals do not happen because the underlying biology is uninteresting. They happen because avoidable gaps in study design, statistical assumptions, or reproducibility give reviewers an easy reason to distrust the numbers.</p>
+<p>Below are the <strong>15 most frequent reviewer objections</strong> distilled into four checkpoints. You can score your manuscript interactively and export a PDF copy using the <a href="/consulting/checklist/">MediBioDraft Interactive Reviewer Defense Checklist</a>.</p>
+<h2 id="1-design-confounding-sample-size">1. Design, Confounding &amp; Sample Size</h2>
+<ol><li><strong>Missing sample size rationale</strong>: State a priori power assumptions or honestly acknowledge convenience sampling instead of reporting invalid post-hoc power.</li><li><strong>Insufficient confounder adjustment</strong>: Justify covariates through clinical knowledge and DAGs rather than univariate <code>p &lt; 0.05</code> screening.</li><li><strong>Opaque missing-data handling</strong>: Report variable-level missingness, imputation method (e.g., <code>MICE</code>), and a complete-case sensitivity check.</li><li><strong>Unchecked batch confounding</strong>: Show a batch-by-group table and pre/post-correction PCA in Supplementary Information.</li></ol>
+<h2 id="2-statistical-testing-model-assumptions">2. Statistical Testing &amp; Model Assumptions</h2>
+<ol><li><strong>Missing multiple-testing correction</strong>: Always pair exact <code>p</code>, <code>BH q</code>, and pre-specified family size <code>m</code>.</li><li><strong>Unchecked Cox PH assumption</strong>: Document <code>Schoenfeld residual</code> tests and provide time-varying Cox or RMST if curves cross.</li><li><strong>Post-hoc optimal cutoffs</strong>: Anchor primary analysis in continuous modeling and pre-specified cutoffs.</li><li><strong>Causal overstatement</strong>: Replace causal verbs with <code>&quot;associated with&quot;</code> throughout observational studies.</li></ol>
+<h2 id="3-validation-calibrated-interpretation">3. Validation &amp; Calibrated Interpretation</h2>
+<ol><li><strong>No external validation</strong>: Test generalization in public cohorts (TCGA/GEO) whenever feasible; otherwise qualify external validity clearly.</li><li><strong>Unvalidated mechanistic leaps</strong>: Distinguish transcript signatures from functional pathology, pairing dry-lab findings with orthogonal evidence or explicit hypothesis framing.</li><li><strong>Generic Limitations</strong>: Explain not only <em>what</em> is limited, but the <em>direction of potential bias</em> on your primary conclusions.</li></ol>
+<h2 id="4-reproducibility-internal-consistency">4. Reproducibility &amp; Internal Consistency</h2>
+<ol><li><strong>Text–table–figure mismatches</strong>: Cross-check every prose number programmatically against final CSV outputs before submission.</li><li><strong>Incomplete figure legends</strong>: Define biological <code>n</code>, error bars (<code>SD</code>/<code>SEM</code>/<code>CI</code>), exact statistical test, and FDR rules on every panel.</li><li><strong>Unavailable code or data</strong>: Prepare a clean GitHub repository, Zenodo archive DOI, and GEO/SRA reviewer token before submitting.</li><li><strong>Missing software &amp; reference versions</strong>: Record exact package versions (<code>sessionInfo()</code>/<code>pip freeze</code>), genome/GTF builds, and random seeds.</li></ol>
+<hr>
+<blockquote><p>Ready to score your draft? Open the <a href="/consulting/checklist/">free 25-point interactive checklist</a> to audit your manuscript in the browser and export a clean PDF summary.</p></blockquote>
+        </div>
+
+        <aside class="note-cta-box" aria-label="Collaboration and consulting">
+          <div class="note-cta-kicker" data-en="COLLABORATE · CONSULT">협업 · 분석 컨설팅</div>
+          <h3 data-en="Need a second pair of eyes on your data or looking to collaborate?">비슷한 데이터 분석이 막히셨거나, 공동연구를 논의하고 싶으신가요?</h3>
+          <p data-en="I partner with clinicians, wet-lab PIs, and computational researchers through academic collaborations or structured MediBioDraft consulting (free 1–2 business day initial data review).">임상의·웻랩 연구실·전산 연구자와 학술 공동연구 및 MediBioDraft 분석 컨설팅(1–2 영업일 무료 사전 검토)으로 함께 일합니다.</p>
+          <div class="note-cta-actions">
+            <a href="../../consulting/#contact" class="btn btn-primary btn-sm"><span data-en="Request free data review">무료 데이터 검토 신청</span><span class="arr">→</span></a>
+            <a href="../../consulting/checklist/" class="btn btn-ghost btn-sm" data-en="Reviewer defense checklist">리뷰어 방어 체크리스트</a>
+            <a href="../../about/#collaborate" class="inline-action secondary" data-en="Academic collaboration →">학술 공동연구 안내 →</a>
+          </div>
+        </aside>
+
+        <div id="share-bar" style="margin-top:36px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0.06em;" data-en="SHARE THIS NOTE">이 글 공유하기</span>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="inline-action" id="btn-copy-url" data-en="Copy link">링크 복사</button>
+            <a class="inline-action secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fomics-reviewer-defense-15-checks%2F" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="inline-action secondary" href="https://twitter.com/intent/tweet?text=%EC%98%A4%EB%AF%B9%EC%8A%A4%C2%B7%EC%9E%84%EC%83%81%20%EB%85%BC%EB%AC%B8%20%ED%88%AC%EA%B3%A0%20%EC%A0%84%2C%20%EB%A6%AC%EB%B7%B0%EC%96%B4%20%EB%A6%AC%EC%A0%9D%EC%9D%84%20%EB%A7%89%EB%8A%94%2015%EA%B0%80%EC%A7%80%20%EC%82%AC%EC%A0%84%20%EA%B0%90%EC%82%AC%20%ED%8F%AC%EC%9D%B8%ED%8A%B8%20%E2%80%94%20Jong-Hwi%20Kim&amp;url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fomics-reviewer-defense-15-checks%2F" target="_blank" rel="noopener">X / Twitter ↗</a>
+            <a class="inline-action secondary" href="../feed.xml" target="_blank" rel="noopener">RSS ↗</a>
+          </div>
+        </div>
+
+        <nav id="post-nav" style="margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <a class="inline-action" href="../clinical-survival-analysis-reviewer-traps/" data-en="← Five Survival Analysis Traps Peer Reviewers Catch Immediately">← 임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정</a>
+          <a class="inline-action" href="../small-n-omics-discipline/" data-en="Statistical Discipline in Small-n Omics: Replicates Are Not Cells →">소표본 오믹스에서의 통계적 규율: 세포 수는 표본 수가 아니다 →</a>
+        </nav>
+      </article>
+
+      <aside class="toc-box" id="toc-box" aria-label="Table of contents">
+        <h4 data-en="On this page">목차</h4>
+        <div id="toc-links-ko"><a href="#1-설계-교란-표본수-가장-먼저-보는-4가지" class="toc-h2">1. 설계 · 교란 · 표본수 (가장 먼저 보는 4가지)</a><a href="#2-통계-검정-모형-가정-리비전-단골-4가지" class="toc-h2">2. 통계 검정 · 모형 가정 (리비전 단골 4가지)</a><a href="#3-검증-해석의-정직성-임팩트-저널-핵심-3가지" class="toc-h2">3. 검증 · 해석의 정직성 (임팩트 저널 핵심 3가지)</a><a href="#4-재현성-수치-일관성-신뢰도를-결정하는-4가지" class="toc-h2">4. 재현성 · 수치 일관성 (신뢰도를 결정하는 4가지)</a></div>
+        <div id="toc-links-en" hidden><a href="#1-design-confounding-sample-size" class="toc-h2">1. Design, Confounding &amp; Sample Size</a><a href="#2-statistical-testing-model-assumptions" class="toc-h2">2. Statistical Testing &amp; Model Assumptions</a><a href="#3-validation-calibrated-interpretation" class="toc-h2">3. Validation &amp; Calibrated Interpretation</a><a href="#4-reproducibility-internal-consistency" class="toc-h2">4. Reproducibility &amp; Internal Consistency</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="../../projects/" data-en="Projects (11)">프로젝트 (11)</a></li>
+          <li><a href="../../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="../" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="../../consulting/checklist/" data-en="Reviewer Checklist">리뷰어 방어 체크리스트</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../../about/#collaborate" data-en="Open Collaborations">열린 공동연구</a></li>
+          <li><a href="../../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Jong Hwi Kim</span>
+      <span>Self driven researcher in the post singularity era</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+<script>
+(function () {
+  function syncPostLang(lang) {
+    var en = lang === 'en';
+    var koBody = document.getElementById('post-body-ko');
+    var enBody = document.getElementById('post-body-en');
+    var koToc = document.getElementById('toc-links-ko');
+    var enToc = document.getElementById('toc-links-en');
+    if (koBody) koBody.hidden = en;
+    if (enBody) enBody.hidden = !en;
+    if (koToc) koToc.hidden = en;
+    if (enToc) enToc.hidden = !en;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncPostLang(window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko');
+    var copyBtn = document.getElementById('btn-copy-url');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var urlToCopy = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToCopy).then(function () {
+            var old = copyBtn.textContent;
+            copyBtn.textContent = window.PAPERHWI_LANG === 'en' ? 'Copied!' : '복사 완료!';
+            setTimeout(function () { copyBtn.textContent = old; }, 1600);
+          });
+        }
+      });
+    }
+  });
+  window.addEventListener('paperhwi:langchange', function (e) {
+    syncPostLang(e.detail.lang);
+  });
+})();
+</script>
+</body>
+</html>

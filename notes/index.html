@@ -10,6 +10,8 @@
   <meta property="og:description" content="Working essays on wet/dry biology, small-n omics statistics, and AI agents in biomedical research.">
   <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notes &amp; Thoughts | Jong-Hwi Kim">
+  <meta name="twitter:description" content="Working essays on wet/dry biology, bulk &amp; single-cell RNA-seq, clinical survival analysis, and AI agents.">
   <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
   <link rel="canonical" href="https://paperhwi.github.io/notes/">
   <link rel="alternate" type="application/rss+xml" title="Jong-Hwi Kim — Notes RSS" href="https://paperhwi.github.io/notes/feed.xml">
@@ -54,11 +56,11 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
         <div>
           <h1 data-en="Notes">Notes</h1>
-          <p class="page-lead" data-en="Working notes, essays, and methodological thoughts on biology, multi-omics statistics, and AI agents. Every post is written as a plain Markdown file under <code>notes/posts/</code>.">생물학, 멀티오믹스 통계, AI 에이전트, 그리고 연구 과정에서의 생각을 자유롭게 적는 공간입니다. 모든 글은 <code>notes/posts/</code> 폴더에 마크다운(<code>.md</code>) 파일로 저장됩니다.</p>
+          <p class="page-lead" data-en="Working notes, field guides, and methodological essays on wet/dry biology, bulk &amp; single-cell RNA-seq, clinical biostatistics, and AI agents.">생물학, 임상 생물통계, 단일세포·Bulk RNA-seq, 그리고 AI 에이전트 연구 현장에서 부딪히는 통계적 함정과 실무 기준을 기록하는 공간입니다.</p>
         </div>
-        <div style="display:flex;gap:12px;align-items:center;">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
           <a href="feed.xml" class="inline-action secondary" target="_blank" rel="noopener">RSS ↗</a>
-          <a href="write.html" class="btn btn-primary btn-sm"><span data-en="Write / preview draft">새 글 작성 · 미리보기</span><span class="arr">→</span></a>
+          <a href="../consulting/checklist/" class="btn btn-primary btn-sm"><span data-en="Reviewer Defense Checklist">리뷰어 방어 체크리스트</span><span class="arr">→</span></a>
         </div>
       </div>
     </div>
@@ -96,13 +98,14 @@
           <li><a href="../projects/" data-en="Projects (11)">프로젝트 (11)</a></li>
           <li><a href="../publications/" data-en="Publications">논문 목록</a></li>
           <li><a href="./" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
-          <li><a href="write.html" data-en="Markdown Draft Studio">글쓰기 스튜디오</a></li>
+          <li><a href="../consulting/checklist/" data-en="Reviewer Checklist">리뷰어 방어 체크리스트</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4 data-en="Profile">Profile</h4>
         <ul>
           <li><a href="../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../about/#collaborate" data-en="Open Collaborations">열린 공동연구</a></li>
           <li><a href="../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
           <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
@@ -177,7 +180,7 @@
     container.innerHTML = filtered.map(function (p) {
       var tagsHtml = (p.tags || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
       return (
-        '<a class="note-row" href="post.html?slug=' + encodeURIComponent(p.slug) + '">' +
+        '<a class="note-row" href="' + encodeURIComponent(p.slug) + '/">' +
           '<div class="nr-meta">' +
             '<span>' + p.date + '</span>' +
             '<span class="nr-cat">' + p.category + '</span>' +

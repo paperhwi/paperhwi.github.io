@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="단일세포 및 다장기 소표본 오믹스 분석에서 반복해서 마주치는 5가지 통계적 함정과, 이를 피하기 위한 감사 체크리스트를 정리했습니다.">
+  <meta name="author" content="Jong-Hwi Kim">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jong-Hwi Kim | paperhwi">
+  <meta property="og:url" content="https://paperhwi.github.io/notes/small-n-omics-discipline/">
+  <meta property="og:title" content="소표본 오믹스에서의 통계적 규율: 세포 수는 표본 수가 아니다 | 김종휘 (Jong-Hwi Kim)">
+  <meta property="og:description" content="단일세포 및 다장기 소표본 오믹스 분석에서 반복해서 마주치는 5가지 통계적 함정과, 이를 피하기 위한 감사 체크리스트를 정리했습니다.">
+  <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Statistical Discipline in Small-n Omics: Replicates Are Not Cells | Jong-Hwi Kim">
+  <meta name="twitter:description" content="Five recurring statistical pitfalls in small-n single-cell and multi-organ omics — and the concrete auditing checklist I enforce before drafting any claim.">
+  <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <link rel="canonical" href="https://paperhwi.github.io/notes/small-n-omics-discipline/">
+  <link rel="alternate" type="application/rss+xml" title="Jong-Hwi Kim — Notes RSS" href="https://paperhwi.github.io/notes/feed.xml">
+  <title data-title-en="Statistical Discipline in Small-n Omics: Replicates Are Not Cells | Jong-Hwi Kim">소표본 오믹스에서의 통계적 규율: 세포 수는 표본 수가 아니다 | 김종휘 (Jong-Hwi Kim)</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "소표본 오믹스에서의 통계적 규율: 세포 수는 표본 수가 아니다",
+  "alternativeHeadline": "Statistical Discipline in Small-n Omics: Replicates Are Not Cells",
+  "description": "단일세포 및 다장기 소표본 오믹스 분석에서 반복해서 마주치는 5가지 통계적 함정과, 이를 피하기 위한 감사 체크리스트를 정리했습니다.",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "inLanguage": [
+    "ko",
+    "en"
+  ],
+  "url": "https://paperhwi.github.io/notes/small-n-omics-discipline/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://paperhwi.github.io/notes/small-n-omics-discipline/"
+  },
+  "image": "https://paperhwi.github.io/assets/img/og-card.png",
+  "keywords": "Biostatistics, Multi-Omics, Reproducibility",
+  "author": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "alternateName": "김종휘",
+    "url": "https://paperhwi.github.io/",
+    "sameAs": "https://orcid.org/0009-0008-1835-9659"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jong-Hwi Kim",
+    "url": "https://paperhwi.github.io/"
+  }
+}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../projects/" data-en="Projects">Projects</a>
+      <a href="../../publications/" data-en="Publications">Publications</a>
+      <a href="../" class="active" data-en="Notes">Notes</a>
+      <a href="../../about/" data-en="About">About</a>
+      <a href="../../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <a href="../" class="article-back" data-en="← Back to all notes">← 전체 노트 목록으로</a>
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="cat">Statistical Rigor</span>
+            <span>·</span><span>2026-12-15</span>
+            <span>·</span><span data-en="2 min read">2분 읽기</span>
+          </div>
+          <h1 data-en="Statistical Discipline in Small-n Omics: Replicates Are Not Cells">소표본 오믹스에서의 통계적 규율: 세포 수는 표본 수가 아니다</h1>
+          <p class="article-summary" data-en="Five recurring statistical pitfalls in small-n single-cell and multi-organ omics — and the concrete auditing checklist I enforce before drafting any claim.">단일세포 및 다장기 소표본 오믹스 분석에서 반복해서 마주치는 5가지 통계적 함정과, 이를 피하기 위한 감사 체크리스트를 정리했습니다.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;"><span class="badge">Biostatistics</span><span class="badge">Multi-Omics</span><span class="badge">Reproducibility</span></div>
+        </header>
+
+        <div class="md-body" id="post-body-ko">
+<p>오믹스 데이터 분석을 오래 하다 보면 가장 자주 부딪히는 문제는 알고리즘의 복잡도가 아니라 <strong>표본 단위(unit of analysis)의 혼동</strong>입니다. 수천 개의 세포나 수만 개의 유전자가 표에 찍혀 있으면, 직관적으로 &quot;데이터가 크다&quot;고 착각하기 쉽습니다.</p>
+<h2 id="1-세포-수cells와-개체-수biological-replicates의-구분">1. 세포 수(cells)와 개체 수(biological replicates)의 구분</h2>
+<p>단일세포 RNA-seq에서 그룹당 1마리(<code>n = 1/group</code>)의 마우스에서 5,000개씩 세포를 얻었을 때, 세포 단위 Wilcoxon 검정을 돌리면 수많은 유전자가 <code>q &lt; 1e-50</code>으로 쏟아집니다. 하지만 이 값은 <strong>라이브러리 내부의 기술적·세포 간 차이를 요약한 기술통계</strong>일 뿐, 생물학적 조건 차이에 대한 개체 수준 추론이 아닙니다.</p>
+<h2 id="2-다중검정과-사후-분모post-selection-denominator-금지">2. 다중검정과 사후 분모(post-selection denominator) 금지</h2>
+<ul><li>명목 <code>p &lt; 0.05</code>이지만 <code>BH q &gt;= 0.05</code>인 경로·상관관계를 &quot;유의하다&quot;거나 &quot;확인되었다&quot;고 쓰지 않습니다.</li><li>이미 관찰된 overlap 기준으로 필터링한 좁은 집합 위에서 BH 보정을 다시 계산하는 대신, 사전에 정의한 전체 적격 우주(<code>m</code>) 위에서 보정하고 <code>p</code>, <code>q</code>, <code>m</code>을 함께 보고합니다.</li></ul>
+<h2 id="3-정량-하한lloq뿐-아니라-상한uloq까지-감사하기">3. 정량 하한(LLOQ)뿐 아니라 상한(ULOQ)까지 감사하기</h2>
+<p>표적 대사체학이나 ELISA 분석에서는 흔히 <code>&lt; LOD</code>만 걸러내지만, 고농도 영역의 <strong><code>&gt; ULOQ</code> 포화</strong>를 놓치면 정량 fold-change가 크게 왜곡됩니다. 결측이나 미검출 값을 무심코 <code>0</code>으로 치환해 그래프를 그리는 습관도 <code>ND</code>, <code>NA</code>, <code>&gt; ULOQ</code>의 명시적 표기로 대체해야 합니다.</p>
+<h2 id="4-방법론-민감도와-투명한-한계-보고">4. 방법론 민감도와 투명한 한계 보고</h2>
+<table><thead><tr><th>점검 항목</th><th>최소 기준</th></tr></thead><tbody><tr><td>차등발현 민감도</td><td>주 모형(<code>DESeq2</code>) + 보조 모형(<code>edgeR QL</code>) 히트 수 및 전사체 <code>log2FC</code> Spearman 일치도 병기</td></tr><tr><td>저발현 유전자 플래그</td><td><code>baseMean</code>이 극도로 낮은 유전자의 큰 <code>log2FC</code>는 생물학적 효과처럼 강조하지 않음</td></tr><tr><td>교차 장기 비교</td><td>서로 다른 개체 부분집합을 비교하지 않고 정확히 겹치는 공통 표본(<code>common n</code>)에서 검증</td></tr><tr><td>약한 검증 패널</td><td>기대와 다르거나 약한 외부 검증 패널을 숨기지 않고 제한점으로 명시</td></tr></tbody></table>
+<p>결국 좋은 분석은 숫자를 화려하게 포장하는 작업이 아니라, <strong>어디까지 말할 수 있고 어디서 멈춰야 하는지 경계를 선명하게 긋는 작업</strong>이라고 믿습니다.</p>
+        </div>
+        <div class="md-body" id="post-body-en" hidden>
+<p>After auditing dozens of omics projects, I have found that the most dangerous mistakes rarely come from exotic algorithms. They come from confusing the <strong>unit of analysis</strong>. When a table contains 10,000 cells or 20,000 genes, our intuition whispers that the sample size is large.</p>
+<h2 id="1-cells-are-not-biological-replicates">1. Cells Are Not Biological Replicates</h2>
+<p>If a single-cell dataset contains 5,000 cells from one animal per group (<code>n = 1/group</code>), running a cell-level Wilcoxon test will happily return hundreds of genes with <code>q &lt; 1e-50</code>. Those values describe within-library transcriptional structure; they do <strong>not</strong> constitute animal-level inference about a biological condition.</p>
+<h2 id="2-multiple-testing-without-post-selection-shrinkage">2. Multiple Testing Without Post-Selection Shrinkage</h2>
+<ul><li>Never label a pathway or correlation as &quot;confirmed&quot; or &quot;significant&quot; based on nominal <code>p &lt; 0.05</code> when <code>BH q &gt;= 0.05</code>.</li><li>Always report exact <code>p</code>, <code>BH q</code>, and the pre-specified family size <code>m</code> — never recompute FDR over a post-hoc filtered subset.</li></ul>
+<h2 id="3-audit-both-ends-of-the-analytical-range-lloq-and-uloq">3. Audit Both Ends of the Analytical Range (<code>LLOQ</code> and <code>ULOQ</code>)</h2>
+<p>In targeted metabolomics or immunoassays, checking only <code>&lt; LOD</code> is half the job. Samples saturating above <strong><code>&gt; ULOQ</code></strong> invalidate quantitative fold changes just as surely as undetected lows. Equally important: never silently substitute <code>0</code> for <code>NaN</code> or <code>0/0</code> reads on a figure; render explicit <code>ND</code>, <code>NA</code>, or <code>&gt; ULOQ</code> markers.</p>
+<h2 id="4-sensitivity-concordance-and-radical-transparency">4. Sensitivity Concordance and Radical Transparency</h2>
+<table><thead><tr><th>Audit Gate</th><th>Minimum Standard</th></tr></thead><tbody><tr><td>DE Sensitivity</td><td>Report primary (<code>DESeq2</code>) and sensitivity (<code>edgeR QL</code>) counts alongside transcriptome-wide <code>log2FC</code> Spearman concordance</td></tr><tr><td>Low-Count Guard</td><td>Flag low-<code>baseMean</code> genes with inflated <code>log2FC</code> instead of plotting noise as biology</td></tr><tr><td>Exact Sample Overlap</td><td>Compare competing organ models only on the exact shared intersection (<code>common n</code>)</td></tr><tr><td>Contradicting Panels</td><td>Display weak or negative validation panels openly rather than pruning them</td></tr></tbody></table>
+<p>Good computational biology is less about maximizing positive hits than about drawing an honest, razor-sharp boundary around what the data can actually support.</p>
+        </div>
+
+        <aside class="note-cta-box" aria-label="Collaboration and consulting">
+          <div class="note-cta-kicker" data-en="COLLABORATE · CONSULT">협업 · 분석 컨설팅</div>
+          <h3 data-en="Need a second pair of eyes on your data or looking to collaborate?">비슷한 데이터 분석이 막히셨거나, 공동연구를 논의하고 싶으신가요?</h3>
+          <p data-en="I partner with clinicians, wet-lab PIs, and computational researchers through academic collaborations or structured MediBioDraft consulting (free 1–2 business day initial data review).">임상의·웻랩 연구실·전산 연구자와 학술 공동연구 및 MediBioDraft 분석 컨설팅(1–2 영업일 무료 사전 검토)으로 함께 일합니다.</p>
+          <div class="note-cta-actions">
+            <a href="../../consulting/#contact" class="btn btn-primary btn-sm"><span data-en="Request free data review">무료 데이터 검토 신청</span><span class="arr">→</span></a>
+            <a href="../../consulting/checklist/" class="btn btn-ghost btn-sm" data-en="Reviewer defense checklist">리뷰어 방어 체크리스트</a>
+            <a href="../../about/#collaborate" class="inline-action secondary" data-en="Academic collaboration →">학술 공동연구 안내 →</a>
+          </div>
+        </aside>
+
+        <div id="share-bar" style="margin-top:36px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0.06em;" data-en="SHARE THIS NOTE">이 글 공유하기</span>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="inline-action" id="btn-copy-url" data-en="Copy link">링크 복사</button>
+            <a class="inline-action secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fsmall-n-omics-discipline%2F" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="inline-action secondary" href="https://twitter.com/intent/tweet?text=%EC%86%8C%ED%91%9C%EB%B3%B8%20%EC%98%A4%EB%AF%B9%EC%8A%A4%EC%97%90%EC%84%9C%EC%9D%98%20%ED%86%B5%EA%B3%84%EC%A0%81%20%EA%B7%9C%EC%9C%A8%3A%20%EC%84%B8%ED%8F%AC%20%EC%88%98%EB%8A%94%20%ED%91%9C%EB%B3%B8%20%EC%88%98%EA%B0%80%20%EC%95%84%EB%8B%88%EB%8B%A4%20%E2%80%94%20Jong-Hwi%20Kim&amp;url=https%3A%2F%2Fpaperhwi.github.io%2Fnotes%2Fsmall-n-omics-discipline%2F" target="_blank" rel="noopener">X / Twitter ↗</a>
+            <a class="inline-action secondary" href="../feed.xml" target="_blank" rel="noopener">RSS ↗</a>
+          </div>
+        </div>
+
+        <nav id="post-nav" style="margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <a class="inline-action" href="../omics-reviewer-defense-15-checks/" data-en="← 15 Pre-Submission Audit Checks to Defend Clinical &amp; Omics Manuscripts">← 오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트</a>
+          <a class="inline-action" href="../ai-agents-in-biology/" data-en="AI Agents in Biomedical Research: Accelerating Pipelines Without Outsourcing Judgment →">바이오 연구에서의 AI 에이전트: 파이프라인은 가속하되 판단은 위임하지 않기 →</a>
+        </nav>
+      </article>
+
+      <aside class="toc-box" id="toc-box" aria-label="Table of contents">
+        <h4 data-en="On this page">목차</h4>
+        <div id="toc-links-ko"><a href="#1-세포-수cells와-개체-수biological-replicates의-구분" class="toc-h2">1. 세포 수(cells)와 개체 수(biological replicates)의 구분</a><a href="#2-다중검정과-사후-분모post-selection-denominator-금지" class="toc-h2">2. 다중검정과 사후 분모(post-selection denominator) 금지</a><a href="#3-정량-하한lloq뿐-아니라-상한uloq까지-감사하기" class="toc-h2">3. 정량 하한(LLOQ)뿐 아니라 상한(ULOQ)까지 감사하기</a><a href="#4-방법론-민감도와-투명한-한계-보고" class="toc-h2">4. 방법론 민감도와 투명한 한계 보고</a></div>
+        <div id="toc-links-en" hidden><a href="#1-cells-are-not-biological-replicates" class="toc-h2">1. Cells Are Not Biological Replicates</a><a href="#2-multiple-testing-without-post-selection-shrinkage" class="toc-h2">2. Multiple Testing Without Post-Selection Shrinkage</a><a href="#3-audit-both-ends-of-the-analytical-range-lloq-and-uloq" class="toc-h2">3. Audit Both Ends of the Analytical Range (LLOQ and ULOQ)</a><a href="#4-sensitivity-concordance-and-radical-transparency" class="toc-h2">4. Sensitivity Concordance and Radical Transparency</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="../../projects/" data-en="Projects (11)">프로젝트 (11)</a></li>
+          <li><a href="../../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="../" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="../../consulting/checklist/" data-en="Reviewer Checklist">리뷰어 방어 체크리스트</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../../about/#collaborate" data-en="Open Collaborations">열린 공동연구</a></li>
+          <li><a href="../../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Jong Hwi Kim</span>
+      <span>Self driven researcher in the post singularity era</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+<script>
+(function () {
+  function syncPostLang(lang) {
+    var en = lang === 'en';
+    var koBody = document.getElementById('post-body-ko');
+    var enBody = document.getElementById('post-body-en');
+    var koToc = document.getElementById('toc-links-ko');
+    var enToc = document.getElementById('toc-links-en');
+    if (koBody) koBody.hidden = en;
+    if (enBody) enBody.hidden = !en;
+    if (koToc) koToc.hidden = en;
+    if (enToc) enToc.hidden = !en;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncPostLang(window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko');
+    var copyBtn = document.getElementById('btn-copy-url');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var urlToCopy = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToCopy).then(function () {
+            var old = copyBtn.textContent;
+            copyBtn.textContent = window.PAPERHWI_LANG === 'en' ? 'Copied!' : '복사 완료!';
+            setTimeout(function () { copyBtn.textContent = old; }, 1600);
+          });
+        }
+      });
+    }
+  });
+  window.addEventListener('paperhwi:langchange', function (e) {
+    syncPostLang(e.detail.lang);
+  });
+})();
+</script>
+</body>
+</html>

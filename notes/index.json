@@ -1,6 +1,7 @@
 [
   {
     "slug": "pediatric-hgg-hr-confounding",
+    "url": "pediatric-hgg-hr-confounding/",
     "file": "posts/2026-12-29-pediatric-hgg-hr-confounding.md",
     "date": "2026-12-29",
     "category": "Statistical Rigor",
@@ -17,7 +18,26 @@
     "readMin": 6
   },
   {
+    "slug": "bulk-rnaseq-raw-count-vs-tpm",
+    "url": "bulk-rnaseq-raw-count-vs-tpm/",
+    "file": "posts/2026-12-29-bulk-rnaseq-raw-count-vs-tpm.md",
+    "date": "2026-12-29",
+    "category": "Bioinformatics",
+    "titleKo": "외주 Bulk RNA-seq 결과, 왜 TPM으로 DEG를 검정하면 안 되는가",
+    "titleEn": "Why Bulk RNA-seq Differential Expression Starts with Raw Counts, Not TPM",
+    "summaryKo": "시퀀싱 업체에서 받은 TPM·FPKM 표로 바로 t-test를 돌리면 생기는 통계적 오류와, DESeq2·edgeR 기반으로 논문 투고 수준의 재분석을 수행하는 실무 체크리스트를 정리했습니다.",
+    "summaryEn": "Why running differential expression tests on vendor-supplied TPM or FPKM tables breaks negative-binomial modeling — and how to audit outsourced bulk RNA-seq before submission.",
+    "tags": [
+      "Bulk RNA-seq",
+      "DESeq2",
+      "edgeR",
+      "Outsourced Reanalysis"
+    ],
+    "readMin": 3
+  },
+  {
     "slug": "wet-and-dry-biology",
+    "url": "wet-and-dry-biology/",
     "file": "posts/2026-12-28-wet-and-dry-biology.md",
     "date": "2026-12-28",
     "category": "Essay",
@@ -33,7 +53,45 @@
     "readMin": 2
   },
   {
+    "slug": "clinical-survival-analysis-reviewer-traps",
+    "url": "clinical-survival-analysis-reviewer-traps/",
+    "file": "posts/2026-12-26-clinical-survival-analysis-reviewer-traps.md",
+    "date": "2026-12-26",
+    "category": "Statistical Rigor",
+    "titleKo": "임상 생존분석 논문에서 리뷰어가 가장 자주 짚는 5가지 통계 함정",
+    "titleEn": "Five Survival Analysis Traps Peer Reviewers Catch Immediately",
+    "summaryKo": "Kaplan-Meier 곡선, Cox 비례위험 가정, 최적 컷오프 이분화, 경쟁위험(Competing Risk), 그리고 기술적 교란변수까지 임상·바이오마커 생존분석 논문의 핵심 방어 포인트를 정리했습니다.",
+    "summaryEn": "From minimum-p cutoff dichotomization and unchecked Cox proportional-hazards assumptions to competing risks and specimen confounders — five recurring pitfalls in clinical survival manuscripts.",
+    "tags": [
+      "Clinical Biostatistics",
+      "Survival Analysis",
+      "Cox PH",
+      "Reviewer Defense"
+    ],
+    "readMin": 3
+  },
+  {
+    "slug": "omics-reviewer-defense-15-checks",
+    "url": "omics-reviewer-defense-15-checks/",
+    "file": "posts/2026-12-20-omics-reviewer-defense-15-checks.md",
+    "date": "2026-12-20",
+    "category": "Research Notes",
+    "titleKo": "오믹스·임상 논문 투고 전, 리뷰어 리젝을 막는 15가지 사전 감사 포인트",
+    "titleEn": "15 Pre-Submission Audit Checks to Defend Clinical & Omics Manuscripts",
+    "summaryKo": "표본 수 산정, 다중검정, 배치 교락, 외부 검증, 본문-표 수치 일치까지 실제 리뷰어 코멘트에서 반복되는 15개 크리틱과 투고 전 방어 전략을 요약했습니다.",
+    "summaryEn": "A field-tested summary of the 15 recurring statistical, omics, and reproducibility objections raised by journal reviewers — paired with an interactive pre-submission checklist.",
+    "tags": [
+      "Peer Review",
+      "Reproducibility",
+      "STROBE",
+      "REMARK",
+      "MediBioDraft"
+    ],
+    "readMin": 3
+  },
+  {
     "slug": "small-n-omics-discipline",
+    "url": "small-n-omics-discipline/",
     "file": "posts/2026-12-15-small-n-omics-discipline.md",
     "date": "2026-12-15",
     "category": "Statistical Rigor",
@@ -50,6 +108,7 @@
   },
   {
     "slug": "ai-agents-in-biology",
+    "url": "ai-agents-in-biology/",
     "file": "posts/2026-12-01-ai-agents-in-biology.md",
     "date": "2026-12-01",
     "category": "Biology × AI",

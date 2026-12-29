@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="임상·오믹스 논문 투고 전 리뷰어 리젝을 막는 무료 자가진단 체크리스트 — 오믹스 논문 치명적 함정 10선, 리뷰어 단골 지적 15가지, 연구유형별 보고 가이드라인(STROBE, CONSORT 2025, TRIPOD+AI, REMARK, MDAR).">
+  <meta name="author" content="Jong-Hwi Kim">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://paperhwi.github.io/consulting/checklist/">
+  <meta property="og:title" content="임상·오믹스 논문 리뷰어 방어 체크리스트 | MediBioDraft">
+  <meta property="og:description" content="오믹스 함정 10선 + 리뷰어 단골 크리틱 15선 + EQUATOR 보고 가이드라인. 브라우저에서 직접 체크하고 PDF로 저장하세요.">
+  <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clinical &amp; Omics Reviewer Defense Checklist | MediBioDraft">
+  <meta name="twitter:description" content="Interactive pre-submission audit checklist: 10 omics pitfalls, 15 recurring reviewer critiques, and EQUATOR reporting guidelines.">
+  <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <link rel="canonical" href="https://paperhwi.github.io/consulting/checklist/">
+  <title data-title-en="Reviewer Defense Checklist | MediBioDraft">리뷰어 방어 체크리스트 (10+15선) | MediBioDraft</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <style>
+    .score-bar {
+      position: sticky;
+      top: 68px;
+      z-index: 40;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .score-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .score-stat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .score-num {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: #5fd7bf;
+      white-space: nowrap;
+    }
+    .meter-track {
+      flex: 1;
+      max-width: 280px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #5fd7bf;
+      transition: width 0.2s ease;
+    }
+    .score-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .score-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .score-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+    .score-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .score-btn.primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .audit-list {
+      border-top: 1px solid var(--ink);
+    }
+    .audit-item {
+      display: grid;
+      grid-template-columns: 36px 54px 1fr;
+      gap: 12px 16px;
+      align-items: start;
+      padding: 18px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .audit-item:hover {
+      background: var(--surface-tint);
+    }
+    .audit-item.checked {
+      background: #f2f8f6;
+    }
+    .audit-item input[type=checkbox] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .audit-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+    .audit-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    .audit-item.checked .audit-title {
+      color: var(--accent-dark);
+    }
+    .audit-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .audit-defense {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text);
+      padding-left: 12px;
+      border-left: 2px solid var(--accent);
+      line-height: 1.6;
+    }
+
+    .guide-table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--ink);
+      background: var(--surface);
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 640px;
+    }
+    .guide-table th, .guide-table td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .guide-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--bg-alt);
+    }
+    .guide-table td strong {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .score-bar { top: 68px; }
+      .audit-item { grid-template-columns: 28px 1fr; padding: 16px 12px; }
+      .audit-num { display: none; }
+    }
+    @media print {
+      .score-bar { display: none !important; }
+      .audit-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../projects/" data-en="Projects">Projects</a>
+      <a href="../../publications/" data-en="Publications">Publications</a>
+      <a href="../../notes/" data-en="Notes">Notes</a>
+      <a href="../../about/" data-en="About">About</a>
+      <a href="../" class="nav-consulting active" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="score-bar no-print">
+  <div class="wrap score-inner">
+    <div class="score-stat">
+      <span class="score-num" id="score-label">0 / 25 (0%)</span>
+      <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+    </div>
+    <div class="score-actions">
+      <button type="button" class="score-btn" id="btn-reset" data-en="Reset">초기화</button>
+      <button type="button" class="score-btn" onclick="window.print()" data-en="Print / Save PDF ⎙">PDF 저장 · 인쇄 ⎙</button>
+      <a href="../#contact" class="score-btn primary" data-en="Free Review →">무료 데이터 검토 →</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="page-header">
+    <div class="wrap">
+      <p class="eyebrow">MediBioDraft Standard QA · Free Interactive Pre-Submission Audit</p>
+      <h1 data-en="Reviewer Defense Checklist">임상·오믹스 논문 리뷰어 방어 체크리스트</h1>
+      <p class="page-lead" data-en="25 concrete statistical and omics audit gates distilled from peer-review critiques and MediBioDraft's Standard Workflow v1.0. Check off each item locally (autosaved in your browser) or print to PDF before submission.">MediBioDraft 표준 분석 워크플로우에서 도출한 <strong>오믹스 특유 함정 10선</strong>과 <strong>리뷰어 단골 지적 15가지</strong>입니다. 투고 전 원고를 직접 점검해 보세요(체크 상태는 브라우저에 자동 저장되며 PDF로 인쇄할 수 있습니다).</p>
+      <div class="hero-actions no-print" style="margin-top:24px;">
+        <a href="#pitfalls" class="inline-action" data-en="01 · 10 Omics Pitfalls ↓">01 · 오믹스 함정 10선 ↓</a>
+        <a href="#critiques" class="inline-action" data-en="02 · 15 Reviewer Critiques ↓">02 · 리뷰어 지적 15선 ↓</a>
+        <a href="#guidelines" class="inline-action secondary" data-en="03 · Reporting Guidelines ↓">03 · 보고 가이드라인 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-compact" id="pitfalls">
+    <div class="wrap">
+      <div class="sec-label">
+        <span class="no">§ 01</span>
+        <span>OMICS PITFALLS · <span data-en="10 Fatal Traps in Omics Manuscripts">오믹스 논문 특유의 치명적 함정 10선</span></span>
+      </div>
+      <div class="audit-list" id="list-pitfalls"></div>
+    </div>
+  </section>
+
+  <section class="sec-compact alt" id="critiques">
+    <div class="wrap">
+      <div class="sec-label">
+        <span class="no">§ 02</span>
+        <span>REVIEWER CRITIQUES · <span data-en="15 Most Frequent Peer-Review Objections">리뷰어가 가장 자주 지적하는 15가지</span></span>
+      </div>
+      <div class="audit-list" id="list-critiques"></div>
+    </div>
+  </section>
+
+  <section class="sec-compact" id="guidelines">
+    <div class="wrap">
+      <div class="sec-label">
+        <span class="no">§ 03</span>
+        <span>EQUATOR MATRIX · <span data-en="Reporting Guidelines by Study Design">연구 유형별 필수 보고 가이드라인</span></span>
+      </div>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th data-en="Study Design">연구 유형</th>
+              <th data-en="Guideline">가이드라인</th>
+              <th data-en="Key Practice Note">실무 메모</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-en="Randomized Controlled Trial">무작위 임상시험 (RCT)</td>
+              <td><strong>CONSORT 2025</strong></td>
+              <td data-en="2025 revision with strengthened open-science and data-sharing items.">2025년 개정판. 데이터 공유·오픈사이언스 항목 대폭 강화</td>
+            </tr>
+            <tr>
+              <td data-en="Observational (Cohort / Case-Control / Cross-Sectional)">관찰연구 (코호트·환자대조군·단면)</td>
+              <td><strong>STROBE (+ RECORD)</strong></td>
+              <td data-en="Pair with RECORD when analyzing routinely collected EHR or claims data.">루틴 수집 EMR·청구 보건데이터 사용 시 확장판 RECORD 병용</td>
+            </tr>
+            <tr>
+              <td data-en="Diagnostic Accuracy">진단정확도 연구</td>
+              <td><strong>STARD 2015</strong></td>
+              <td data-en="Pre-specified index test cutoffs, flow diagram, and indeterminate results.">사전지정 컷오프, 대상자 흐름도, 불확정 결과 처리 명시</td>
+            </tr>
+            <tr>
+              <td data-en="Prediction Models (Regression &amp; ML/AI)">예측모형 (회귀 · 머신러닝 · AI)</td>
+              <td><strong>TRIPOD+AI (2024)</strong></td>
+              <td data-en="Covers ML models with stronger calibration, external validation, and fairness reporting.">머신러닝까지 포괄. Calibration·외부 검증·공정성 보고 강화</td>
+            </tr>
+            <tr>
+              <td data-en="Prognostic Tumor Biomarker">종양 예후 바이오마커</td>
+              <td><strong>REMARK</strong></td>
+              <td data-en="De facto standard for translational oncology biomarker papers.">종양 바이오마커 논문의 사실상 표준 체크리스트</td>
+            </tr>
+            <tr>
+              <td data-en="Systematic Review &amp; Meta-Analysis">체계적 문헌고찰 · 메타분석</td>
+              <td><strong>PRISMA 2020</strong></td>
+              <td data-en="Protocol via PRISMA-P; register prospectively in PROSPERO.">프로토콜은 PRISMA-P, 사전 등록은 PROSPERO</td>
+            </tr>
+            <tr>
+              <td data-en="Animal Experiments">동물실험</td>
+              <td><strong>ARRIVE 2.0</strong></td>
+              <td data-en="Essential 10 items (randomization, blinding, experimental unit, exclusions).">Essential 10 핵심 항목(무작위배정·눈가림·실험단위·제외기준)</td>
+            </tr>
+            <tr>
+              <td data-en="Sex/Gender &amp; General Life-Science Transparency">성·젠더 및 생명과학 투명성</td>
+              <td><strong>SAGER · MDAR</strong></td>
+              <td data-en="Distinguish biological sex vs gender; MDAR adopted across Nature-family journals.">sex와 gender 구분 기술 · Nature 계열 저널의 MDAR 프레임워크</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="note-cta-box no-print" style="margin-top:40px;">
+        <div class="note-cta-kicker">MEDIBIODRAFT · FREE INITIAL REVIEW</div>
+        <h3 data-en="Missing 2 or more items before submission or revision?">체크리스트에서 2개 이상 막히는 항목이 있으신가요?</h3>
+        <p data-en="Share your data outline or reviewer comments — receive a structured feasibility review and defense plan within 1–2 business days (NDA/IRB compliant, university &amp; hospital grant billing ready).">데이터 개요나 리뷰어 코멘트를 보내주시면 1–2 영업일 내 무료로 사전 검토 및 보완 전략을 회신해 드립니다. (NDA·IRB 준수, 대학·병원 연구비 세금계산서 정산 가능)</p>
+        <div class="note-cta-actions">
+          <a href="../#contact" class="btn btn-primary btn-sm"><span data-en="Request free data/revision review">무료 데이터·리비전 검토 신청</span><span class="arr">→</span></a>
+          <a href="../../about/#collaborate" class="btn btn-ghost btn-sm" data-en="Academic collaboration →">학술 공동연구 제안 →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="padding-top:0;">
+      <span>© 2026 MEDIBIODRAFT · JONG-HWI KIM</span>
+      <a href="../" class="inline-action" data-en="← Back to MediBioDraft">← MediBioDraft로 돌아가기</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+<script>
+(function () {
+  var STORAGE_KEY = 'medibiodraft_reviewer_checklist_v1';
+
+  var PITFALLS = [
+    { id: 'p01', code: 'P-01', titleKo: 'Circular analysis (Double dipping) 차단', titleEn: 'Prevent circular analysis (double dipping)', descKo: '같은 데이터에서 유전자를 고르고 같은 데이터에서 유의성을 검정하면 p값이 무효화됩니다.', descEn: 'Selecting features and testing their significance on the exact same dataset invalidates p-values.', defKo: '방어: 유전자 선택과 검정을 독립 코호트 또는 중첩 교차검증(nested CV)으로 분리하고, 불가 시 탐색적 한계로 명시.', defEn: 'Defense: Separate discovery and validation via external cohorts or nested CV; if impossible, label explicitly as exploratory.' },
+    { id: 'p02', code: 'P-02', titleKo: '배치효과(Batch effect) × 그룹 교락 여부 확인', titleEn: 'Audit batch × condition confounding', descKo: '실험 배치와 생물학적 군이 겹쳐 있으면 검출된 DEG가 생물학이 아니라 기술적 노이즈일 수 있습니다.', descEn: 'When processing batches align with biological groups, apparent DEGs may reflect technical artifacts.', defKo: '방어: 배치×그룹 교차표를 Supplementary에 제시하고 보정 전후 PCA/UMAP 비교를 첨부.', defEn: 'Defense: Include a batch-by-group contingency table and pre/post-correction PCA in Supplementary Information.' },
+    { id: 'p03', code: 'P-03', titleKo: '연속형 바이오마커의 "최적 컷오프" 이분화 금지', titleEn: 'Avoid data-driven "optimal cutoff" dichotomization', descKo: 'p값이 가장 작은 지점에서 환자를 자르면 Kaplan-Meier 곡선이 인위적으로 벌어집니다.', descEn: 'Cutting a continuous signature at the minimum-p threshold inflates survival separation.', defKo: '방어: 주 분석은 연속형 Cox 모형으로 수행하고, 이분화는 사전지정 기준(중앙값·사분위)으로, 최적 컷오프는 민감도 분석에만 배치.', defEn: 'Defense: Model continuously in primary Cox regression; use pre-specified cutoffs (median/quartiles) and keep optimal cutoffs strictly in sensitivity analyses.' },
+    { id: 'p04', code: 'P-04', titleKo: '정규화 · 저발현 필터 · 설계식(Design formula) 전문 보고', titleEn: 'Report filtering, normalization, and full design formula', descKo: '필터링과 정규화 기준에 따라 DEG 목록과 fold change가 크게 바뀝니다.', descEn: 'DEG lists shift markedly depending on low-count filtering, normalization, and shrinkage choices.', defKo: '방어: 필터 기준·정규화·LFC shrinkage·design formula를 Methods에 명시하고 대안 모형(DESeq2 vs edgeR) 민감도 확인.', defEn: 'Defense: State exact filter thresholds, normalization, shrinkage, and design formula; verify concordance across DESeq2 and edgeR.' },
+    { id: 'p05', code: 'P-05', titleKo: 'ORA 경로 분석의 올바른 배경 유전자 집합(Universe)', titleEn: 'Use the detected gene universe for ORA enrichment', descKo: '발현 검출된 유전자가 아닌 전체 유전체를 배경으로 쓰면 조직 특이 경로가 허위로 농축됩니다.', descEn: 'Using the whole genome rather than expressed/tested genes biases over-representation analysis.', defKo: '방어: 차등발현 검정에 실제 투입된 배경 유전자 집합과 데이터베이스 버전(MSigDB/GO 릴리스)을 명시.', defEn: 'Defense: Restrict background strictly to tested genes and cite exact database versions (MSigDB/GO release date).' },
+    { id: 'p06', code: 'P-06', titleKo: '소규모 코호트 다유전자 시그니처 과적합 방어', titleEn: 'Guard multi-gene signatures against small-n overfitting', descKo: '소표본에서 뽑은 수십 개 유전자 시그니처는 외부 코호트에서 거의 재현되지 않습니다.', descEn: 'Multi-gene signatures tuned on small cohorts rarely generalize to independent patients.', defKo: '방어: 공개 코호트(TCGA/GEO) 외부 검증을 우선 수행하고, 검증 코호트가 없으면 "탐색적 후보"로 한정.', defEn: 'Defense: Validate on independent TCGA/GEO cohorts; without external validation, frame strictly as exploratory.' },
+    { id: 'p07', code: 'P-07', titleKo: '유사복제(Pseudoreplication) 배제 — 세포 ≠ 개체', titleEn: 'Eliminate pseudoreplication (cells are not replicates)', descKo: '한 환자의 여러 검체나 scRNA-seq의 개별 세포를 독립 표본으로 취급하면 p값이 폭주합니다.', descEn: 'Treating individual single cells or repeated biopsies as independent samples inflates Type I error.', defKo: '방어: 군 간 비교는 pseudobulk 또는 혼합효과모형(GLMM)을 표준으로 적용하고, n=1/group은 기술통계로만 보고.', defEn: 'Defense: Use pseudobulk or mixed-effects models for group comparisons; report n=1/group strictly descriptively.' },
+    { id: 'p08', code: 'P-08', titleKo: 'Pathway 이름만으로 기전 단정 금지 (해석 과잉 차단)', titleEn: 'Avoid mechanistic over-interpretation from pathway labels', descKo: 'GSEA/GO 경로 이름이 그럴듯하다고 실제 세포 기능·병리가 입증된 것은 아닙니다.', descEn: 'A plausible pathway enrichment name is not proof of functional mechanism or tissue pathology.', defKo: '방어: mRNA 시그니처와 기능/병리 표현형을 구분하고, 기능 검증이 없으면 가설(hypothesis)로 서술.', defEn: 'Defense: Separate transcript signatures from functional pathology; state unvalidated mechanisms as hypotheses.' },
+    { id: 'p09', code: 'P-09', titleKo: '공개 데이터(TCGA · dbGaP · EGA) 이용·재배포 조건 준수', titleEn: 'Verify controlled-access & public data usage terms', descKo: '제어 접근 데이터나 재배포 금지 코호트를 무단 공유·인용하면 윤리 심사에서 문제됩니다.', descEn: 'Violating redistribution or citation rules for TCGA, dbGaP, or EGA datasets blocks publication.', defKo: '방어: 접근번호·승인 조건을 기록하고, 원고에는 재배포 대신 공식 접근 경로와 accession ID만 기재.', defEn: 'Defense: Document data-access approvals and cite accession IDs and access portals rather than redistributing raw files.' },
+    { id: 'p10', code: 'P-10', titleKo: 'GEO / SRA / ArrayExpress 접근번호 사전 확보', titleEn: 'Deposit raw data and secure accession IDs pre-submission', descKo: '"Upon reasonable request" 문구는 주요 저널에서 점점 반려 사유가 되고 있습니다.', descEn: 'Vague "upon reasonable request" statements are increasingly rejected at editorial screening.', defKo: '방어: 투고 전 GEO/SRA 등록을 마치고 리뷰어 전용 비공개 토큰(reviewer token)을 준비.', defEn: 'Defense: Deposit sequencing data before submission and supply a private reviewer access token.' }
+  ];
+
+  var CRITIQUES = [
+    { id: 'c01', code: 'R-01', titleKo: '표본 크기 산정 근거 부재', titleEn: 'Missing sample size justification', descKo: '사전 표본수 계산 없이 진행했거나 무의미한 사후 검정력(post-hoc power)을 보고한 경우.', descEn: 'Omitting a priori sample size justification or citing invalid post-hoc power calculations.', defKo: '사전 방어: Methods에 사전 산정 근거 또는 편의표본임을 솔직히 명시하고 한계로 기술.', defEn: 'Defense: State a priori power assumptions or acknowledge convenience sampling explicitly in Limitations.' },
+    { id: 'c02', code: 'R-02', titleKo: '교란변수 보정 불충분', titleEn: 'Insufficient confounder adjustment', descKo: '단변량 p<0.05 기준으로만 변수를 넣거나 핵심 임상 교란변수를 누락한 경우.', descEn: 'Selecting covariates purely by univariate screening while omitting known clinical confounders.', defKo: '사전 방어: 임상적 사전 지식과 DAG(인과 그래프) 기반으로 보정 변수 선정 근거를 설명.', defEn: 'Defense: Justify covariates via domain knowledge or a DAG rather than p-value fishing.' },
+    { id: 'c03', code: 'R-03', titleKo: '다중검정 보정 누락', titleEn: 'Missing multiple testing correction', descKo: '수십~수만 개의 비교를 하면서 명목 p<0.05만 보고하거나 사후 필터링 후 FDR을 계산한 경우.', descEn: 'Claiming significance from nominal p<0.05 across many tests or applying BH over a post-selected subset.', defKo: '사전 방어: 보정 방법(BH FDR 등), 전체 검정 수(m), exact p와 q를 함께 보고.', defEn: 'Defense: Report correction method (BH/Bonferroni), total family size m, and both exact p and q.' },
+    { id: 'c04', code: 'R-04', titleKo: 'Cox 비례위험(PH) 가정 미검정', titleEn: 'Unchecked Cox proportional hazards assumption', descKo: '생존 곡선이 교차하는데도 단일 Hazard Ratio로 요약해 버린 경우.', descEn: 'Reporting a single Cox HR without testing time-varying effects when survival curves cross.', defKo: '사전 방어: Schoenfeld residual 검정 결과를 Supplementary에 제시하고, 위배 시 시간의존 Cox 또는 RMST 보완.', defEn: 'Defense: Report Schoenfeld residual tests in Supplement; use time-varying Cox or RMST if violated.' },
+    { id: 'c05', code: 'R-05', titleKo: '결측치 처리 불명확', titleEn: 'Opaque missing-data handling', descKo: '결측 비율과 처리 기준을 밝히지 않고 완전사례(complete-case)만 조용히 분석한 경우.', descEn: 'Dropping missing observations silently without reporting missingness rates or assumptions.', defKo: '사전 방어: 변수별 결측 비율 표 + 대체 방법(예: MICE) + complete-case 민감도 분석 제시.', defEn: 'Defense: Provide a missingness summary table, imputation method (e.g., MICE), and sensitivity check.' },
+    { id: 'c06', code: 'R-06', titleKo: '배치효과·기술적 교란 미검토', titleEn: 'Unaddressed batch or technical confounders', descKo: '검체 보관 방식, 라이브러리 프로토콜, 시퀀싱 런 차이를 검토하지 않은 경우.', descEn: 'Ignoring library prep, sequencing center, or specimen type differences across groups.', defKo: '사전 방어: 배치×그룹 교차표와 보정 전후 PCA/교란 보정 민감도 모형 제시.', defEn: 'Defense: Show batch×group cross-tabulation, pre/post PCA, and confounder-adjusted sensitivity models.' },
+    { id: 'c07', code: 'R-07', titleKo: '외부 검증 코호트 부재', titleEn: 'No external validation cohort', descKo: '단일 기관 데이터만으로 예후·바이오마커 성능을 주장한 경우.', descEn: 'Claiming generalizable biomarker or model performance from a single-center discovery set.', defKo: '사전 방어: TCGA/GEO 등 공개 코호트 재현을 우선 시도하고, 불가 시 외부 타당도 한계로 명시.', defEn: 'Defense: Attempt public-cohort validation (TCGA/GEO); if unavailable, explicitly qualify external validity.' },
+    { id: 'c08', code: 'R-08', titleKo: '관찰연구에서의 과도한 인과 표현', titleEn: 'Causal language in observational studies', descKo: '후향적·단면·상관 분석에서 "유발했다(caused)", "입증했다(proved)" 표현을 쓴 경우.', descEn: 'Using "caused", "drives", or "demonstrates" for observational or correlational findings.', defKo: '사전 방어: 관찰연구는 "associated with / linked to" 표현으로 전 원고 통일.', defEn: 'Defense: Audit the entire manuscript to replace causal verbs with "associated with" where appropriate.' },
+    { id: 'c09', code: 'R-09', titleKo: '자의적 컷오프 선택', titleEn: 'Arbitrary cutoff selection', descKo: '사전 근거 없이 결과를 가장 잘 갈라주는 임계값을 골라 주 결과로 제시한 경우.', descEn: 'Choosing a threshold post hoc to maximize separation without pre-specification.', defKo: '사전 방어: 연속형 분석 + 사전지정 컷오프 우선, 최적 컷오프는 민감도 분석으로만 격리.', defEn: 'Defense: Lead with continuous modeling and pre-specified cutoffs; isolate optimal cutoffs in sensitivity checks.' },
+    { id: 'c10', code: 'R-10', titleKo: '본문·표·그림 간 수치 불일치', titleEn: 'Number mismatch across text, tables, and figures', descKo: '초록·본문·Table 1·Figure 캡션의 표본 수나 HR/p값이 서로 어긋나는 경우(최속 신뢰도 손상).', descEn: 'Conflicting sample counts, HRs, or p-values between Abstract, Results, tables, and figures.', defKo: '사전 방어: 투고 직전 분석 산출물 CSV와 원고 수치를 교차 대조하는 자동 검증 수행.', defEn: 'Defense: Run a programmatic cross-check matching every prose number against final CSV/table outputs.' },
+    { id: 'c11', code: 'R-11', titleKo: '그림(Figure) 통계 표기 불명확', titleEn: 'Ambiguous statistical annotations on figures', descKo: '오차막대가 SD인지 SEM인지 CI인지, n이 세포인지 동물인지, 단측/양측 검정인지 빠진 경우.', descEn: 'Omitting error-bar definitions (SD/SEM/CI), exact n, test type, or sidedness in figure legends.', defKo: '사전 방어: 모든 Figure 캡션에 표본 단위 n, 오차막대 정의, 검정법, 다중검정 보정 규칙 명시.', defEn: 'Defense: Specify biological n, error-bar definition, exact test, and FDR rule in every legend.' },
+    { id: 'c12', code: 'R-12', titleKo: '코드·데이터 재현 접근 불가', titleEn: 'Unavailable code or data for reproducibility', descKo: '분석 스크립트와 데이터 접근 경로가 없어 리뷰어가 결과를 검증할 수 없는 경우.', descEn: 'No public repository or accession links allowing reviewers to verify analytical steps.', defKo: '사전 방어: GitHub 저장소 + Zenodo DOI + 데이터 접근번호(또는 제어 접근 안내) 사전 확보.', defEn: 'Defense: Prepare a clean GitHub repo, Zenodo archive DOI, and data accession/access statement.' },
+    { id: 'c13', code: 'R-13', titleKo: '소프트웨어·패키지 버전 누락', titleEn: 'Missing software and package versions', descKo: '"R과 Python을 사용했다"만 쓰고 핵심 패키지 버전과 참조 유전체 빌드를 빠뜨린 경우.', descEn: 'Citing "R and Python" without exact package versions, reference genome build, or GTF release.', defKo: '사전 방어: R/Python·핵심 패키지 버전, GRCh38/GENCODE 버전, 난수 시드를 Methods/Supplement에 수록.', defEn: 'Defense: Record exact tool versions, genome/annotation build, random seeds, and sessionInfo()/pip freeze.' },
+    { id: 'c14', code: 'R-14', titleKo: '기능적 검증 부재에 대한 방어 미비', titleEn: 'Unaddressed lack of functional validation', descKo: '계산 예측만으로 생물학적 기전을 단정하고 후속 검증 경계를 밝히지 않은 경우.', descEn: 'Overstating dry-lab predictions without wet-lab validation or orthogonal cohort corroboration.', defKo: '사전 방어: in vitro/in vivo 검증 또는 독립 코호트·단백질/약물 DB 직교 근거 보강 + 주장 범위 절제.', defEn: 'Defense: Pair with wet-lab validation or orthogonal cohort/protein evidence, and calibrate claims accurately.' },
+    { id: 'c15', code: 'R-15', titleKo: '형식적인 제한점(Limitations) 서술', titleEn: 'Generic or perfunctory Limitations paragraph', descKo: '"표본이 적다, 후향적이다" 한 줄로 끝내고 결론에 미치는 영향 방향을 안 적은 경우.', descEn: 'Listing generic caveats without analyzing how each bias could affect the study conclusions.', defKo: '사전 방어: 표본·기관·교란·배치·검증 부재 각각이 효과 크기를 어느 방향으로 편향시킬 수 있는지 구체 서술.', defEn: 'Defense: Discuss concrete study limits and explicitly state the likely direction of bias on key estimates.' }
+  ];
+
+  var TOTAL = PITFALLS.length + CRITIQUES.length;
+  var checkedMap = {};
+
+  function loadState() {
+    try { checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) { checkedMap = {}; }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap)); } catch (e) {}
+  }
+
+  function updateScore() {
+    var count = 0;
+    PITFALLS.concat(CRITIQUES).forEach(function (it) { if (checkedMap[it.id]) count++; });
+    var pct = Math.round((count / TOTAL) * 100);
+    var label = document.getElementById('score-label');
+    var fill = document.getElementById('meter-fill');
+    if (label) label.textContent = count + ' / ' + TOTAL + ' (' + pct + '%)';
+    if (fill) fill.style.width = pct + '%';
+  }
+
+  function renderList(containerId, items, lang) {
+    var en = lang === 'en';
+    var root = document.getElementById(containerId);
+    if (!root) return;
+    root.innerHTML = items.map(function (it) {
+      var isChecked = !!checkedMap[it.id];
+      return (
+        '<label class="audit-item' + (isChecked ? ' checked' : '') + '" data-id="' + it.id + '">' +
+          '<input type="checkbox"' + (isChecked ? ' checked' : '') + ' data-check="' + it.id + '">' +
+          '<span class="audit-num">' + it.code + '</span>' +
+          '<div>' +
+            '<div class="audit-title">' + (en ? it.titleEn : it.titleKo) + '</div>' +
+            '<div class="audit-desc">' + (en ? it.descEn : it.descKo) + '</div>' +
+            '<div class="audit-defense">' + (en ? it.defEn : it.defKo) + '</div>' +
+          '</div>' +
+        '</label>'
+      );
+    }).join('');
+
+    root.querySelectorAll('input[data-check]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var id = cb.dataset.check;
+        checkedMap[id] = cb.checked;
+        var row = cb.closest('.audit-item');
+        if (row) row.classList.toggle('checked', cb.checked);
+        saveState();
+        updateScore();
+      });
+    });
+  }
+
+  function renderAll(lang) {
+    renderList('list-pitfalls', PITFALLS, lang);
+    renderList('list-critiques', CRITIQUES, lang);
+    updateScore();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    loadState();
+    var lang = window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko';
+    renderAll(lang);
+
+    var resetBtn = document.getElementById('btn-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        checkedMap = {};
+        saveState();
+        renderAll(window.PAPERHWI_LANG || lang);
+      });
+    }
+  });
+
+  window.addEventListener('paperhwi:langchange', function (e) {
+    renderAll(e.detail.lang);
+  });
+})();
+</script>
+</body>
+</html>

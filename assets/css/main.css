@@ -2056,3 +2056,247 @@ h1, h2, h3, h4 {
     text-align: left;
   }
 }
+
+/* ==========================================================================
+   Dual-Track Collaboration & Consulting Cards, Open Research Calls & Note CTA
+   ========================================================================== */
+
+.dual-track-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.track-card {
+  padding: 36px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.track-card + .track-card {
+  border-left: 1px solid var(--line-strong);
+  background: var(--surface-tint);
+}
+
+.track-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.track-card.consulting-track .track-kicker {
+  color: var(--accent-2);
+}
+
+.track-card h3 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.28;
+  margin-bottom: 12px;
+}
+
+.track-card .track-lead {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.track-list {
+  border-top: 1px solid var(--line);
+}
+
+.track-list li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.track-list li strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.track-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.open-calls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--line);
+}
+
+.open-call-card {
+  background: var(--surface);
+  padding: 28px 26px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.open-call-card .oc-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.open-call-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.38;
+  margin: 8px 0 10px;
+}
+
+.open-call-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.68;
+}
+
+.open-call-card .oc-seek {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  background: var(--bg);
+  border-left: 2px solid var(--accent-2);
+  padding: 8px 10px;
+  line-height: 1.55;
+}
+
+.collab-principles {
+  margin-top: 28px;
+  padding: 22px 26px;
+  background: var(--navy-dark);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.collab-principles p {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 720px;
+  line-height: 1.65;
+}
+
+.collab-principles strong {
+  color: #5fd7bf;
+}
+
+.note-cta-box {
+  margin-top: 44px;
+  padding: 28px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+}
+
+.note-cta-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.note-cta-box h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.note-cta-box p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.68;
+  margin-bottom: 18px;
+}
+
+.note-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .dual-track-grid,
+  .open-calls-grid {
+    grid-template-columns: 1fr;
+  }
+  .track-card + .track-card {
+    border-left: none;
+    border-top: 1px solid var(--line-strong);
+  }
+}
+
+@media (max-width: 640px) {
+  .track-card {
+    padding: 26px 20px;
+  }
+  .note-cta-box {
+    padding: 22px 18px;
+  }
+}
+
+/* Print-friendly CV & Checklist Styles */
+@media print {
+  .site-header,
+  .site-footer,
+  .subnav-strip,
+  .no-print,
+  .social-links button,
+  .btn {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 100%;
+    padding: 0;
+  }
+  .sec,
+  .page-header {
+    padding: 18px 0 !important;
+    background: #ffffff !important;
+  }
+  .portrait-box {
+    max-width: 150px;
+  }
+  a {
+    color: #0f2942;
+  }
+}
+

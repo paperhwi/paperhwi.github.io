@@ -22,7 +22,7 @@
     <loc>https://paperhwi.github.io/notes/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://paperhwi.github.io/about/</loc>
@@ -33,31 +33,55 @@
   <url>
     <loc>https://paperhwi.github.io/consulting/</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://paperhwi.github.io/consulting/checklist/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://paperhwi.github.io/notes/pediatric-hgg-hr-confounding/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://paperhwi.github.io/notes/post.html?slug=pediatric-hgg-hr-confounding</loc>
+    <loc>https://paperhwi.github.io/notes/bulk-rnaseq-raw-count-vs-tpm/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://paperhwi.github.io/notes/post.html?slug=wet-and-dry-biology</loc>
+    <loc>https://paperhwi.github.io/notes/wet-and-dry-biology/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://paperhwi.github.io/notes/post.html?slug=small-n-omics-discipline</loc>
+    <loc>https://paperhwi.github.io/notes/clinical-survival-analysis-reviewer-traps/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://paperhwi.github.io/notes/omics-reviewer-defense-15-checks/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://paperhwi.github.io/notes/small-n-omics-discipline/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://paperhwi.github.io/notes/post.html?slug=ai-agents-in-biology</loc>
+    <loc>https://paperhwi.github.io/notes/ai-agents-in-biology/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 </urlset>
