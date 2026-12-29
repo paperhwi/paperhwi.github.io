@@ -67,10 +67,11 @@ window.PAPERHWI_DATA = {
       statusKo: '투고 진행 · Science Advances',
       modalityEn: 'Generative AI · scRNA-seq',
       modalityKo: '생성형 AI · scRNA-seq',
-      summaryEn: 'A diffusion-based generative framework that infers single-cell transcriptional profiles from patient bulk RNA-seq cohorts to sharpen disease discrimination and rare-population resolution across COVID-19 and sepsis benchmarks.',
-      summaryKo: '환자 bulk RNA-seq 코호트로부터 단일세포 수준의 전사체 프로파일을 생성해, COVID-19 및 패혈증 벤치마크에서 질환 변별력과 희귀 세포군 해상도를 높이는 확산 기반 생성 모델입니다.',
+      summaryEn: 'Developed with Virtual Human Lab — a diffusion-based generative framework that infers single-cell transcriptional profiles from patient bulk RNA-seq cohorts to sharpen disease discrimination and rare-population resolution across COVID-19 and sepsis benchmarks.',
+      summaryKo: 'Virtual Human Lab에서 진행 중인 연구로, 환자 bulk RNA-seq 코호트로부터 단일세포 수준의 전사체 프로파일을 생성해 COVID-19 및 패혈증 벤치마크에서 질환 변별력과 희귀 세포군 해상도를 높이는 확산 기반 생성 모델입니다.',
       links: [
-        { labelEn: 'Project Page ↗', labelKo: '프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
+        { labelEn: 'Virtual Human Lab ↗', labelKo: 'Virtual Human Lab ↗', url: 'https://www.virtualhumanlab.com/ko/' },
+        { labelEn: 'PBISC Project Page ↗', labelKo: 'PBISC 프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
         { labelEn: 'GitHub ↗', labelKo: 'GitHub ↗', url: 'https://github.com/paperhwi/PBISC_scRNAseq' }
       ]
     },
@@ -287,7 +288,8 @@ window.PAPERHWI_DATA = {
       roleEn: '1st Author',
       roleKo: '제1저자',
       links: [
-        { labelEn: 'Project page ↗', labelKo: '프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
+        { labelEn: 'Virtual Human Lab ↗', labelKo: 'Virtual Human Lab ↗', url: 'https://www.virtualhumanlab.com/ko/' },
+        { labelEn: 'PBISC Project Page ↗', labelKo: 'PBISC 프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
         { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/PBISC_scRNAseq' }
       ],
       pls: {
@@ -388,8 +390,8 @@ window.PAPERHWI_DATA = {
       kind: 'project',
       kindEn: 'SUBMISSION',
       kindKo: '논문 투고',
-      htmlEn: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell generative diffusion manuscript was submitted to <em>Science Advances</em> (1st author). Reproducible code is public on <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>.',
-      htmlKo: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell 생성 확산 모델 논문을 <em>Science Advances</em>에 투고했습니다 (제1저자). 재현 코드는 <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>에 공개되어 있습니다.'
+      htmlEn: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell generative diffusion manuscript (developed with <a class="text-link" href="https://www.virtualhumanlab.com/ko/" target="_blank" rel="noopener">Virtual Human Lab ↗</a>) was submitted to <em>Science Advances</em> (1st author). Code is public on <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>.',
+      htmlKo: '<a class="text-link" href="https://www.virtualhumanlab.com/ko/" target="_blank" rel="noopener">Virtual Human Lab ↗</a>에서 진행한 <strong>PBISC-Diffusion</strong> bulk-to-single-cell 생성 확산 모델 논문을 <em>Science Advances</em>에 투고했습니다 (제1저자). 코드는 <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>에 공개되어 있습니다.'
     },
     {
       date: 'Nov 17, 2026',
