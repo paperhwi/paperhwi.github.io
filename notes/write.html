@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="In-browser Markdown draft studio for composing and exporting notes for paperhwi.github.io.">
+  <title data-title-en="Draft Studio | Notes — Jong-Hwi Kim">글쓰기 스튜디오 | 김종휘 (Jong-Hwi Kim)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../projects/" data-en="Projects">Projects</a>
+      <a href="../publications/" data-en="Publications">Publications</a>
+      <a href="./" class="active" data-en="Notes">Notes</a>
+      <a href="../about/" data-en="About">About</a>
+      <a href="../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <div class="wrap">
+      <p class="eyebrow">Markdown Draft Studio · Local Autosave · Zero Backend</p>
+      <h1 data-en="Draft a New Note">새 글 작성 스튜디오</h1>
+      <p class="page-lead" data-en="Compose your thoughts in Markdown with live editorial preview. Drafts auto-save to your browser, and one click exports the ready-to-commit <code>.md</code> file and <code>notes/index.json</code> snippet.">브라우저에서 마크다운으로 생각을 적고 실제 사이트 디자인으로 미리보기할 수 있습니다. 초안은 브라우저에 자동 저장되며, 클릭 한 번으로 <code>notes/posts/</code>에 넣을 <code>.md</code> 파일과 <code>index.json</code> 항목을 내보낼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec-compact">
+    <div class="wrap">
+      <div class="studio-grid">
+        <!-- Left: Editor -->
+        <div class="studio-pane">
+          <h3 data-en="01 / MARKDOWN EDITOR">01 / 마크다운 편집기</h3>
+          <div class="studio-row">
+            <div class="studio-field">
+              <label for="d-title-ko" data-en="TITLE (KO)">제목 (한국어)</label>
+              <input id="d-title-ko" type="text" placeholder="예: 단일세포 모델 평가에서 자주 놓치는 것들">
+            </div>
+            <div class="studio-field">
+              <label for="d-title-en" data-en="TITLE (EN, OPTIONAL)">제목 (영어 · 선택)</label>
+              <input id="d-title-en" type="text" placeholder="Optional English title">
+            </div>
+          </div>
+
+          <div class="studio-row">
+            <div class="studio-field">
+              <label for="d-slug">SLUG (URL)</label>
+              <input id="d-slug" type="text" placeholder="my-new-thought">
+            </div>
+            <div class="studio-field">
+              <label for="d-date" data-en="DATE">작성일</label>
+              <input id="d-date" type="date">
+            </div>
+          </div>
+
+          <div class="studio-row">
+            <div class="studio-field">
+              <label for="d-cat" data-en="CATEGORY">카테고리</label>
+              <select id="d-cat">
+                <option value="Essay">Essay</option>
+                <option value="Biology × AI">Biology × AI</option>
+                <option value="Statistical Rigor">Statistical Rigor</option>
+                <option value="Research Notes">Research Notes</option>
+              </select>
+            </div>
+            <div class="studio-field">
+              <label for="d-tags" data-en="TAGS (COMMA SEPARATED)">태그 (쉼표 구분)</label>
+              <input id="d-tags" type="text" placeholder="Single-Cell, AI, Research">
+            </div>
+          </div>
+
+          <div class="studio-field">
+            <label for="d-summary" data-en="ONE-LINE SUMMARY">한 줄 요약</label>
+            <input id="d-summary" type="text" placeholder="목록에 표시될 짧은 요약을 적어주세요.">
+          </div>
+
+          <div class="studio-field">
+            <label for="d-body" data-en="BODY (MARKDOWN · OPTIONAL BILINGUAL SPLIT)">본문 (마크다운 · 영문 병기 시 &lt;!-- lang:en --&gt; 구분선 사용 가능)</label>
+            <textarea id="d-body" placeholder="## 첫 번째 생각&#10;&#10;여기에 자유롭게 글을 적어보세요..."></textarea>
+          </div>
+
+          <div class="studio-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-download-md" data-en="Download .md file">.md 파일 다운로드</button>
+            <button type="button" class="btn btn-ink btn-sm" id="btn-copy-json" data-en="Copy index.json entry">index.json 항목 복사</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear" data-en="Reset draft">초안 초기화</button>
+          </div>
+          <p id="studio-status" style="margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--accent);min-height:18px;"></p>
+        </div>
+
+        <!-- Right: Live Editorial Preview -->
+        <div class="studio-pane">
+          <h3 data-en="02 / LIVE EDITORIAL PREVIEW">02 / 실시간 미리보기</h3>
+          <div class="article-header" style="margin-bottom:24px;padding-bottom:18px;">
+            <div class="article-meta">
+              <span class="cat" id="p-cat">Essay</span>
+              <span>·</span>
+              <span id="p-date">2026-12-29</span>
+              <span>·</span>
+              <span id="p-read">1 min</span>
+            </div>
+            <h1 id="p-title" style="font-size:28px;">제목 미리보기</h1>
+            <p class="article-summary" id="p-summary" style="font-size:15px;">한 줄 요약이 여기에 표시됩니다.</p>
+          </div>
+          <div class="md-body" id="p-body" style="font-size:15.5px;"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;padding:20px 24px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;color:var(--muted);">
+        <strong style="color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:0.06em;">HOW TO PUBLISH ON GITHUB PAGES:</strong>
+        <span data-en=" 1) Save the downloaded <code>.md</code> file into <code>notes/posts/</code>. 2) Run <code>node scripts/build-notes.mjs</code> (or paste the copied JSON object into <code>notes/index.json</code>). 3) Commit &amp; push to <code>main</code>."> 1) 내려받은 <code>.md</code> 파일을 <code>notes/posts/</code>에 저장합니다. 2) <code>node scripts/build-notes.mjs</code>를 실행하거나(또는 복사한 JSON 항목을 <code>notes/index.json</code> 맨 위에 붙여넣기) 3) <code>main</code> 브랜치에 커밋·푸시하면 즉시 발행됩니다.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="padding-top:0;">
+      <span>© 2026 JONG-HWI KIM · NOTES DRAFT STUDIO</span>
+      <a href="./" class="inline-action" data-en="← Back to Notes">← 노트 목록으로</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/markdown.js"></script>
+<script>
+(function () {
+  var STORAGE_KEY = 'paperhwi_note_draft_v1';
+  var els = {
+    titleKo: document.getElementById('d-title-ko'),
+    titleEn: document.getElementById('d-title-en'),
+    slug: document.getElementById('d-slug'),
+    date: document.getElementById('d-date'),
+    cat: document.getElementById('d-cat'),
+    tags: document.getElementById('d-tags'),
+    summary: document.getElementById('d-summary'),
+    body: document.getElementById('d-body')
+  };
+
+  function todayIso() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function makeSlug(str) {
+    return (str || 'untitled-note')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-') || 'new-note';
+  }
+
+  function state() {
+    return {
+      titleKo: els.titleKo.value.trim(),
+      titleEn: els.titleEn.value.trim(),
+      slug: els.slug.value.trim() || makeSlug(els.titleEn.value || els.titleKo.value),
+      date: els.date.value || todayIso(),
+      category: els.cat.value,
+      tags: els.tags.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean),
+      summary: els.summary.value.trim(),
+      body: els.body.value
+    };
+  }
+
+  function buildFullMarkdown(st) {
+    var lines = [
+      '---',
+      'slug: ' + st.slug,
+      'date: ' + st.date,
+      'category: ' + st.category,
+      'titleKo: ' + (st.titleKo || st.titleEn || '제목 없음'),
+      'titleEn: ' + (st.titleEn || st.titleKo || 'Untitled Note'),
+      'summaryKo: ' + (st.summary || ''),
+      'summaryEn: ' + (st.summary || ''),
+      'tags: [' + st.tags.join(', ') + ']',
+      '---',
+      '',
+      st.body
+    ];
+    return lines.join('\n') + '\n';
+  }
+
+  function renderPreview() {
+    var st = state();
+    document.getElementById('p-cat').textContent = st.category;
+    document.getElementById('p-date').textContent = st.date;
+    document.getElementById('p-read').textContent = window.PaperhwiMarkdown.estimateReadMin(st.body) + ' min';
+    document.getElementById('p-title').textContent = st.titleKo || st.titleEn || '제목 미리보기';
+    document.getElementById('p-summary').textContent = st.summary || '한 줄 요약이 여기에 표시됩니다.';
+    var rendered = window.PaperhwiMarkdown.render(st.body.split('<!-- lang:en -->')[0] || '');
+    document.getElementById('p-body').innerHTML = rendered.html || '<p style="color:var(--muted);">마크다운 본문을 입력하면 실시간으로 렌더링됩니다.</p>';
+
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function setStatus(msg) {
+    document.getElementById('studio-status').textContent = msg;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    els.date.value = todayIso();
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) {
+        els.titleKo.value = saved.titleKo || '';
+        els.titleEn.value = saved.titleEn || '';
+        els.slug.value = saved.slug || '';
+        els.date.value = saved.date || todayIso();
+        els.cat.value = saved.category || 'Essay';
+        els.tags.value = (saved.tags || []).join(', ');
+        els.summary.value = saved.summary || '';
+        els.body.value = saved.body || '';
+      }
+    } catch (e) {}
+
+    Object.keys(els).forEach(function (k) {
+      els[k].addEventListener('input', renderPreview);
+    });
+    renderPreview();
+
+    document.getElementById('btn-download-md').addEventListener('click', function () {
+      var st = state();
+      var filename = st.date + '-' + st.slug + '.md';
+      var blob = new Blob([buildFullMarkdown(st)], { type: 'text/markdown;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setStatus('Downloaded: notes/posts/' + filename);
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', function () {
+      var st = state();
+      var entry = {
+        slug: st.slug,
+        file: 'posts/' + st.date + '-' + st.slug + '.md',
+        date: st.date,
+        category: st.category,
+        titleKo: st.titleKo || st.titleEn || '제목 없음',
+        titleEn: st.titleEn || st.titleKo || 'Untitled Note',
+        summaryKo: st.summary,
+        summaryEn: st.summary,
+        tags: st.tags,
+        readMin: window.PaperhwiMarkdown.estimateReadMin(st.body)
+      };
+      var json = JSON.stringify(entry, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json).then(function () {
+          setStatus('Copied notes/index.json entry to clipboard.');
+        });
+      } else {
+        setStatus(json);
+      }
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', function () {
+      Object.keys(els).forEach(function (k) { els[k].value = ''; });
+      els.date.value = todayIso();
+      els.cat.value = 'Essay';
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderPreview();
+      setStatus('Draft reset.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

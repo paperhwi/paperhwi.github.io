@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Publications and manuscripts by Jong-Hwi Kim (김종휘) — Peer-reviewed articles in Cancers and Neurochirurgie, plus manuscripts under transfer and preparation.">
+  <title data-title-en="Publications | Jong-Hwi Kim">논문 목록 | 김종휘 (Jong-Hwi Kim)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../projects/" data-en="Projects">Projects</a>
+      <a href="./" class="active" data-en="Publications">Publications</a>
+      <a href="../notes/" data-en="Notes">Notes</a>
+      <a href="../about/" data-en="About">About</a>
+      <a href="../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <div class="wrap">
+      <p class="eyebrow">Peer-Reviewed Articles &amp; Manuscripts</p>
+      <h1 data-en="Publications">Publications</h1>
+      <p class="page-lead" data-en="Peer-reviewed articles (2 published in 2026) and active manuscripts under transfer or preparation (4), each paired with a plain-language summary and reproducible code links where public.">출판 완료된 동료심사 논문(2026년 2편)과 트랜스퍼·투고 준비 중인 원고(4편)를 구분하여 정리했습니다. 각 항목에서 <strong>쉬운 요약(Plain-language summary)</strong>과 공개 코드 저장소를 바로 확인할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec-compact">
+    <div class="wrap">
+      <div class="filter-bar">
+        <div class="filter-tabs" id="pub-filters" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all" data-en="All (6)">전체 (6)</button>
+          <button type="button" class="filter-tab" data-filter="published" data-en="Peer-Reviewed (2)">출판 논문 (2)</button>
+          <button type="button" class="filter-tab" data-filter="preprint" data-en="In Submission / Prep (4)">트랜스퍼 · 준비 중 (4)</button>
+          <button type="button" class="filter-tab" data-filter="neuro-oncology" data-en="Neuro-Oncology">신경종양학</button>
+          <button type="button" class="filter-tab" data-filter="generative-ai" data-en="Generative AI">생성형 AI</button>
+          <button type="button" class="filter-tab" data-filter="multi-organ" data-en="Multi-Organ">다장기 생리학</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="pub-search" placeholder="제목, 저자, 저널 검색" data-en-placeholder="Search title, author, journal">
+        </div>
+      </div>
+
+      <div id="pub-root"></div>
+
+      <p style="margin-top:24px;font-family:var(--mono);font-size:11.5px;color:var(--muted);" data-en="* Denotes co-first authorship. Manuscripts listed under 'In Submission / Prep' are ongoing works clearly separated from peer-reviewed publications.">* 공동 제1저자를 표시합니다. '트랜스퍼 · 투고 준비' 항목은 동료심사가 완료된 출판 논문과 명확히 구분하여 표기했습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="../projects/" data-en="Projects (9)">프로젝트 (9)</a></li>
+          <li><a href="./" data-en="Publications">논문 목록</a></li>
+          <li><a href="../notes/" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="../notes/write.html" data-en="Markdown Draft Studio">글쓰기 스튜디오</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JONG-HWI KIM · PAPERHWI.GITHUB.IO</span>
+      <span>BUILT ON WARM PAPER · ZERO-BUILD STATIC ARCHITECTURE</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+(function () {
+  var activeFilter = 'all';
+  var searchQuery = '';
+  var openPls = {};
+
+  function matches(pub) {
+    if (activeFilter !== 'all') {
+      if (activeFilter === 'published' || activeFilter === 'preprint') {
+        if (pub.group !== activeFilter) return false;
+      } else if (pub.category !== activeFilter) {
+        return false;
+      }
+    }
+    var q = searchQuery.trim().toLowerCase();
+    if (q) {
+      var hay = (pub.title + ' ' + pub.venue + ' ' + pub.authorsHtml + ' ' + pub.categoryLabelEn + ' ' + pub.categoryLabelKo).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function renderPubs(lang) {
+    var en = lang === 'en';
+    var root = document.getElementById('pub-root');
+    var pubs = (window.PAPERHWI_DATA && window.PAPERHWI_DATA.publications) || [];
+    var filtered = pubs.filter(matches);
+
+    if (!filtered.length) {
+      root.innerHTML = '<div class="empty-state">' + (en ? 'No publications match your filter.' : '검색 조건에 맞는 논문이 없습니다.') + '</div>';
+      return;
+    }
+
+    var groups = [
+      { key: 'published', titleEn: '2026', titleKo: '2026', subEn: 'Peer-Reviewed', subKo: '동료심사 출판' },
+      { key: 'preprint', titleEn: 'Manuscripts', titleKo: '투고 · 준비 중', subEn: 'Transfer & In Prep', subKo: '트랜스퍼 및 원고 준비' }
+    ];
+
+    root.innerHTML = groups.map(function (g) {
+      var items = filtered.filter(function (p) { return p.group === g.key; });
+      if (!items.length) return '';
+
+      var rowsHtml = items.map(function (p) {
+        var isOpen = !!openPls[p.id];
+        var badgeCls = p.group === 'published' ? 'badge badge-published' : (p.id === 'ms-pbisc-diffusion' ? 'badge badge-review' : 'badge badge-prep');
+        var extLinks = p.links.map(function (lk) {
+          return '<a class="inline-action" href="' + lk.url + '" target="_blank" rel="noopener">' + (en ? lk.labelEn : lk.labelKo) + '</a>';
+        }).join('');
+
+        return (
+          '<article class="pub-row" id="' + p.id + '">' +
+            '<div class="pub-venue">' +
+              '<em>' + p.venue + '</em>' +
+              '<span>' + p.venueMeta + '</span>' +
+              '<span class="' + badgeCls + '">' + (en ? p.statusEn : p.statusKo) + '</span>' +
+            '</div>' +
+            '<div class="pub-cat-tag">' + (en ? p.categoryLabelEn : p.categoryLabelKo) + ' · ' + (en ? p.roleEn : p.roleKo) + '</div>' +
+            '<h3 class="pub-title">' + p.title + '</h3>' +
+            '<div class="pub-authors">' + p.authorsHtml + '</div>' +
+            '<div class="pub-actions">' +
+              '<button type="button" class="inline-action secondary" data-toggle-pls="' + p.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+                (isOpen ? (en ? 'Hide plain-language summary' : '쉬운 요약 닫기') : (en ? 'Plain-language summary' : '쉬운 요약 보기')) +
+              '</button>' +
+              extLinks +
+            '</div>' +
+            '<div class="pls-panel' + (isOpen ? ' open' : '') + '">' +
+              '<div class="pls-kicker">' + (en ? 'PLAIN-LANGUAGE SUMMARY' : '쉬운 연구 요약 · PLAIN-LANGUAGE SUMMARY') + '</div>' +
+              '<h4>' + (en ? p.pls.questionEn : p.pls.questionKo) + '</h4>' +
+              '<p>' + (en ? p.pls.bodyEn : p.pls.bodyKo) + '</p>' +
+              '<p class="pls-takeaway">' + (en ? p.pls.takeawayEn : p.pls.takeawayKo) + '</p>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      return (
+        '<div class="pub-group" id="' + g.key + '">' +
+          '<div class="pub-year-label">' +
+            '<h2>' + (en ? g.titleEn : g.titleKo) + '</h2>' +
+            '<span>' + (en ? g.subEn : g.subKo) + ' · ' + items.length + '</span>' +
+          '</div>' +
+          '<div>' + rowsHtml + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    root.querySelectorAll('[data-toggle-pls]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.dataset.togglePls;
+        openPls[id] = !openPls[id];
+        renderPubs(window.PAPERHWI_LANG || lang);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Auto-open plain-language summary if deep-linked via hash (#cancers-2026-phgg)
+    var hash = (window.location.hash || '').replace(/^#/, '');
+    if (hash && hash !== 'published' && hash !== 'preprint') {
+      openPls[hash] = true;
+    }
+
+    var lang = window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko';
+    renderPubs(lang);
+
+    document.querySelectorAll('#pub-filters .filter-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('#pub-filters .filter-tab').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderPubs(window.PAPERHWI_LANG || lang);
+      });
+    });
+
+    var search = document.getElementById('pub-search');
+    if (search) {
+      search.addEventListener('input', function () {
+        searchQuery = search.value;
+        renderPubs(window.PAPERHWI_LANG || lang);
+      });
+    }
+  });
+
+  window.addEventListener('paperhwi:langchange', function (e) {
+    renderPubs(e.detail.lang);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "wet-and-dry-biology",
+    "file": "posts/2026-12-28-wet-and-dry-biology.md",
+    "date": "2026-12-28",
+    "category": "Essay",
+    "titleKo": "실험대와 터미널을 함께 오가는 이유",
+    "titleEn": "Why I Work Across Both the Wet Bench and the Terminal",
+    "summaryKo": "직접 조직을 해리하고 세포를 정렬해 본 경험이 어떻게 단일세포 분석과 통계 모델링의 잘못된 가정을 걸러내는지 정리한 기록입니다.",
+    "summaryEn": "How hands-on experience with tissue dissociation, sorting, and primary culture exposes hidden assumptions in single-cell and multi-omics pipelines.",
+    "tags": [
+      "Wet-Dry",
+      "Single-Cell",
+      "Research Craft"
+    ],
+    "readMin": 2
+  },
+  {
+    "slug": "small-n-omics-discipline",
+    "file": "posts/2026-12-15-small-n-omics-discipline.md",
+    "date": "2026-12-15",
+    "category": "Statistical Rigor",
+    "titleKo": "소표본 오믹스에서의 통계적 규율: 세포 수는 표본 수가 아니다",
+    "titleEn": "Statistical Discipline in Small-n Omics: Replicates Are Not Cells",
+    "summaryKo": "단일세포 및 다장기 소표본 오믹스 분석에서 반복해서 마주치는 5가지 통계적 함정과, 이를 피하기 위한 감사 체크리스트를 정리했습니다.",
+    "summaryEn": "Five recurring statistical pitfalls in small-n single-cell and multi-organ omics — and the concrete auditing checklist I enforce before drafting any claim.",
+    "tags": [
+      "Biostatistics",
+      "Multi-Omics",
+      "Reproducibility"
+    ],
+    "readMin": 2
+  },
+  {
+    "slug": "ai-agents-in-biology",
+    "file": "posts/2026-12-01-ai-agents-in-biology.md",
+    "date": "2026-12-01",
+    "category": "Biology × AI",
+    "titleKo": "바이오 연구에서의 AI 에이전트: 파이프라인은 가속하되 판단은 위임하지 않기",
+    "titleEn": "AI Agents in Biomedical Research: Accelerating Pipelines Without Outsourcing Judgment",
+    "summaryKo": "코딩 에이전트와 생의학 DB 연동(MCP)이 연구 워크플로우를 어떻게 바꾸고 있으며, 인간 연구자가 끝까지 붙잡아야 할 검증 원칙은 무엇인지 정리했습니다.",
+    "summaryEn": "How coding agents and MCP-connected biomedical databases reshape day-to-day bioinformatics — and where human scientific judgment must stay strictly in the loop.",
+    "tags": [
+      "AI Agents",
+      "Bioinformatics",
+      "Workflow"
+    ],
+    "readMin": 2
+  }
+]

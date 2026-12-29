@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediBioDraft — Clinical, Spatial & Single-cell & bulk RNA-seq analysis and manuscript drafting for doctors and researchers. Current biostatistics & omics methods, AI-agent–augmented and human-verified. Free data review & consultation.">
+  <meta name="author" content="Jong-Hwi Kim">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MediBioDraft | Research Data Analysis & Manuscript Drafting">
+  <meta property="og:description" content="Clinical and RNA-seq data analysis, publication-ready figures, and manuscript drafts. Free data review, NDA/IRB compliant.">
+  <title data-title-en="MediBioDraft | Research Data Analysis &amp; Manuscript Drafting">MediBioDraft | 임상·오믹스 데이터 분석 및 논문 초안 작성</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    /* Consulting Page Specific Styles (Preserved intact from paperhwi.github.io backbone) */
+    .subnav-strip {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+    }
+    .subnav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 44px;
+      overflow-x: auto;
+    }
+    .subnav-brand {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .subnav-brand b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .subnav-links {
+      display: flex;
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .subnav-links a:hover {
+      color: var(--ink);
+    }
+    .subnav-links .n {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .hero { padding: 76px 0 88px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: end; }
+    .hero h1 { font-size: 56px; font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; margin-bottom: 32px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lead { font-size: 18px; font-weight: 600; color: var(--ink); border-left: 2px solid var(--accent); padding-left: 18px; margin-bottom: 22px; max-width: 600px; }
+    .hero .body { color: var(--muted); font-size: 15.5px; max-width: 600px; margin-bottom: 34px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--line); }
+    .stat { padding: 26px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-child(n+3) { border-bottom: none; }
+    .stat b { display: block; font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 10px; }
+    .stat .k { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    .stat .v { display: block; font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+
+    .band { background: var(--navy-dark); color: #fff; }
+    .band ul { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .band li { padding: 28px 24px; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+    .band li:first-child { border-left: none; padding-left: 0; }
+    .band b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+    .band span { font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+
+    .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-bottom: 52px; align-items: end; }
+    .sec-head h2 { font-size: 38px; font-weight: 600; line-height: 1.3; }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    .about-grid { display: grid; grid-template-columns: 340px 1fr; gap: 68px; }
+    .name { margin-top: 20px; }
+    .name h3 { font-size: 24px; font-weight: 700; letter-spacing: 0.02em; }
+    .name .en { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.14em; }
+    .name .role { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    .name .li { display: inline-flex; gap: 8px; margin-top: 14px; margin-right: 14px; font-family: var(--mono); font-size: 12.5px; color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    .bio p { font-size: 16.5px; line-height: 1.85; color: var(--text); margin-bottom: 18px; }
+    .creds { margin-top: 36px; }
+    .creds h4 { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 14px; }
+
+    .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .svc { background: var(--surface); padding: 34px 32px 36px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background 0.2s; }
+    .svc:hover { background: #fbfaf7; }
+    .svc .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 18px; }
+    .svc .top .arr { color: var(--muted); transition: transform 0.2s, color 0.2s; }
+    .svc:hover .top .arr { transform: translateX(4px); color: var(--accent); }
+    .svc h3 { font-size: 21px; font-weight: 600; margin-bottom: 10px; }
+    .svc p { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .svc li { font-size: 14px; padding: 8px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; }
+    .svc li::before { content: "·"; color: var(--accent); font-weight: 700; }
+
+    .methods { border-top: 1px solid var(--ink); }
+    .m-row { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+    .m-row .cat { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--accent); }
+    .m-row h3 { font-size: 20px; font-weight: 600; margin: 8px 0 8px; }
+    .m-row .d { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .m-row .grp + .grp { margin-top: 16px; }
+    .m-row .gl { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-size: 13px; padding: 4px 10px; background: var(--surface); border: 1px solid var(--line); color: var(--text); line-height: 1.5; }
+    .tags.m span { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+    .principle { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--surface); }
+    .principle div { padding: 22px 24px; border-right: 1px solid var(--line); }
+    .principle div:last-child { border-right: none; }
+    .principle b { display: block; font-size: 15px; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+    .principle span { font-size: 13.5px; color: var(--muted); }
+
+    .ai { background: var(--navy-dark); color: #fff; margin-top: 64px; padding: 52px 46px; }
+    .ai .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: #5fd7bf; margin-bottom: 18px; }
+    .ai-head { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: end; margin-bottom: 40px; }
+    .ai h3 { color: #fff; font-size: 31px; font-weight: 600; line-height: 1.3; }
+    .ai-head p { color: rgba(255, 255, 255, 0.66); font-size: 15px; }
+    .ai-steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255, 255, 255, 0.15); }
+    .ai-steps div { padding: 22px 22px 0 0; }
+    .ai-steps div + div { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+    .ai-steps .n { font-family: var(--mono); font-size: 12px; color: #5fd7bf; }
+    .ai-steps b { display: block; font-size: 16px; font-weight: 600; margin: 8px 0 6px; }
+    .ai-steps span { font-size: 13.5px; color: rgba(255, 255, 255, 0.62); line-height: 1.65; }
+    .ai-tools { margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+    .ai-tools .gl { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.5); margin-bottom: 10px; }
+    .ai-tools .tags span { background: transparent; border-color: rgba(255, 255, 255, 0.2); color: #fff; }
+
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--surface); }
+    .plan { padding: 32px 28px; border-right: 1px solid var(--line); position: relative; }
+    .plan:last-child { border-right: none; }
+    .plan.feat { box-shadow: inset 0 3px 0 var(--accent); }
+    .plan .tier { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+    .plan .flag { font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--accent-2); letter-spacing: 0; }
+    .plan h3 { font-size: 19px; font-weight: 600; margin: 12px 0 4px; }
+    .plan .q { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .plan li { font-size: 14px; padding: 8px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; }
+    .plan li::before { content: "—"; color: var(--accent); font-family: var(--mono); }
+    .note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+    .faq { max-width: 860px; }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; gap: 18px; align-items: baseline; padding: 22px 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .n { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 500; }
+    .faq summary .t { flex: 1; }
+    .faq summary::after { content: "+"; font-family: var(--mono); color: var(--accent); font-weight: 400; font-size: 18px; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { padding: 0 0 24px 38px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 68px; }
+    .contact-intro h2 { font-size: 38px; font-weight: 600; line-height: 1.3; margin-bottom: 20px; }
+    .contact-intro p { color: var(--muted); font-size: 15.5px; margin-bottom: 14px; }
+    .steps { margin: 32px 0; border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 44px 1fr; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .step .n { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; padding-top: 2px; }
+    .step b { display: block; font-size: 15px; color: var(--ink); font-weight: 600; }
+    .step span { font-size: 13.5px; color: var(--muted); }
+    .clines { font-size: 14px; }
+    .clines div { display: grid; grid-template-columns: 96px 1fr; padding: 6px 0; }
+    .clines .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); padding-top: 2px; }
+    .clines a { color: var(--accent); }
+
+    form { background: var(--surface); border: 1px solid var(--line); padding: 34px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 18px; }
+    .lb { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 7px; }
+    input[type=text], input[type=email], input[type=tel], select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--line); background: var(--bg);
+      font: inherit; font-size: 14.5px; color: var(--text); border-radius: 0;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+    textarea { resize: vertical; min-height: 120px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip { display: inline-block; font-size: 13px; padding: 7px 13px; border: 1px solid var(--line); color: var(--muted); cursor: pointer; background: var(--bg); transition: all 0.15s; }
+    .chips input:checked + .chip { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .hint { font-size: 12.5px; color: var(--muted); background: var(--bg); border-left: 2px solid var(--accent-2); padding: 10px 12px; margin-top: 8px; line-height: 1.6; }
+    .privacy { border: 1px solid var(--line); margin-bottom: 12px; }
+    .privacy summary { list-style: none; cursor: pointer; padding: 10px 12px; font-size: 13px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; }
+    .privacy summary::-webkit-details-marker { display: none; }
+    .privacy summary .tg { font-family: var(--mono); font-size: 11.5px; color: var(--accent); font-weight: 500; }
+    .privacy .box { padding: 4px 12px 12px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+    .privacy .box p { margin-top: 6px; }
+    .privacy .box b { color: var(--ink); }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; cursor: pointer; }
+    .consent input { margin-top: 4px; accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
+    form .btn-primary { width: 100%; justify-content: center; margin-top: 22px; padding: 16px; }
+    .fine { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .sec-head, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .band ul { grid-template-columns: repeat(3, 1fr); }
+      .band li:nth-child(4) { border-left: none; padding-left: 0; }
+      .band li:nth-child(n+4) { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+      .m-row { grid-template-columns: 1fr; gap: 18px; }
+      .ai-head { grid-template-columns: 1fr; gap: 18px; }
+      .ai-steps { grid-template-columns: 1fr 1fr; }
+      .ai-steps div:nth-child(3) { padding-left: 0; border-left: none; }
+      .principle, .plans { grid-template-columns: 1fr; }
+      .principle div, .plan { border-right: none; border-bottom: 1px solid var(--line); }
+      .principle div:last-child, .plan:last-child { border-bottom: none; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 56px; }
+      .hero h1 { font-size: 36px; }
+      .sec-head h2, .contact-intro h2 { font-size: 28px; }
+      .band ul { grid-template-columns: 1fr 1fr; }
+      .band li { padding: 18px 14px; border-left: none !important; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+      .band li:nth-child(odd) { padding-left: 0; }
+      .band li:nth-child(-n+2) { border-top: none; }
+      .svc-grid, .row { grid-template-columns: 1fr; }
+      .ai { padding: 34px 20px; }
+      .ai-steps { grid-template-columns: 1fr; }
+      .ai-steps div, .ai-steps div + div { padding: 16px 0; border-left: none; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+      form { padding: 22px 18px; }
+      .faq details p { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../projects/" data-en="Projects">Projects</a>
+      <a href="../publications/" data-en="Publications">Publications</a>
+      <a href="../notes/" data-en="Notes">Notes</a>
+      <a href="../about/" data-en="About">About</a>
+      <a href="./" class="nav-consulting active" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="subnav-strip">
+  <div class="wrap subnav-inner">
+    <a href="#top" class="subnav-brand">MediBio<b>Draft</b></a>
+    <nav class="subnav-links" aria-label="MediBioDraft sections">
+      <a href="#about"><span class="n">01 /</span><span data-en="About">소개</span></a>
+      <a href="#services"><span class="n">02 /</span><span data-en="Services">서비스</span></a>
+      <a href="#methods"><span class="n">03 /</span><span data-en="Methods">분석 역량</span></a>
+      <a href="#engagement"><span class="n">04 /</span><span data-en="Pricing">이용 안내</span></a>
+      <a href="#faq"><span class="n">05 /</span>FAQ</a>
+      <a href="#contact"><span class="n">06 /</span><span data-en="Contact">문의</span></a>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Bio Data Analyst · Clinical / Spatial &amp; Single-cell / Bulk RNA-seq · Seoul · KR</p>
+    <div class="hero-grid">
+      <div>
+        <h1 data-en="Turning clinical &amp;<br>omics data into<br><em>publishable papers.</em>">임상·오믹스 데이터를<br><em>출판 가능한 논문</em>으로<br>만듭니다.</h1>
+        <p class="lead" data-en="Trained at Seoul National University, with hands-on experience from wet-lab bench work to dry-lab analysis.">서울대학교 생명과학부 학부·대학원 출신, wet-lab과 dry-lab을 모두 경험한 바이오 데이터 분석가.</p>
+        <p class="body" data-en="Send your clinical data or raw sequencing files. Using current statistical methods, state-of-the-art R/Python packages, and AI-agent–augmented workflows, one analyst takes ownership from analysis to publication-ready figures, a manuscript draft, and submission strategy — every result verified by hand.">임상 데이터와 raw sequencing 파일을 받아, 최신 통계 방법론과 R·Python 분석 패키지, AI 에이전트 기반 워크플로우로 분석부터 publication-ready figure, 논문 초안, 투고 전략까지 한 명의 분석가가 직접 책임집니다. 모든 결과는 사람이 검증합니다.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary"><span data-en="Request a free data review">무료 데이터 검토 신청</span><span class="arr">→</span></a>
+          <a href="#services" class="btn btn-ghost" data-en="View services">서비스 보기</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>SNU</b><span class="k">Seoul National Univ.</span><span class="v" data-en="Biological Sciences, BSc &amp; graduate">생명과학부 학부·대학원</span></div>
+        <div class="stat"><b>Wet + Dry</b><span class="k">Full-stack</span><span class="v" data-en="Bench experiments to bioinformatics">실험부터 생물정보 분석까지</span></div>
+        <div class="stat"><b>AI + Human</b><span class="k">Agent workflow</span><span class="v" data-en="AI-accelerated, analyst-verified">AI 에이전트 가속 · 분석가 검증</span></div>
+        <div class="stat"><b>1:1</b><span class="k">Single analyst</span><span class="v" data-en="Intake to manuscript draft">접수부터 초안까지 1인 전담</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <ul>
+      <li><b data-en="1–2 days">1–2 영업일</b><span data-en="Free data review &amp; quote">무료 검토·견적 회신</span></li>
+      <li><b>NDA</b><span data-en="Work begins after signing">계약 체결 후 착수</span></li>
+      <li><b>IRB</b><span data-en="Institutional compliance">기관 규정 준수</span></li>
+      <li><b>R · Python</b><span data-en="Reproducible analysis">재현 가능한 분석</span></li>
+      <li><b data-en="Seoul metro">서울·수도권</b><span data-en="On-site meetings available">현장 방문 미팅</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-label"><span class="no">§ 01</span><span>ABOUT · <span data-en="Analyst">분석가 소개</span></span></div>
+    <div class="about-grid">
+      <div>
+        <div class="portrait-box">
+          <div class="portrait-monogram" aria-hidden="true">
+            <span class="init">JHK</span>
+            <div class="mono-line"></div>
+            <span class="mono-sub">MediBioDraft · SNU</span>
+          </div>
+          <img src="../assets/img/profile.jpg" alt="Jong-Hwi Kim" onerror="this.style.display='none'">
+        </div>
+        <div class="name">
+          <h3 data-en="Jong-Hwi Kim">김종휘</h3>
+          <div class="en">JONG-HWI KIM</div>
+          <div class="role" data-en="Bio Data Analyst · MediBioDraft">바이오 데이터 분석가 · MediBioDraft</div>
+          <a class="li" href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="li" href="../publications/" data-en="Publications →">논문 목록 →</a>
+        </div>
+      </div>
+      <div>
+        <div class="bio">
+          <p data-en="I trained in the School of Biological Sciences at Seoul National University (undergraduate and graduate), and work across both wet-lab bench experiments and dry-lab computational analysis.">서울대학교 생명과학부에서 학부와 대학원 과정을 수련했으며, 실험(wet-lab)과 전산 분석(dry-lab)을 모두 직접 수행해 왔습니다.</p>
+          <p data-en="I help clinicians, graduate students, and lab PIs turn clinical, spatial &amp; single-cell, and bulk RNA-seq data into clear results, publication-ready figures, and manuscript drafts. Because I understand how the data was generated, I can also advise on experimental design before sequencing and on validation experiments afterward.">임상의, 대학원생, 연구실 PI를 대상으로 임상·Spatial &amp; Single-cell·Bulk RNA-seq 데이터를 명확한 결과와 publication급 figure, 논문 초안으로 정리합니다. 데이터가 만들어지는 과정을 이해하기 때문에 시퀀싱 전 실험 설계와 분석 후 검증 실험까지 함께 자문할 수 있습니다.</p>
+          <p data-en="I continuously track and apply newly released methods and packages, from classical biostatistics to deep-learning single-cell models, and use the latest AI agents for literature mining, pipeline development, and code review. AI speeds up the work; every number, figure, and claim is verified by me before delivery.">고전적 생물통계부터 딥러닝 기반 single-cell 모델까지 새로 발표되는 방법론과 패키지를 지속적으로 추적·적용하며, 문헌·데이터베이스 탐색, 파이프라인 개발, 코드 검토에 최신 AI 에이전트를 적극 활용합니다. AI로 속도를 높이되, 모든 수치·figure·주장은 전달 전 직접 검증합니다.</p>
+        </div>
+        <div class="creds">
+          <h4>CREDENTIALS &amp; TOOLING</h4>
+          <div class="cred-grid">
+            <div class="cred"><span class="k">EDUCATION</span><b data-en="Seoul National Univ.">서울대학교</b><span data-en="Biological Sciences">생명과학부 학부·대학원</span></div>
+            <div class="cred"><span class="k">EXPERTISE</span><b>Wet &amp; Dry lab</b><span data-en="Bench to biostatistics">실험부터 생물통계·생물정보까지</span></div>
+            <div class="cred"><span class="k">LANGUAGES</span><b>R · Python · Bash</b><span>Bioconductor · scverse · Nextflow</span></div>
+            <div class="cred"><span class="k">STATISTICS</span><b data-en="Clinical biostatistics">임상 생물통계 전반</b><span data-en="Survival, causal inference, mixed models, Bayesian">생존분석 · 인과추론 · 혼합모형 · 베이지안</span></div>
+            <div class="cred"><span class="k">OMICS</span><b>Single-cell · Spatial · Bulk</b><span>Seurat v5 · scvi-tools · DESeq2</span></div>
+            <div class="cred"><span class="k">AI AGENTS</span><b>Claude Code · MCP</b><span data-en="Agent-driven literature, database &amp; code workflows">문헌·DB 탐색 및 코드 개발 에이전트</span></div>
+            <div class="cred"><span class="k">REPRODUCIBILITY</span><b>Git · Docker · conda</b><span data-en="Versioned code &amp; environments delivered">코드·실행 환경 버전 관리 및 전달</span></div>
+            <div class="cred"><span class="k">VISUALIZATION</span><b>Prism · BioRender · Figma</b><span data-en="Figures, graphical abstracts, posters">Figure, graphical abstract, 포스터</span></div>
+            <div class="cred"><span class="k">MEETING</span><b>Online · On-site</b><span data-en="Seoul metro on-site visits">서울·수도권 현장 방문</span></div>
+            <div class="cred"><span class="k">COMPLIANCE</span><b>NDA · IRB</b><span data-en="COPE / ICMJE aligned">COPE / ICMJE 기준 준수</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="services">
+  <div class="wrap">
+    <div class="sec-label"><span class="no">§ 02</span><span>SERVICES · <span data-en="What I do">서비스</span></span></div>
+    <div class="sec-head">
+      <h2 data-en="From raw data<br>to a manuscript draft.">Raw data부터<br>논문 초안까지.</h2>
+      <p data-en="Scope is defined around your data type and goals. Consulting is also available before data generation, to design experiments around the question you want to answer.">데이터 종류와 연구 목적에 맞춰 분석 범위를 설계합니다. 데이터 생성 전 단계에서 실험 목적에 맞는 설계 자문도 가능합니다.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="top"><span>01 / CLINICAL DATA</span><span class="arr">→</span></div>
+        <h3 data-en="Clinical Data Analysis">임상 데이터 분석</h3>
+        <p data-en="Statistical analysis of cohort and retrospective data, built toward a clinically meaningful story.">코호트·후향적 임상 데이터를 통계적으로 분석해 임상적으로 의미 있는 스토리를 도출합니다.</p>
+        <ul>
+          <li data-en="Descriptive statistics &amp; group comparisons">기술 통계 · 그룹 간 비교</li>
+          <li data-en="Survival analysis (Kaplan-Meier, Cox regression)">생존분석 (Kaplan-Meier, Cox regression)</li>
+          <li data-en="Multivariate regression &amp; prognostic modeling">다변량 회귀 · 예후 모델링</li>
+          <li data-en="Cross-validation with public data (GEO, TCGA)">공개 데이터(GEO, TCGA) 교차 검증</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="top"><span>02 / SPATIAL &amp; SINGLE-CELL</span><span class="arr">→</span></div>
+        <h3 data-en="Spatial &amp; Single-cell RNA-seq">Spatial &amp; Single-cell RNA-seq</h3>
+        <p data-en="End-to-end processing from raw FASTQ or h5ad/h5 files through QC, clustering, and annotation.">Raw FASTQ 또는 h5ad/h5 파일부터 QC, 클러스터링, 세포유형 주석까지 전 과정을 진행합니다.</p>
+        <ul>
+          <li data-en="QC &amp; MAD-based filtering (scverse standard)">QC · MAD 기반 필터링 (scverse 기준)</li>
+          <li data-en="Clustering, cell-type annotation, DEG">Clustering · cell-type annotation · DEG</li>
+          <li data-en="Batch correction &amp; integration (scVI, scANVI)">Batch correction · 통합 (scVI, scANVI)</li>
+          <li data-en="Trajectory &amp; cell-cell interaction">Trajectory · cell-cell interaction</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="top"><span>03 / BULK RNA-SEQ</span><span class="arr">→</span></div>
+        <h3 data-en="Bulk RNA-seq Analysis">Bulk RNA-seq 분석</h3>
+        <p data-en="Standardized quantification with nf-core, followed by differential expression and pathway analysis.">nf-core 표준 파이프라인으로 정량한 뒤 차등발현·경로 분석을 수행합니다.</p>
+        <ul>
+          <li data-en="Alignment &amp; quantification (nf-core/rnaseq)">정렬 · 정량 (nf-core/rnaseq)</li>
+          <li data-en="DEG (DESeq2 / edgeR) &amp; GSEA">DEG (DESeq2 / edgeR) · GSEA</li>
+          <li>Volcano plot · correlation matrix</li>
+          <li data-en="Integration with clinical variables">임상 변수와의 통합 분석</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="top"><span>04 / MANUSCRIPT &amp; CONSULTING</span><span class="arr">→</span></div>
+        <h3 data-en="Manuscript &amp; Consulting">논문 · 컨설팅</h3>
+        <p data-en="Results packaged for submission, with meetings online or on-site at your lab or hospital.">결과를 투고 가능한 형태로 정리하고, 온라인 또는 연구실·병원 현장에서 설명합니다.</p>
+        <ul>
+          <li data-en="Publication-ready figures (300 DPI+) &amp; graphical abstract">Publication-ready figure (300 DPI+) · graphical abstract</li>
+          <li data-en="Manuscript draft, target journals &amp; submission strategy">논문 초안 · 타겟 저널 · 투고 전략</li>
+          <li data-en="Conference posters &amp; slides (with script)">학회 포스터 · 발표 자료 (대본 포함)</li>
+          <li data-en="Lab meeting talks &amp; follow-up experiment design">랩미팅 발표 · 후속 검증 실험 설계 자문</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="methods">
+  <div class="wrap">
+    <div class="sec-label"><span class="no">§ 03</span><span>METHODS · <span data-en="Analytical toolkit">분석 역량</span></span></div>
+    <div class="sec-head">
+      <h2 data-en="Current methods,<br>chosen with evidence.">최신 방법론을,<br>근거 있게 선택합니다.</h2>
+      <p data-en="New statistical and omics methods are published every month. I keep up with new packages and benchmark studies, and propose the method best suited to your question and data — with the rationale written into your Methods section.">통계·오믹스 방법론은 매달 새로 발표됩니다. 최신 패키지와 벤치마크 연구를 지속적으로 검토해, 연구 질문과 데이터에 가장 적합한 방법을 선택 근거와 함께 제안합니다.</p>
+    </div>
+
+    <div class="methods">
+      <div class="m-row">
+        <div>
+          <span class="cat">01 / STATISTICS &amp; CLINICAL</span>
+          <h3 data-en="Clinical Biostatistics">임상 생물통계</h3>
+          <p class="d" data-en="Models matched to study design, with assumption checks and sensitivity analyses.">연구 설계에 맞는 모형을 선택하고, 가정 검토와 민감도 분석까지 수행합니다.</p>
+        </div>
+        <div>
+          <div class="grp"><span class="gl">METHODS</span><div class="tags">
+            <span data-en="Survival (KM, Cox PH, time-varying Cox)">생존분석 (KM, Cox PH, time-varying Cox)</span>
+            <span data-en="Competing risks (Fine–Gray)">경쟁위험 (Fine–Gray)</span>
+            <span data-en="Propensity scores (PSM, IPTW)">성향점수 (PSM, IPTW)</span>
+            <span data-en="Mixed-effects models · GEE">혼합효과 모형 · GEE</span>
+            <span data-en="Multiple imputation (MICE)">다중대체 (MICE)</span>
+            <span data-en="Prediction models · nomogram · ROC / DCA">예측모형 · nomogram · ROC / DCA</span>
+            <span data-en="Bayesian models">베이지안 모형</span>
+            <span data-en="Power &amp; sample size">검정력 · 표본수 산정</span>
+          </div></div>
+          <div class="grp"><span class="gl">PACKAGES</span><div class="tags m">
+            <span>survival</span><span>rms</span><span>lme4</span><span>MatchIt</span><span>WeightIt</span><span>mice</span><span>brms</span><span>tidymodels</span><span>lifelines</span><span>statsmodels</span>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="m-row">
+        <div>
+          <span class="cat">02 / SINGLE-CELL &amp; SPATIAL</span>
+          <h3 data-en="Single-cell &amp; Spatial Omics">Single-cell · Spatial 오믹스</h3>
+          <p class="d" data-en="From raw data to integration, annotation, and functional interpretation with current community-standard tools.">Raw 데이터부터 통합·주석·기능 해석까지 최신 커뮤니티 표준 도구로 처리합니다.</p>
+        </div>
+        <div>
+          <div class="grp"><span class="gl">METHODS</span><div class="tags">
+            <span data-en="Ambient RNA &amp; doublet removal">Ambient RNA · doublet 제거</span>
+            <span data-en="Integration &amp; batch correction">통합 · batch correction</span>
+            <span data-en="Automated cell-type annotation">자동 cell-type annotation</span>
+            <span>Trajectory · RNA velocity</span>
+            <span>Cell-cell communication</span>
+            <span>Gene regulatory network</span>
+            <span data-en="Spatial deconvolution &amp; niche analysis">Spatial deconvolution · niche 분석</span>
+            <span>Multiome (RNA + ATAC)</span>
+          </div></div>
+          <div class="grp"><span class="gl">PACKAGES</span><div class="tags m">
+            <span>Scanpy</span><span>Seurat v5</span><span>scvi-tools</span><span>Harmony</span><span>CellBender</span><span>scDblFinder</span><span>CellTypist</span><span>scVelo</span><span>CellRank</span><span>CellChat</span><span>LIANA+</span><span>pySCENIC</span><span>Squidpy</span><span>cell2location</span><span>Signac</span><span>ArchR</span>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="m-row">
+        <div>
+          <span class="cat">03 / BULK &amp; MULTI-OMICS</span>
+          <h3 data-en="Bulk &amp; Multi-omics">Bulk · Multi-omics</h3>
+          <p class="d" data-en="Standardized pipelines plus reanalysis of public cohorts for validation.">표준 파이프라인 분석과 공개 코호트 재분석을 통한 검증까지 연결합니다.</p>
+        </div>
+        <div>
+          <div class="grp"><span class="gl">METHODS</span><div class="tags">
+            <span data-en="Alignment &amp; quantification">정렬 · 정량</span>
+            <span data-en="Differential expression">차등발현</span>
+            <span>Pathway · GSEA · GSVA</span>
+            <span>Co-expression network</span>
+            <span>Immune deconvolution</span>
+            <span data-en="Public cohort reanalysis (TCGA, GEO)">공개 코호트 재분석 (TCGA, GEO)</span>
+            <span data-en="Multi-omics factor analysis">멀티오믹스 통합</span>
+          </div></div>
+          <div class="grp"><span class="gl">PACKAGES</span><div class="tags m">
+            <span>nf-core/rnaseq</span><span>STAR</span><span>Salmon</span><span>DESeq2</span><span>edgeR</span><span>limma-voom</span><span>fgsea</span><span>clusterProfiler</span><span>GSVA</span><span>WGCNA</span><span>ComBat-seq</span><span>BayesPrism</span><span>TCGAbiolinks</span><span>MOFA+</span>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="m-row">
+        <div>
+          <span class="cat">04 / MACHINE LEARNING</span>
+          <h3 data-en="Machine Learning">머신러닝</h3>
+          <p class="d" data-en="Interpretable prediction models and biomarker selection, validated beyond the training set.">해석 가능한 예측 모형과 biomarker 선별을 학습 데이터 밖에서까지 검증합니다.</p>
+        </div>
+        <div>
+          <div class="grp"><span class="gl">METHODS</span><div class="tags">
+            <span data-en="Feature selection (LASSO, elastic net)">변수 선택 (LASSO, elastic net)</span>
+            <span data-en="Ensembles (random forest, gradient boosting)">앙상블 (random forest, gradient boosting)</span>
+            <span data-en="Nested CV &amp; external validation">Nested CV · 외부 검증</span>
+            <span data-en="Model interpretation (SHAP)">모델 해석 (SHAP)</span>
+            <span data-en="Deep representation learning">딥러닝 표현 학습</span>
+          </div></div>
+          <div class="grp"><span class="gl">PACKAGES</span><div class="tags m">
+            <span>scikit-learn</span><span>glmnet</span><span>XGBoost</span><span>LightGBM</span><span>SHAP</span><span>PyTorch</span>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="m-row">
+        <div>
+          <span class="cat">05 / REPRODUCIBILITY</span>
+          <h3 data-en="Reproducible Delivery">재현 가능한 전달</h3>
+          <p class="d" data-en="Every analysis is left as re-runnable code in a pinned environment.">모든 분석을 다시 실행 가능한 코드와 고정된 실행 환경으로 남깁니다.</p>
+        </div>
+        <div>
+          <div class="grp"><span class="gl">PRACTICES</span><div class="tags">
+            <span data-en="Version control">버전 관리</span>
+            <span data-en="Containerized environments">컨테이너 실행 환경</span>
+            <span data-en="Pipeline automation">파이프라인 자동화</span>
+            <span data-en="Code-embedded reports">코드 포함 분석 리포트</span>
+          </div></div>
+          <div class="grp"><span class="gl">TOOLS</span><div class="tags m">
+            <span>Git</span><span>conda / uv</span><span>Docker</span><span>Nextflow</span><span>Snakemake</span><span>Quarto</span><span>Jupyter</span><span>renv</span>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div><b data-en="Justified method choice">방법 선택의 근거</b><span data-en="Choices grounded in benchmarks and original papers, stated in Methods.">벤치마크와 원 논문을 기준으로 선택하고, 그 이유를 Methods에 명시합니다.</span></div>
+      <div><b data-en="Assumptions &amp; sensitivity">가정 · 민감도 검토</b><span data-en="Model assumptions checked; results stress-tested with alternative models.">통계 가정을 확인하고, 대안 모형으로 결과의 안정성을 점검합니다.</span></div>
+      <div><b data-en="Full traceability">완전한 추적성</b><span data-en="Code, package versions, and seeds delivered with results.">코드, 패키지 버전, random seed를 결과와 함께 전달합니다.</span></div>
+    </div>
+
+    <div class="ai">
+      <div class="kicker">AI-AUGMENTED · HUMAN-VERIFIED</div>
+      <div class="ai-head">
+        <h3 data-en="Faster and broader with the latest AI agents.<br>Verified by a human, end to end.">최신 AI 에이전트로 더 빠르고 넓게.<br>검증은 끝까지 사람이.</h3>
+        <p data-en="I use AI coding agents and biomedical databases connected via MCP throughout the analysis. Less time on repetitive work means more time on your research question and interpretation.">AI 코딩 에이전트와 MCP로 연결된 생의학 데이터베이스를 분석 전 과정에 활용합니다. 반복 작업에 드는 시간을 줄이고, 그만큼 연구 질문과 해석에 집중합니다.</p>
+      </div>
+      <div class="ai-steps">
+        <div><span class="n">01</span><b data-en="Literature &amp; evidence">문헌 · 근거 탐색</b><span data-en="Systematic agent-driven searches of PubMed, bioRxiv, and ClinicalTrials.gov to map prior work and gaps.">PubMed, bioRxiv, ClinicalTrials.gov를 에이전트로 체계적으로 탐색해 선행연구와 연구 공백을 정리합니다.</span></div>
+        <div><span class="n">02</span><b data-en="Target &amp; drug context">타깃 · 약물 DB 연계</b><span data-en="Open Targets, ChEMBL, UniProt, STRING, and Reactome queries add biological context to results.">Open Targets, ChEMBL, UniProt, STRING, Reactome 조회로 결과의 생물학적 맥락을 보강합니다.</span></div>
+        <div><span class="n">03</span><b data-en="Pipeline development">파이프라인 개발</b><span data-en="Coding agents build and refactor analysis code quickly, with tests to catch errors.">코딩 에이전트로 분석 코드를 빠르게 구축·리팩터링하고, 테스트로 오류를 줄입니다.</span></div>
+        <div><span class="n">04</span><b data-en="Human verification">분석가 검증</b><span data-en="Every line of code, number, figure, and citation is checked by me. Patient-identifiable data is never entered into external AI services.">모든 코드·수치·figure·인용은 직접 확인합니다. 환자 식별 정보는 외부 AI 서비스에 입력하지 않습니다.</span></div>
+      </div>
+      <div class="ai-tools">
+        <span class="gl">AGENTS &amp; CONNECTED SOURCES</span>
+        <div class="tags m"><span>Claude Code</span><span>MCP</span><span>PubMed</span><span>bioRxiv</span><span>ClinicalTrials.gov</span><span>Open Targets</span><span>ChEMBL</span><span>UniProt</span><span>STRING</span><span>Reactome</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="engagement">
+  <div class="wrap">
+    <div class="sec-label"><span class="no">§ 04</span><span>ENGAGEMENT · <span data-en="Pricing">이용 안내</span></span></div>
+    <div class="sec-head">
+      <h2 data-en="Quoted per project,<br>after a free review.">무료 검토 후<br>프로젝트별 견적.</h2>
+      <p data-en="Quotes depend on data scale (sample size, sequencing depth), analytical complexity, and writing scope. You decide whether to proceed after seeing the quote.">데이터 규모(샘플 수, 시퀀싱 depth), 분석 복잡도, 집필 범위에 따라 산정합니다. 견적 확인 후 진행 여부를 결정하시면 됩니다.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="tier">BASIC</div>
+        <h3 data-en="Single-dataset analysis">단일 데이터셋 분석</h3>
+        <div class="q" data-en="Custom quote">맞춤 견적</div>
+        <ul>
+          <li data-en="Bulk RNA-seq QC &amp; differential expression">Bulk RNA-seq QC · 차등발현 분석</li>
+          <li data-en="Basic clinical statistics">임상 데이터 기초 통계</li>
+          <li data-en="3–5 publication-ready figures">Publication-ready figure 3–5종</li>
+          <li data-en="Analysis report (PDF)">분석 리포트 (PDF)</li>
+        </ul>
+      </div>
+      <div class="plan feat">
+        <div class="tier">STANDARD <span class="flag" data-en="Most requested">가장 많이 찾는 구성</span></div>
+        <h3 data-en="Analysis + manuscript direction">분석 + 논문 방향 제안</h3>
+        <div class="q" data-en="Custom quote">맞춤 견적</div>
+        <ul>
+          <li data-en="In-depth spatial &amp; single-cell / bulk RNA-seq">Spatial &amp; Single-cell / Bulk 심층 분석</li>
+          <li data-en="Integrated clinical analysis (e.g., survival)">임상 통합 분석 (생존분석 등)</li>
+          <li data-en="Storyline &amp; abstract draft">스토리라인 · 초록 초안</li>
+          <li data-en="One online consulting session">온라인 컨설팅 1회</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="tier">PREMIUM</div>
+        <h3 data-en="Full draft + on-site consulting">논문 초안 + 현장 컨설팅</h3>
+        <div class="q" data-en="Custom quote">맞춤 견적</div>
+        <ul>
+          <li data-en="Integrated clinical + omics analysis">임상 + 오믹스 통합 분석</li>
+          <li data-en="Full manuscript draft (Intro–Discussion)">논문 초안 전체 (Intro–Discussion)</li>
+          <li data-en="Target journals &amp; submission strategy">타겟 저널 · 투고 전략</li>
+          <li data-en="On-site consulting visit">현장 방문 컨설팅</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" data-en="* All data is handled under IRB/institutional rules, and work begins only after a Non-Disclosure Agreement (NDA) is signed.">* 모든 데이터는 IRB·기관 규정에 따라 처리하며, 비밀유지계약(NDA) 체결 후 착수합니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-label"><span class="no">§ 05</span><span>FAQ · <span data-en="Questions">자주 묻는 질문</span></span></div>
+    <div class="faq">
+      <details open>
+        <summary><span class="n">01</span><span class="t" data-en="What kind of data can I send?">어떤 데이터를 보내야 하나요?</span></summary>
+        <p data-en="Clinical data as Excel/CSV; RNA-seq as raw FASTQ, a processed count matrix, or h5ad/h5 files. If you're unsure what format you have, we'll check it together after intake.">임상 데이터는 엑셀/CSV, RNA-seq은 raw FASTQ·count matrix·h5ad/h5 파일 모두 가능합니다. 형식을 정확히 모르셔도 접수 후 함께 확인합니다.</p>
+      </details>
+      <details>
+        <summary><span class="n">02</span><span class="t" data-en="Can I apply without IRB approval?">IRB 승인 전에도 접수할 수 있나요?</span></summary>
+        <p data-en="Yes. IRB approval is required before raw clinical or human-derived data is transferred, but you can submit an inquiry and receive protocol advice before approval.">가능합니다. 임상·인체유래물 raw 데이터 전달 전에는 IRB 승인이 필요하지만, 승인 전에도 접수와 프로토콜 자문은 받으실 수 있습니다.</p>
+      </details>
+      <details>
+        <summary><span class="n">03</span><span class="t" data-en="Is this ghostwriting? How is authorship handled?">대필인가요? 저자 지위는 어떻게 되나요?</span></summary>
+        <p data-en="No. Analysis and drafting are provided as research support; authors review, verify, and approve every result and claim, and retain full responsibility for the manuscript. Support is disclosed per journal policy, and authorship or acknowledgement is agreed upfront based on ICMJE criteria. We do not offer undisclosed ghostwriting, guest authorship, or authorship-for-sale.">아닙니다. 분석과 초안은 연구 지원 서비스로 제공되며, 저자가 모든 결과와 주장을 직접 검토·승인하고 원고에 대한 책임을 집니다. 지원 사실은 저널 정책에 따라 명시하고, 공동저자 또는 사사 여부는 ICMJE 기준에 따라 사전에 협의합니다. 미표기 대필, 명의 저자, 저자 자격 매매는 제공하지 않습니다.</p>
+      </details>
+      <details>
+        <summary><span class="n">04</span><span class="t" data-en="Where are on-site meetings available?">현장 미팅은 어디까지 가능한가요?</span></summary>
+        <p data-en="In person across Seoul and the greater metropolitan area. Elsewhere, we meet by video (Zoom / Google Meet) or arrange a visit separately.">서울·수도권은 직접 방문하며, 그 외 지역은 화상 미팅(Zoom / Google Meet) 또는 별도 협의로 진행합니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="contact">
+  <div class="wrap">
+    <div class="sec-label"><span class="no">§ 06</span><span>INQUIRY · <span data-en="Free consultation">무료 상담 신청</span></span></div>
+    <div class="contact-grid">
+      <div class="contact-intro">
+        <h2 data-en="Share an outline of your data. We reply within 1–2 business days.">데이터 개요를 보내주시면<br>1–2 영업일 내 회신합니다.</h2>
+        <p data-en="Describe your data type, research question, and timeline. Large raw files (FASTQ, etc.) are exchanged later through a secure upload link.">데이터 종류, 연구 질문, 희망 일정을 알려주세요. 대용량 raw 파일(FASTQ 등)은 접수 확인 후 보안 업로드 링크로 전달받습니다.</p>
+        <div class="steps">
+          <div class="step"><span class="n">01</span><div><b data-en="Intake">접수</b><span data-en="Data type, IRB status, research background">데이터 종류 · IRB 현황 · 연구 배경</span></div></div>
+          <div class="step"><span class="n">02</span><div><b data-en="Free review &amp; quote">무료 검토 · 견적</b><span data-en="Scope, timeline, and cost proposed">분석 범위 · 일정 · 비용 안내</span></div></div>
+          <div class="step"><span class="n">03</span><div><b data-en="NDA &amp; analysis">NDA · 분석</b><span data-en="Secure transfer, QC → analysis, interim updates">보안 전달, QC → 분석, 중간 공유</span></div></div>
+          <div class="step"><span class="n">04</span><div><b data-en="Delivery &amp; meeting">결과 전달 · 미팅</b><span data-en="Figures, draft, submission strategy">Figure · 초안 · 투고 전략 논의</span></div></div>
+        </div>
+        <div class="clines">
+          <div><span class="k">EMAIL</span><a href="mailto:scott1506@naver.com">scott1506@naver.com</a></div>
+          <div><span class="k">LOCATION</span><span data-en="Seoul, Korea · online nationwide">서울 · 온라인 전국</span></div>
+          <div><span class="k">SECURITY</span><span data-en="NDA before data transfer · IRB compliant">NDA 후 데이터 전달 · IRB 준수</span></div>
+        </div>
+      </div>
+
+      <form action="https://formspree.io/f/xojoorpy" method="POST">
+        <input type="hidden" name="_subject" value="[BioDraft] 새로운 상담 신청이 접수되었습니다">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="row">
+          <div class="field">
+            <label class="lb" for="f-name" data-en="NAME / AFFILIATION">이름 / 소속</label>
+            <input id="f-name" type="text" name="name" placeholder="홍길동 / OO대학교병원" data-en-placeholder="Jane Doe / XYZ University Hospital" required>
+          </div>
+          <div class="field">
+            <label class="lb" for="f-email" data-en="EMAIL">이메일</label>
+            <input id="f-email" type="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label class="lb" for="f-phone" data-en="PHONE">연락처</label>
+            <input id="f-phone" type="tel" name="phone" placeholder="010-0000-0000" data-en-placeholder="+82 10-0000-0000">
+          </div>
+          <div class="field">
+            <label class="lb" for="f-meet" data-en="MEETING TYPE">희망 미팅 방식</label>
+            <select id="f-meet" name="meeting_type">
+              <option data-en="Online meeting">온라인 미팅</option>
+              <option data-en="On-site meeting">현장 방문 미팅</option>
+              <option data-en="Undecided">미정 / 추후 논의</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lb" data-en="DATA TYPE (SELECT ALL THAT APPLY)">데이터 종류 (중복 선택)</span>
+          <div class="chips">
+            <label><input type="checkbox" name="data_type" value="임상 데이터"><span class="chip" data-en="Clinical">임상 데이터</span></label>
+            <label><input type="checkbox" name="data_type" value="Spatial & Single-cell RNA-seq"><span class="chip">Spatial &amp; Single-cell</span></label>
+            <label><input type="checkbox" name="data_type" value="Bulk RNA-seq"><span class="chip">Bulk RNA-seq</span></label>
+            <label><input type="checkbox" name="data_type" value="ATAC-seq / Multiome"><span class="chip">ATAC-seq / Multiome</span></label>
+            <label><input type="checkbox" name="data_type" value="기타 오믹스"><span class="chip" data-en="Other omics">기타 오믹스</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lb" for="f-irb" data-en="IRB APPROVAL STATUS">IRB 승인 여부</label>
+          <select id="f-irb" name="irb_status">
+            <option value="" data-en="Please select">선택해 주세요</option>
+            <option value="IRB 승인 완료" data-en="Approved">IRB 승인 완료</option>
+            <option value="심사 진행 중 (승인 전)" data-en="Under review">심사 진행 중 (승인 전)</option>
+            <option value="아직 신청 전 - 자문 필요" data-en="Not yet submitted — advice needed">아직 신청 전 — 자문 필요</option>
+            <option value="해당 없음 (임상/인체유래물 아님)" data-en="Not applicable (no clinical/human-derived data)">해당 없음 (임상·인체유래물 아님)</option>
+          </select>
+          <div class="hint" data-en="Raw clinical or human-derived data is transferred only after IRB approval is confirmed. Inquiries and protocol advice are available before approval.">임상·인체유래물 raw 데이터는 IRB 승인 확인 후에만 전달받습니다. 승인 전에도 접수와 프로토콜 자문은 가능합니다.</div>
+        </div>
+        <div class="field">
+          <label class="lb" for="f-msg" data-en="RESEARCH BACKGROUND &amp; REQUEST">연구 배경 및 요청 사항</label>
+          <textarea id="f-msg" name="message" placeholder="예: 대장암 환자 100명 코호트 임상 데이터와 tumor/normal bulk RNA-seq 데이터가 있습니다. 예후 관련 유전자를 찾고 논문 방향을 제안받고 싶습니다." data-en-placeholder="e.g., Clinical data from a 100-patient colorectal cancer cohort plus tumor/normal bulk RNA-seq. I'd like to identify prognostic genes and get direction for a manuscript."></textarea>
+        </div>
+
+        <details class="privacy">
+          <summary><span data-en="Privacy notice">개인정보 수집·이용 안내</span><span class="tg" data-en="VIEW">자세히</span></summary>
+          <div class="box">
+            <p data-en="<b>Items</b> Name, affiliation, email, phone, research background and request, IRB status"><b>수집 항목</b> 이름, 소속, 이메일, 연락처, 연구 배경 및 요청 내용, IRB 승인 현황</p>
+            <p data-en="<b>Purpose</b> Confirming requests, estimating quotes, scheduling consultations"><b>수집 목적</b> 상담 신청 확인, 분석 견적 산정, 컨설팅 일정 조율</p>
+            <p data-en="<b>Retention</b> 6 months after consultation ends, then destroyed (or as required by law if a contract is signed)"><b>보유 기간</b> 상담 종료 후 6개월간 보관 후 파기 (계약 체결 시 관계 법령에 따른 기간 동안 보관)</p>
+            <p data-en="Raw clinical or human-derived files are not collected at this stage and are received only through a separate secure channel after IRB approval.">임상 데이터·인체유래물 관련 raw 파일은 본 접수 단계에서 수집하지 않으며, IRB 승인 확인 후 별도의 보안 채널로만 전달받습니다.</p>
+            <p data-en="You may decline consent; however, this may limit our ability to process your request.">귀하는 개인정보 수집·이용에 동의하지 않을 권리가 있으며, 미동의 시 상담 신청 진행이 제한될 수 있습니다.</p>
+          </div>
+        </details>
+        <label class="consent">
+          <input type="checkbox" name="privacy_consent" value="동의함" required>
+          <span data-en="I agree to the collection and use of my personal information. (Required)">위 개인정보 수집 및 이용에 동의합니다. (필수)</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary"><span data-en="Submit inquiry">상담 신청 보내기</span><span class="arr">→</span></button>
+        <p class="fine" data-en="Information is used only for consultation and analysis; a separate NDA is signed when needed.">제출 정보는 상담·분석 목적 외에 사용하지 않으며, 필요 시 별도 NDA를 체결합니다.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>MediBioDraft</span>
+        </a>
+        <p data-en="Clinical &amp; omics research data analysis and manuscript consulting by Jong-Hwi Kim.">김종휘 연구원이 운영하는 임상·오믹스 데이터 분석 및 논문 전략 컨설팅 플랫폼.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research Hub">Research Hub</h4>
+        <ul>
+          <li><a href="../" data-en="Home">홈</a></li>
+          <li><a href="../projects/" data-en="Projects (9)">프로젝트 (9)</a></li>
+          <li><a href="../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="../notes/" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="MediBioDraft">MediBioDraft</h4>
+        <ul>
+          <li><a href="#services" data-en="Services">서비스</a></li>
+          <li><a href="#methods" data-en="Methods">분석 역량</a></li>
+          <li><a href="#engagement" data-en="Pricing">이용 안내</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:scott1506@naver.com">scott1506@naver.com</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울 · 온라인 전국</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MEDIBIODRAFT · JONG-HWI KIM</span>
+      <span>SCOTT1506@NAVER.COM · SEOUL, KOREA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

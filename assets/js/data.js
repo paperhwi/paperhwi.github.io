@@ -1,0 +1,419 @@
+/* ==========================================================================
+   data.js — Single Source of Truth for Projects, Publications & Updates
+   All patent-sensitive or unpublished mechanistic details are strictly excluded.
+   ========================================================================== */
+
+window.PAPERHWI_DATA = {
+  pillars: [
+    {
+      id: 'generative-ai',
+      num: '01',
+      nameEn: 'Generative Omics & Virtual Cell',
+      nameKo: '생성형 오믹스 · 가상 세포',
+      shortEn: 'GENERATIVE OMICS & AI',
+      descEn: 'Building generative diffusion and neural dynamical models that infer single-cell states from bulk transcriptomes and predict multiome trajectories under perturbation.',
+      descKo: 'Bulk 전사체에서 단일세포 상태를 복원하는 확산 모델과, 섭동에 따른 크로마틴·전사체 동역학을 예측하는 신경망 모델을 개발합니다.',
+      vizId: 'viz-generative',
+      vizCaptionEn: '<strong>Synthetic manifold illustration:</strong> Conditioning a latent diffusion process on bulk RNA-seq profiles to reconstruct cell-state structure across disease cohorts (PBISC-Diffusion concept).',
+      vizCaptionKo: '<strong>합성 매니폴드 개념도:</strong> Bulk RNA-seq 프로파일을 조건으로 잠재 확산 모델을 구동해 질환 코호트의 단일세포 상태를 복원하는 과정 (PBISC-Diffusion 개념).'
+    },
+    {
+      id: 'neuro-oncology',
+      num: '02',
+      nameEn: 'Neuro-Oncology & Developmental Lineages',
+      nameKo: '신경종양학 · 발생 계통 프로그램',
+      shortEn: 'NEURO-ONCOLOGY LINEAGES',
+      descEn: 'Mapping how embryonic positional programs, lineage identity, and tumor immune states organize transcriptional heterogeneity, metabolic vulnerability, and patient survival across pediatric and adult brain tumors.',
+      descKo: '소아·성인 뇌종양에서 발생학적 위치 프로그램, 세포 계통 정체성, 종양 면역 상태가 전사체 이질성과 대사 취약성, 환자 생존에 미치는 영향을 규명합니다.',
+      vizId: 'viz-neuro',
+      vizCaptionEn: '<strong>Synthetic immune & lineage gradient:</strong> Ordered transcriptional continuum separating Immune-high, Immune-intermediate, and Immune-low states across diffuse glioma diagnoses.',
+      vizCaptionKo: '<strong>면역·계통 연속체 개념도:</strong> 미만성 신경교종에서 Immune-high, Immune-intermediate, Immune-low 상태를 가르는 연속적 전사체 스펙트럼.'
+    },
+    {
+      id: 'immunology-multiorgan',
+      num: '03',
+      nameEn: 'Tissue Immunology & Multi-Organ Physiology',
+      nameKo: '조직 면역학 · 다장기 생리학',
+      shortEn: 'IMMUNOLOGY & MULTI-ORGAN',
+      descEn: 'Dissecting how endocrine state, environmental exposure, and local tissue niches reshape immune repertoires and cross-organ transcriptional and metabolic networks.',
+      descKo: '내분비 상태, 환경적 스트레스, 조직 미세환경이 조직 특이적 면역세포 정체성과 다장기 전사체·대사체 네트워크를 어떻게 재편하는지 연구합니다.',
+      vizId: 'viz-multiorgan',
+      vizCaptionEn: '<strong>Cross-organ axis illustration:</strong> Coordinated transcriptional and systemic metabolic coupling across bone, skeletal muscle, adipose tissue, and liver under dual endocrine–metabolic perturbation.',
+      vizCaptionKo: '<strong>다장기 축 개념도:</strong> 호르몬 결핍과 대사 스트레스 하에서 뼈·골격근·지방조직·간 사이의 전사체 및 대사체 연동 구조.'
+    },
+    {
+      id: 'stem-platform',
+      num: '04',
+      nameEn: 'Stem Cell Biology & Research Infrastructure',
+      nameKo: '줄기세포 생물학 · 연구 분석 플랫폼',
+      shortEn: 'STEM CELL & PLATFORM',
+      descEn: 'Combining hands-on murine stem cell bench research with reproducible bioinformatics pipelines and clinical–omics analytical consulting through MediBioDraft.',
+      descKo: '마우스 모델 기반의 wet-lab 줄기세포 연구와 더불어, 재현 가능한 바이오인포매틱스 파이프라인 및 MediBioDraft 연구 분석 플랫폼을 운영합니다.',
+      vizId: 'viz-platform',
+      vizCaptionEn: '<strong>Wet-to-dry feedback loop:</strong> Translating experimental designs into audited multi-omics pipelines, statistical sensitivity checks, and testable wet-lab hypotheses.',
+      vizCaptionKo: '<strong>Wet-to-Dry 순환 구조:</strong> 실험 설계에서 감사된 멀티오믹스 파이프라인, 통계 민감도 검증, 후속 실험 가설로 이어지는 워크플로우.'
+    }
+  ],
+
+  projects: [
+    {
+      id: 'pbisc-diffusion',
+      num: '01',
+      pillar: 'generative-ai',
+      titleEn: 'PBISC-Diffusion: Bulk-to-Single-Cell Generative Modeling',
+      titleKo: 'PBISC-Diffusion: Bulk-to-Single-Cell 생성 확산 모델',
+      status: 'review',
+      statusEn: 'Under Transfer · Nat Commun',
+      statusKo: '트랜스퍼 진행 · Nat Commun',
+      modalityEn: 'Generative AI · scRNA-seq',
+      modalityKo: '생성형 AI · scRNA-seq',
+      summaryEn: 'A diffusion-based generative framework that infers single-cell transcriptional profiles from patient bulk RNA-seq cohorts to sharpen disease discrimination and rare-population resolution across COVID-19 and sepsis benchmarks.',
+      summaryKo: '환자 bulk RNA-seq 코호트로부터 단일세포 수준의 전사체 프로파일을 생성해, COVID-19 및 패혈증 벤치마크에서 질환 변별력과 희귀 세포군 해상도를 높이는 확산 기반 생성 모델입니다.',
+      links: [
+        { labelEn: 'Project Page ↗', labelKo: '프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
+        { labelEn: 'GitHub ↗', labelKo: 'GitHub ↗', url: 'https://github.com/paperhwi/PBISC_scRNAseq' }
+      ]
+    },
+    {
+      id: 'skin-oskm',
+      num: '02',
+      pillar: 'generative-ai',
+      titleEn: 'SkinOSKM-MultiWorld: Paired Multiome Dynamics of Reprogramming',
+      titleKo: 'SkinOSKM-MultiWorld: 역분화 멀티오믹스 동역학 모델링',
+      status: 'active',
+      statusEn: 'Active Study',
+      statusKo: '진행 중',
+      modalityEn: 'Multiome (RNA+ATAC) · Neural SDE',
+      modalityKo: '멀티오믹스 · Neural SDE',
+      summaryEn: 'Modeling coupled chromatin accessibility and transcriptomic trajectories during OSKM partial reprogramming across human dermal fibroblasts and epidermal keratinocytes using multi-modal representation learning and coupled neural SDEs.',
+      summaryKo: '인간 진피 섬유아세포와 표피 각질형성세포의 OSKM 부분 역분화 과정에서 크로마틴 접근성과 전사체 궤적을 결합 신경 확률미분방정식(Coupled Neural SDE)으로 모델링하는 계산 연구입니다.',
+      links: [
+        { labelEn: 'Local / Pre-Release', labelKo: '비공개 개발 중', url: null }
+      ]
+    },
+    {
+      id: 'pediatric-hgg',
+      num: '03',
+      pillar: 'neuro-oncology',
+      titleEn: 'Transcriptomic Immune States in Pediatric Diffuse High-Grade Gliomas',
+      titleKo: '소아 미만성 고등급 신경교종의 전사체 면역 상태와 생존',
+      status: 'published',
+      statusEn: 'Published · Cancers 2026',
+      statusKo: '출판 · Cancers 2026',
+      modalityEn: 'Bulk RNA-seq · Deconvolution · Survival',
+      modalityKo: 'Bulk RNA-seq · 디컨볼루션 · 생존분석',
+      summaryEn: 'Resolved an ordered Immune-high / Immune-intermediate / Immune-low continuum across 343 pediatric diffuse high-grade gliomas (OpenPedCan v15), dissecting molecular subgroup contributions, anatomical variance, and technical confounders in survival modeling.',
+      summaryKo: 'OpenPedCan v15 기반 소아 미만성 고등급 신경교종 343례에서 Immune-high / intermediate / low 연속체를 규명하고, 분자 아형·해부학적 위치 및 기술적 교란변수가 생존 예측에 미치는 영향을 정밀 분석했습니다.',
+      links: [
+        { labelEn: 'Paper (DOI) ↗', labelKo: '논문 (DOI) ↗', url: 'https://doi.org/10.3390/cancers18223680' },
+        { labelEn: 'GitHub ↗', labelKo: 'GitHub ↗', url: 'https://github.com/paperhwi/pediatric_glioma_immuneprofiling' }
+      ]
+    },
+    {
+      id: 'zic3-gbm',
+      num: '04',
+      pillar: 'neuro-oncology',
+      titleEn: 'ZIC3 Developmental Transcriptional Axis in IDH-Wildtype Glioblastoma',
+      titleKo: 'IDH-야생형 교모세포종에서의 ZIC3 발생 전사 축',
+      status: 'published',
+      statusEn: 'Published · Neurochirurgie 2026',
+      statusKo: '출판 · Neurochirurgie 2026',
+      modalityEn: 'TCGA · scRNA-seq · Clinical Survival',
+      modalityKo: 'TCGA · scRNA-seq · 임상 생존',
+      summaryEn: 'Identified ZIC3 expression as an independent favorable prognostic marker bridging neural-lineage programs and hypoxia-adaptive metabolic states across bulk TCGA and single-cell IDH-wildtype glioblastoma cohorts.',
+      summaryKo: 'TCGA 및 단일세포 IDH-야생형 교모세포종 코호트에서 ZIC3 발현이 신경 계통 프로그램과 저산소 적응 대사 상태를 가르는 독립적 예후 인자임을 규명했습니다.',
+      links: [
+        { labelEn: 'Paper (DOI) ↗', labelKo: '논문 (DOI) ↗', url: 'https://doi.org/10.1016/j.neuchi.2026.101864' },
+        { labelEn: 'PubMed ↗', labelKo: 'PubMed ↗', url: 'https://pubmed.ncbi.nlm.nih.gov/42562067/' }
+      ]
+    },
+    {
+      id: 'meningioma-positional',
+      num: '05',
+      pillar: 'neuro-oncology',
+      titleEn: 'Axial HOX Methylation & Cranial ALX3 Positional Programs in Meningioma',
+      titleKo: '수막종의 축 방향 HOX 메틸화 및 두개골 ALX3 위치 프로그램',
+      status: 'prep',
+      statusEn: 'In Prep · J. Neuro-Oncol.',
+      statusKo: '투고 준비 · J. Neuro-Oncol.',
+      modalityEn: 'DNA Methylation · Transcriptomics · CNV',
+      modalityKo: 'DNA 메틸화 · 전사체 · CNV',
+      summaryEn: 'Characterizing developmental positional memory in meningioma — showing axial HOX methylation gradients, focal cranial ALX3 regionalization, and beyond-dosage anterior ALX3 attenuation emerging downstream of chr1p loss.',
+      summaryKo: '수막종에서 발생학적 위치 기억(축 방향 HOX 메틸화 구배와 국소 두개골 ALX3 영역화) 및 1p 결실 이후 나타나는 유전자 용량 이상의 전방 ALX3 감쇠를 멀티오믹스로 규명한 연구입니다.',
+      links: [
+        { labelEn: 'GitHub ↗', labelKo: 'GitHub ↗', url: 'https://github.com/paperhwi/Meningioma_Positional_Programs' }
+      ]
+    },
+    {
+      id: 'gpx4-lineage',
+      num: '06',
+      pillar: 'neuro-oncology',
+      titleEn: 'Lineage & Melanocytic State Governing Basal GPX4 Dependency in GBM & Melanoma',
+      titleKo: '교모세포종과 흑색종의 기저 GPX4 의존성을 결정하는 계통·멜라닌세포 상태',
+      status: 'prep',
+      statusEn: 'In Prep · Cancers',
+      statusKo: '투고 준비 · Cancers',
+      modalityEn: 'DepMap CRISPR · CTRPv2 · Pharmacogenomics',
+      modalityKo: 'DepMap CRISPR · CTRPv2 · 약물유전체',
+      summaryEn: 'Cross-lineage pharmacogenomic analysis of DepMap CRISPR and CTRPv2 screens demonstrating that developmental lineage and melanocytic differentiation state — rather than BRAF V600E mutation alone — govern basal GPX4 ferroptosis dependency.',
+      summaryKo: 'DepMap CRISPR 및 CTRPv2 약물 스크리닝 데이터를 통합 분석해, BRAF V600E 변이 단독이 아닌 세포 계통과 멜라닌세포 분화 상태가 기저 GPX4 의존성을 결정함을 규명한 연구입니다.',
+      links: [
+        { labelEn: 'GitHub ↗', labelKo: 'GitHub ↗', url: 'https://github.com/paperhwi/BRAF_pigmentation_GPX4_lineage' }
+      ]
+    },
+    {
+      id: 'ovx-ethanol',
+      num: '07',
+      pillar: 'immunology-multiorgan',
+      titleEn: 'Four-Organ Transcriptomic & Metabolomic Axis Under Estrogen Loss and Ethanol',
+      titleKo: '에스트로겐 결핍과 만성 알코올 노출의 4-장기 전사체·대사체 축',
+      status: 'prep',
+      statusEn: 'In Prep · JCSM',
+      statusKo: '투고 준비 · JCSM',
+      modalityEn: 'Multi-Organ RNA-seq · Targeted Metabolomics',
+      modalityKo: '다장기 RNA-seq · 표적 대사체학',
+      summaryEn: 'Integrative 2×2 factorial multi-organ profiling across whole bone, skeletal muscle, visceral adipose tissue, and liver with strict analytical range auditing, sensitivity modeling, and cross-organ axis testing.',
+      summaryKo: '뼈·골격근·내장지방·간 4개 장기를 대상으로 2×2 요인 설계 전사체·표적 대사체 데이터를 엄격한 분석 범위 감사와 민감도 검증 하에 통합 분석한 연구입니다.',
+      links: [
+        { labelEn: 'GitHub ↗', labelKo: 'GitHub ↗', url: 'https://github.com/paperhwi/OVXE_WholeBone_Muscle_axis' }
+      ]
+    },
+    {
+      id: 'mammary-bcell',
+      num: '08',
+      pillar: 'immunology-multiorgan',
+      titleEn: 'Single-Cell Atlas of Tissue-Imprinted Mammary Gland B Lymphocytes',
+      titleKo: '마우스 유선 조직 특이적 B 림프구 단일세포 아틀라스',
+      status: 'active',
+      statusEn: 'Active · Wet + Dry',
+      statusKo: '진행 중 · Wet + Dry',
+      modalityEn: 'BD Rhapsody scRNA-seq · Cross-Study Integration',
+      modalityKo: 'BD Rhapsody scRNA-seq · 교차 통합',
+      summaryEn: 'Profiling virgin and pregnant murine mammary gland and bone marrow B-cell compartments at single-cell resolution, pairing stringent label auditing and ambient-RNA validation with public murine and human breast reference integration.',
+      summaryKo: '미임신·임신 마우스 유선과 골수 B 세포를 단일세포 수준으로 프로파일링하고, 엄격한 라벨 감사·ambient RNA 검증 및 공개 마우스/인간 유방 레퍼런스 통합을 수행 중인 연구입니다.',
+      links: [
+        { labelEn: 'Private · Unpublished', labelKo: '비공개 · 미출판', url: null }
+      ]
+    },
+    {
+      id: 'stem-crosstalk-platform',
+      num: '09',
+      pillar: 'stem-platform',
+      titleEn: 'Hormone-Responsive Mammary Stem Cell Crosstalk & MediBioDraft Platform',
+      titleKo: '호르몬 반응성 유선 줄기세포 상호작용 연구 & MediBioDraft 플랫폼',
+      status: 'live',
+      statusEn: 'Active Lab + Live Platform',
+      statusKo: '연구 진행 + 플랫폼 운영',
+      modalityEn: 'Murine Wet Lab · Clinical & Omics Consulting',
+      modalityKo: '마우스 Wet Lab · 임상·오믹스 컨설팅',
+      summaryEn: 'Parallel wet-lab doctoral research on hormone-regulated hematopoietic–epithelial stem cell interactions during mammary tissue remodeling (details embargoed prior to publication), alongside MediBioDraft — an end-to-end clinical biostatistics, single-cell/spatial omics, and manuscript consulting service.',
+      summaryKo: '유선 조직 리모델링 과정에서의 호르몬 조절 조혈–상피 줄기세포 상호작용에 관한 박사 과정 실험 연구(출판 전 세부 내용 비공개)와 함께, 임상·오믹스 데이터 분석 및 논문 초안 컨설팅 플랫폼 MediBioDraft를 운영하고 있습니다.',
+      links: [
+        { labelEn: 'Open MediBioDraft →', labelKo: 'MediBioDraft 바로가기 →', url: '../consulting/' }
+      ]
+    }
+  ],
+
+  publications: [
+    {
+      id: 'cancers-2026-phgg',
+      year: '2026',
+      group: 'published',
+      category: 'neuro-oncology',
+      categoryLabelEn: 'Neuro-Oncology',
+      categoryLabelKo: '신경종양학',
+      venue: 'Cancers',
+      venueMeta: '2026; 18(22): 3680',
+      statusEn: 'Published',
+      statusKo: '출판',
+      title: 'Transcriptomic Immune States and Survival in Pediatric Diffuse High-Grade Gliomas',
+      authorsHtml: 'Suhmi Chung, <strong>Jong Hwi Kim</strong>, Young Hyun Cho',
+      roleEn: '2nd Author',
+      roleKo: '제2저자',
+      links: [
+        { labelEn: 'Original paper ↗', labelKo: '원문 보기 ↗', url: 'https://doi.org/10.3390/cancers18223680' },
+        { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/pediatric_glioma_immuneprofiling' }
+      ],
+      pls: {
+        questionEn: 'Do pediatric diffuse high-grade gliomas fall into distinct immune microenvironments, and does immune infiltration truly predict survival once technical confounders are accounted for?',
+        questionKo: '소아 미만성 고등급 신경교종은 뚜렷한 면역 미세환경 상태로 구분되는가? 그리고 기술적 교란변수를 보정한 뒤에도 면역 침윤이 실제 생존을 예측하는가?',
+        bodyEn: 'Analyzing 343 pediatric diffuse high-grade gliomas from OpenPedCan v15, we resolved an ordered transcriptomic continuum spanning Immune-high (n = 122), Immune-intermediate (n = 144), and Immune-low (n = 77) states across diagnoses. Molecular classification explained ~6.1% and tumor location ~1.0% of immune variance. Importantly, while baseline models suggested lower mortality in Immune-high tumors (adjusted HR 0.62), accounting for post-mortem specimen inclusion and RNA library preparation attenuated the effect (HR 0.76) — highlighting why uniform diagnostic tissue processing is essential before translating immune signatures into clinical prognostication.',
+        bodyKo: 'OpenPedCan v15 코호트의 소아 미만성 고등급 신경교종 343례를 분석한 결과, 진단을 가로질러 Immune-high(122례), Immune-intermediate(144례), Immune-low(77례)로 이어지는 연속적 전사체 스펙트럼을 확인했습니다. 분자 진단 아형이 면역 변동의 약 6.1%, 종양 위치가 약 1.0%를 설명했습니다. 특히 초기 모형에서 관찰된 Immune-high 군의 생존 이점(보정 HR 0.62)은 부검 검체 포함 여부와 RNA 라이브러리 차이를 추가 보정하자 크게 약화(HR 0.76)되었으며, 이는 임상 예후 지표 적용 전 균일한 진단 조직 기반의 전향적 검증이 필수적임을 보여줍니다.',
+        takeawayEn: 'Key takeaway: Immune states in pediatric diffuse HGG form a diagnosis-modulated continuum, and rigorous confounder auditing prevents overstating prognostic claims.',
+        takeawayKo: '핵심 요약: 소아 미만성 고등급 신경교종의 면역 상태는 분자 진단에 의해 조절되는 연속체이며, 엄격한 교란변수 감사가 예후 과장 해석을 막습니다.'
+      }
+    },
+    {
+      id: 'neurochirurgie-2026-zic3',
+      year: '2026',
+      group: 'published',
+      category: 'neuro-oncology',
+      categoryLabelEn: 'Neuro-Oncology',
+      categoryLabelKo: '신경종양학',
+      venue: 'Neurochirurgie',
+      venueMeta: '2026; 101864 · PMID: 42562067',
+      statusEn: 'Published',
+      statusKo: '출판',
+      title: 'ZIC3 expression identifies a developmental transcriptional axis in IDH-wildtype glioblastoma',
+      authorsHtml: 'Suhmi Chung*, Seungjoo Lee*, <strong>Jong Hwi Kim</strong>, Jeong Hoon Kim, Seok Ho Hong, Chang-Ki Hong, Young-Hoon Kim, Sang Woo Song, Sangjoon Chong, Young Hyun Cho',
+      roleEn: '3rd Author',
+      roleKo: '제3저자',
+      links: [
+        { labelEn: 'Original paper ↗', labelKo: '원문 보기 ↗', url: 'https://doi.org/10.1016/j.neuchi.2026.101864' },
+        { labelEn: 'PubMed ↗', labelKo: 'PubMed ↗', url: 'https://pubmed.ncbi.nlm.nih.gov/42562067/' }
+      ],
+      pls: {
+        questionEn: 'Can a single developmental transcription factor organize the boundary between neural-like and hypoxia-adapted states in IDH-wildtype glioblastoma?',
+        questionKo: '단일 발생 전사인자가 IDH-야생형 교모세포종에서 신경 계통 유사 상태와 저산소 적응 상태의 경계를 구분할 수 있는가?',
+        bodyEn: 'Integrating genomically confirmed IDH-wildtype glioblastoma cohorts from TCGA with single-cell RNA-seq datasets, we found that elevated ZIC3 expression tracks neural-lineage and blood–brain-barrier-associated transcriptional programs, whereas ZIC3-low tumors align with hypoxia, glycolysis, and metabolic stress. Clinically, higher ZIC3 expression remained independently associated with prolonged overall and progression-free survival after adjustment for age, sex, radiotherapy, and temozolomide treatment.',
+        bodyKo: '유전체학적으로 확인된 TCGA IDH-야생형 교모세포종 코호트와 단일세포 RNA-seq 데이터를 통합 분석한 결과, ZIC3 고발현 종양은 신경 계통 및 혈액-뇌장벽 관련 전사 프로그램이 풍부한 반면 ZIC3 저발현 종양은 저산소·해당작용·대사 스트레스 프로그램과 밀접했습니다. 임상적으로도 ZIC3 고발현은 연령, 성별, 방사선 및 테모졸로마이드 치료 보정 후에도 전체 생존 및 무진행 생존의 독립적 양호 예후 인자로 나타났습니다.',
+        takeawayEn: 'Key takeaway: ZIC3 marks a clinically meaningful developmental axis linking malignant cell-state identity to patient survival in IDH-wildtype GBM.',
+        takeawayKo: '핵심 요약: ZIC3는 IDH-야생형 교모세포종에서 악성 세포 상태와 환자 생존을 연결하는 발생 전사 축의 표지자입니다.'
+      }
+    },
+    {
+      id: 'ms-pbisc-diffusion',
+      year: 'In Submission / Prep',
+      group: 'preprint',
+      category: 'generative-ai',
+      categoryLabelEn: 'Generative AI',
+      categoryLabelKo: '생성형 AI',
+      venue: 'Nature Communications (Transfer)',
+      venueMeta: 'Manuscript under transfer decision',
+      statusEn: 'Under Transfer',
+      statusKo: '트랜스퍼 진행',
+      title: 'PBISC-Diffusion: Bulk-to-Single-Cell Generative Diffusion Modeling for Clinical Disease Discrimination',
+      authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
+      roleEn: 'Lead Developer',
+      roleKo: '주 개발·연구',
+      links: [
+        { labelEn: 'Project page ↗', labelKo: '프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
+        { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/PBISC_scRNAseq' }
+      ],
+      pls: {
+        questionEn: 'How can we unlock single-cell resolution from abundant, low-cost clinical bulk RNA-seq cohorts without losing subtle disease-discriminating cell states?',
+        questionKo: '비용이 낮고 대규모로 축적된 임상 bulk RNA-seq 코호트에서 질환을 가르는 미세한 단일세포 상태를 어떻게 복원할 수 있는가?',
+        bodyEn: 'PBISC-Diffusion trains a conditional generative diffusion architecture with LoRA adaptation to synthesize donor-specific single-cell expression distributions directly from bulk RNA-seq inputs. Benchmarked against real scRNA-seq and scSemiProfiler across COVID-19 and sepsis cohorts, PBISC improves downstream disease discrimination and reveals clinically relevant cellular compartments even when expanding cohorts with bulk-only patients.',
+        bodyKo: 'PBISC-Diffusion은 LoRA 기반 조건부 확산 생성 모델을 통해 bulk RNA-seq 입력만으로 환자별 단일세포 발현 분포를 합성합니다. COVID-19 및 패혈증 코호트에서 실제 scRNA-seq 및 scSemiProfiler와 비교한 결과, bulk-only 환자를 확장 통합할 때도 질환 변별력과 임상적으로 중요한 세포군 신호를 효과적으로 보존했습니다.',
+        takeawayEn: 'Key takeaway: Generative diffusion bridges bulk clinical archives and single-cell precision medicine.',
+        takeawayKo: '핵심 요약: 생성형 확산 모델로 임상 bulk RNA-seq 자산과 단일세포 정밀의학을 연결합니다.'
+      }
+    },
+    {
+      id: 'ms-meningioma-hox',
+      year: 'In Submission / Prep',
+      group: 'preprint',
+      category: 'neuro-oncology',
+      categoryLabelEn: 'Neuro-Oncology',
+      categoryLabelKo: '신경종양학',
+      venue: 'Target: Journal of Neuro-Oncology',
+      venueMeta: 'Manuscript in preparation',
+      statusEn: 'In Preparation',
+      statusKo: '투고 준비',
+      title: 'Axial HOX methylation and focal cranial ALX3 regionalization define positional programs in meningioma, with beyond-dosage anterior ALX3 silencing emerging downstream of 1p-loss progression',
+      authorsHtml: 'Collaborating Neurosurgery & Computational Team (incl. <strong>Jong Hwi Kim</strong>)',
+      roleEn: 'Computational Co-Author',
+      roleKo: '전산 분석 공동저자',
+      links: [
+        { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/Meningioma_Positional_Programs' }
+      ],
+      pls: {
+        questionEn: 'Do meningiomas retain embryonic spatial coordinates along the craniospinal axis, and how does chromosomal 1p loss alter cranial positional programs?',
+        questionKo: '수막종은 두개척수 축을 따른 배아기 위치 좌표를 유지하는가? 그리고 염색체 1p 결실은 두개골 위치 프로그램을 어떻게 변화시키는가?',
+        bodyEn: 'Combining DNA methylation, bulk transcriptomics, and copy-number profiles across anatomical sites, this study maps axial HOX methylation patterns alongside focal cranial ALX3 regionalization. Crucially, anterior ALX3 attenuation exceeds simple gene-dosage expectations and emerges temporally downstream of chromosome 1p-loss progression.',
+        bodyKo: '해부학적 위치별 DNA 메틸화, 전사체, 복제수 변이(CNV)를 통합해 수막종의 축 방향 HOX 메틸화 패턴과 국소 두개골 ALX3 영역화를 규명했습니다. 특히 전방 ALX3 발현 감소는 단순 유전자 용량 효과를 넘어서며 염색체 1p 결실 진행 이후에 나타남을 확인했습니다.',
+        takeawayEn: 'Key takeaway: Meningioma molecular diversity reflects both embryonic positional ancestry and copy-number-driven epigenetic remodeling.',
+        takeawayKo: '핵심 요약: 수막종의 분자적 다양성은 배아기 위치 기원과 복제수 변이 이후의 후성유전 재편을 함께 반영합니다.'
+      }
+    },
+    {
+      id: 'ms-gpx4-lineage',
+      year: 'In Submission / Prep',
+      group: 'preprint',
+      category: 'neuro-oncology',
+      categoryLabelEn: 'Neuro-Oncology',
+      categoryLabelKo: '신경종양학',
+      venue: 'Target: Cancers',
+      venueMeta: 'Manuscript in preparation',
+      statusEn: 'In Preparation',
+      statusKo: '투고 준비',
+      title: 'Lineage and melanocytic state govern basal GPX4 dependency across IDH-wildtype glioblastoma and melanoma',
+      authorsHtml: 'Collaborating Neurosurgery & Computational Team (incl. <strong>Jong Hwi Kim</strong>)',
+      roleEn: 'Computational Co-Author',
+      roleKo: '전산 분석 공동저자',
+      links: [
+        { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/BRAF_pigmentation_GPX4_lineage' }
+      ],
+      pls: {
+        questionEn: 'Why do melanoma and IDH-wildtype glioblastoma respond differently to ferroptosis-inducing GPX4 inhibition even when sharing oncogenic MAPK alterations?',
+        questionKo: '유사한 MAPK 경로 변이를 공유함에도 흑색종과 IDH-야생형 교모세포종은 왜 페롭토시스(GPX4 억제)에 서로 다른 취약성을 보이는가?',
+        bodyEn: 'Using DepMap CRISPR gene-effect profiles and CTRPv2 pharmacological screens across melanoma and glioma lineages, we show that baseline GPX4 dependency is governed primarily by developmental lineage and melanocytic differentiation state rather than BRAF V600E mutation status alone — with transparent reporting of validation boundaries across patient biopsy cohorts.',
+        bodyKo: 'DepMap CRISPR 유전자 의존성 데이터와 CTRPv2 약물 스크리닝을 교차 분석한 결과, 기저 GPX4 의존성은 BRAF V600E 변이 여부보다 발생학적 세포 계통과 멜라닌세포 분화 상태에 의해 지배적으로 결정됨을 밝혔습니다.',
+        takeawayEn: 'Key takeaway: Targeting ferroptosis requires lineage-aware stratification rather than single-mutation biomarkers.',
+        takeawayKo: '핵심 요약: 페롭토시스 표적 치료는 단일 변이보다 세포 계통과 분화 상태를 고려한 층화가 필요합니다.'
+      }
+    },
+    {
+      id: 'ms-ovx-ethanol',
+      year: 'In Submission / Prep',
+      group: 'preprint',
+      category: 'multi-organ',
+      categoryLabelEn: 'Multi-Organ',
+      categoryLabelKo: '다장기 생리학',
+      venue: 'Target: J. Cachexia Sarcopenia Muscle',
+      venueMeta: 'Manuscript in preparation',
+      statusEn: 'In Preparation',
+      statusKo: '투고 준비',
+      title: 'Four-Organ Transcriptomic and Metabolomic Remodeling Across Bone, Skeletal Muscle, Adipose Tissue, and Liver Under Ovariectomy and Chronic Ethanol Exposure',
+      authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
+      roleEn: 'Lead Bioinformatics & Statistical Analysis',
+      roleKo: '주 생물정보·통계 분석',
+      links: [
+        { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/OVXE_WholeBone_Muscle_axis' }
+      ],
+      pls: {
+        questionEn: 'How do estrogen deficiency and chronic ethanol exposure interact across bone, muscle, adipose tissue, and liver — and how should small-n multi-organ omics be audited for rigor?',
+        questionKo: '에스트로겐 결핍과 만성 알코올 노출은 뼈·근육·지방·간 4개 장기에서 어떻게 상호작용하며, 소표본 다장기 오믹스는 어떤 기준으로 감사해야 하는가?',
+        bodyEn: 'We built a 2×2 factorial multi-organ analysis separating combined exposure, second-hit, and true interaction contrasts across replicated bulk RNA-seq and targeted metabolomics. Every analytical step enforces DESeq2/edgeR sensitivity concordance, strict LLOQ–ULOQ quantitative grading, contamination auditing, and exact sample-intersection cross-organ testing.',
+        bodyKo: '반복 측정된 다장기 bulk RNA-seq과 표적 대사체 데이터를 2×2 요인 설계로 분석하며, 복합 노출·이차 타격·상호작용 대조를 엄밀히 분리했습니다. DESeq2/edgeR 민감도 일치성, LLOQ–ULOQ 정량 범위 감사, 오염 검체 배제 및 공통 개체 교차 검증을 전 과정에 적용했습니다.',
+        takeawayEn: 'Key takeaway: Forensic statistical auditing transforms noisy small-n multi-organ data into transparent, falsifiable physiological hypotheses.',
+        takeawayKo: '핵심 요약: 철저한 통계·정량 범위 감사는 소표본 다장기 데이터를 투명하고 검증 가능한 생리학적 가설로 바꿉니다.'
+      }
+    }
+  ],
+
+  updates: [
+    {
+      date: 'Dec 2026',
+      kind: 'project',
+      kindEn: 'MANUSCRIPT',
+      kindKo: '투고 진행',
+      htmlEn: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell generative diffusion manuscript entered transfer consideration for <em>Nature Communications</em>. Reproducible code is public on <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>.',
+      htmlKo: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell 생성 확산 모델 논문이 <em>Nature Communications</em> 트랜스퍼 절차를 진행 중입니다. 재현 코드는 <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>에 공개되어 있습니다.'
+    },
+    {
+      date: 'Nov 17, 2026',
+      kind: 'pub',
+      kindEn: 'PUBLICATION',
+      kindKo: '논문 출판',
+      htmlEn: 'Our pediatric diffuse high-grade glioma immune-state study was published in <em>Cancers</em> (2nd author). <a class="text-link" href="https://doi.org/10.3390/cancers18223680" target="_blank" rel="noopener">DOI ↗</a> · <a class="text-link" href="publications/#cancers-2026-phgg">summary →</a>',
+      htmlKo: '소아 미만성 고등급 신경교종의 전사체 면역 상태와 생존에 관한 논문이 <em>Cancers</em>에 출판되었습니다 (제2저자). <a class="text-link" href="https://doi.org/10.3390/cancers18223680" target="_blank" rel="noopener">DOI ↗</a> · <a class="text-link" href="publications/#cancers-2026-phgg">요약 →</a>'
+    },
+    {
+      date: 'Sep 2026',
+      kind: 'pub',
+      kindEn: 'PUBLICATION',
+      kindKo: '논문 출판',
+      htmlEn: 'Collaborative glioblastoma study on the <strong>ZIC3</strong> developmental transcriptional axis was published in <em>Neurochirurgie</em> (3rd author). <a class="text-link" href="https://doi.org/10.1016/j.neuchi.2026.101864" target="_blank" rel="noopener">DOI ↗</a> · <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/42562067/" target="_blank" rel="noopener">PubMed ↗</a>',
+      htmlKo: 'IDH-야생형 교모세포종에서의 <strong>ZIC3</strong> 발생 전사 축에 관한 공동연구가 <em>Neurochirurgie</em>에 출판되었습니다 (제3저자). <a class="text-link" href="https://doi.org/10.1016/j.neuchi.2026.101864" target="_blank" rel="noopener">DOI ↗</a> · <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/42562067/" target="_blank" rel="noopener">PubMed ↗</a>'
+    },
+    {
+      date: '2026',
+      kind: 'note',
+      kindEn: 'COMMUNITY',
+      kindKo: '학술 기획',
+      htmlEn: 'Serving as Chair of the SNU School of Biological Sciences Graduate Student Council and Lead Organizer of the <strong>SNU Bio Symposium</strong>, alongside building <a class="text-link" href="consulting/">MediBioDraft →</a>.',
+      htmlKo: '서울대학교 생명과학부 대학원 자치회장 및 <strong>SNU Bio Symposium</strong> 총괄기획을 맡으며, 임상·오믹스 연구 분석 플랫폼 <a class="text-link" href="consulting/">MediBioDraft →</a>를 운영하고 있습니다.'
+    }
+  ]
+};

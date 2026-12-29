@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Research & Projects by Jong-Hwi Kim — 9 active and completed studies spanning generative omics AI, neuro-oncology lineages, multi-organ physiology, tissue immunology, and MediBioDraft.">
+  <title data-title-en="Projects (9) | Jong-Hwi Kim">프로젝트 (9) | 김종휘 (Jong-Hwi Kim)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="./" class="active" data-en="Projects">Projects</a>
+      <a href="../publications/" data-en="Publications">Publications</a>
+      <a href="../notes/" data-en="Notes">Notes</a>
+      <a href="../about/" data-en="About">About</a>
+      <a href="../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <div class="wrap">
+      <p class="eyebrow">Research Portfolio · 4 Pillars · 9 Projects</p>
+      <h1 data-en="Projects">Projects</h1>
+      <p class="page-lead" data-en="How generative models, developmental lineage programs, and rigorous multi-omics statistics connect wet-lab biology with clinical questions. Currently tracking 9 active and completed projects.">생성형 AI, 발생 계통 프로그램, 그리고 엄격한 멀티오믹스 통계로 wet-lab 생물학과 임상적 질문을 연결합니다. 현재 출판 완료·투고 진행·연구 수행 중인 총 9개 프로젝트를 4대 연구 축으로 정리했습니다.</p>
+
+      <div class="anchor-pills">
+        <a href="#generative-ai" data-en="01 · Generative Omics &amp; AI">01 · 생성형 오믹스 · AI</a>
+        <a href="#neuro-oncology" data-en="02 · Neuro-Oncology Lineages">02 · 신경종양학 · 발생 계통</a>
+        <a href="#immunology-multiorgan" data-en="03 · Immunology &amp; Multi-Organ">03 · 조직 면역 · 다장기 생리</a>
+        <a href="#stem-platform" data-en="04 · Stem Cell &amp; Platform">04 · 줄기세포 · 플랫폼</a>
+        <a href="#ledger" data-en="Full 9-Project Ledger ↓">전체 9개 프로젝트 인덱스 ↓</a>
+      </div>
+
+      <div class="project-stats-strip">
+        <div>
+          <b>9</b>
+          <span data-en="Total Projects">전체 프로젝트</span>
+        </div>
+        <div>
+          <b>2</b>
+          <span data-en="Peer-Reviewed (2026)">출판 완료 (2026)</span>
+        </div>
+        <div>
+          <b>4</b>
+          <span data-en="Transfer / In Prep">트랜스퍼 · 투고 준비</span>
+        </div>
+        <div>
+          <b>3</b>
+          <span data-en="Active &amp; Platform">진행 연구 · 플랫폼</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Signature Research Pillar Bands (AN Lab 2-column layout + animated canvas) -->
+  <div id="pillars-root"></div>
+
+  <!-- Complete 9-Project Filterable Index Ledger -->
+  <section class="sec alt" id="ledger">
+    <div class="wrap">
+      <div class="sec-label">
+        <span class="no">§ 05</span>
+        <span>PROJECT INDEX · <span data-en="All 9 projects at a glance">전체 9개 프로젝트 현황표</span></span>
+      </div>
+      <div class="filter-bar" style="padding-top:0;margin-bottom:24px;">
+        <div class="filter-tabs" id="ledger-filters" role="tablist">
+          <button type="button" class="filter-tab active" data-status="all" data-en="All (9)">전체 (9)</button>
+          <button type="button" class="filter-tab" data-status="published" data-en="Published (2)">출판 (2)</button>
+          <button type="button" class="filter-tab" data-status="review" data-en="Under Transfer (1)">트랜스퍼 (1)</button>
+          <button type="button" class="filter-tab" data-status="prep" data-en="In Prep (3)">투고 준비 (3)</button>
+          <button type="button" class="filter-tab" data-status="active" data-en="Active / Live (3)">진행 · 플랫폼 (3)</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="ledger-search" placeholder="프로젝트명, 모달리티, 키워드 검색" data-en-placeholder="Filter by title, modality, keyword">
+        </div>
+      </div>
+
+      <div class="ledger-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th data-en="Project">프로젝트</th>
+              <th data-en="Modality">모달리티</th>
+              <th data-en="Status">상태</th>
+              <th data-en="Links">링크</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="./" data-en="Projects (9)">프로젝트 (9)</a></li>
+          <li><a href="../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="../notes/" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="../notes/write.html" data-en="Markdown Draft Studio">글쓰기 스튜디오</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JONG-HWI KIM · PAPERHWI.GITHUB.IO</span>
+      <span>BUILT ON WARM PAPER · ZERO-BUILD STATIC ARCHITECTURE</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+(function () {
+  var currentStatus = 'all';
+  var currentQuery = '';
+  var pillarsBuilt = false;
+
+  function badgeClass(status) {
+    if (status === 'published') return 'badge badge-published';
+    if (status === 'review') return 'badge badge-review';
+    if (status === 'prep') return 'badge badge-prep';
+    if (status === 'live') return 'badge badge-live';
+    return 'badge badge-active';
+  }
+
+  function renderPillars(lang) {
+    var en = lang === 'en';
+    var data = window.PAPERHWI_DATA;
+    var root = document.getElementById('pillars-root');
+    if (!root || !data) return;
+
+    if (!pillarsBuilt) {
+      // Build structural shells once so animated <canvas> elements persist cleanly across language switches
+      root.innerHTML = data.pillars.map(function (pl) {
+        return (
+          '<section class="research-band" id="' + pl.id + '">' +
+            '<div class="wrap">' +
+              '<div class="research-band-grid">' +
+                '<div class="rb-left" data-pillar-left="' + pl.id + '"></div>' +
+                '<div class="rb-right">' +
+                  '<div class="viz-frame">' +
+                    '<canvas id="' + pl.vizId + '" width="520" height="330"></canvas>' +
+                  '</div>' +
+                  '<div class="viz-footer">' +
+                    '<div class="viz-caption" data-pillar-cap="' + pl.id + '"></div>' +
+                    '<button type="button" class="viz-ctrl" data-viz-ctrl="' + pl.vizId + '">Pause</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }).join('');
+      pillarsBuilt = true;
+    }
+
+    data.pillars.forEach(function (pl) {
+      var left = root.querySelector('[data-pillar-left="' + pl.id + '"]');
+      var cap = root.querySelector('[data-pillar-cap="' + pl.id + '"]');
+      var projs = data.projects.filter(function (pr) { return pr.pillar === pl.id; });
+
+      if (cap) cap.innerHTML = en ? pl.vizCaptionEn : pl.vizCaptionKo;
+      if (!left) return;
+
+      left.innerHTML =
+        '<div class="rb-kicker">PILLAR ' + pl.num + ' · ' + projs.length + (en ? (projs.length === 1 ? ' PROJECT' : ' PROJECTS') : '개 프로젝트') + '</div>' +
+        '<h2 class="rb-title">' + (en ? pl.nameEn : pl.nameKo) + '</h2>' +
+        '<p class="rb-desc">' + (en ? pl.descEn : pl.descKo) + '</p>' +
+        '<div class="rb-subhead">' + (en ? 'Key Projects' : '주요 프로젝트') + '</div>' +
+        projs.map(function (pr) {
+          var linksHtml = pr.links.map(function (lk) {
+            if (!lk.url) return '<span style="color:var(--muted-light);">' + (en ? lk.labelEn : lk.labelKo) + '</span>';
+            var ext = /^https?:\/\//i.test(lk.url) ? ' target="_blank" rel="noopener"' : '';
+            return '<a class="inline-action" href="' + lk.url + '"' + ext + '>' + (en ? lk.labelEn : lk.labelKo) + '</a>';
+          }).join('');
+          return (
+            '<div class="proj-item" id="' + pr.id + '">' +
+              '<div class="proj-item-top">' +
+                '<h3>' + (en ? pr.titleEn : pr.titleKo) + '</h3>' +
+                '<span class="' + badgeClass(pr.status) + '">' + (en ? pr.statusEn : pr.statusKo) + '</span>' +
+              '</div>' +
+              '<p class="p-summary">' + (en ? pr.summaryEn : pr.summaryKo) + '</p>' +
+              '<div class="p-links">' +
+                linksHtml +
+                '<span class="p-modality">' + (en ? pr.modalityEn : pr.modalityKo) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+    });
+  }
+
+  function renderLedger(lang) {
+    var en = lang === 'en';
+    var tbody = document.getElementById('ledger-body');
+    var data = window.PAPERHWI_DATA;
+    if (!tbody || !data) return;
+
+    var q = currentQuery.trim().toLowerCase();
+    var rows = data.projects.filter(function (pr) {
+      if (currentStatus !== 'all') {
+        if (currentStatus === 'active') {
+          if (pr.status !== 'active' && pr.status !== 'live') return false;
+        } else if (pr.status !== currentStatus) {
+          return false;
+        }
+      }
+      if (q) {
+        var hay = (pr.titleEn + ' ' + pr.titleKo + ' ' + pr.summaryEn + ' ' + pr.summaryKo + ' ' + pr.modalityEn + ' ' + pr.modalityKo + ' ' + pr.statusEn).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px 0;color:var(--muted);font-family:var(--mono);">' + (en ? 'No matching projects.' : '조건에 맞는 프로젝트가 없습니다.') + '</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map(function (pr) {
+      var linksHtml = pr.links.map(function (lk) {
+        if (!lk.url) return '<span style="font-family:var(--mono);font-size:11.5px;color:var(--muted-light);">' + (en ? lk.labelEn : lk.labelKo) + '</span>';
+        var ext = /^https?:\/\//i.test(lk.url) ? ' target="_blank" rel="noopener"' : '';
+        return '<a class="inline-action" href="' + lk.url + '"' + ext + '>' + (en ? lk.labelEn : lk.labelKo) + '</a>';
+      }).join('<br>');
+      return (
+        '<tr>' +
+          '<td class="num-col">' + pr.num + '</td>' +
+          '<td class="title-col"><strong><a href="#' + pr.id + '">' + (en ? pr.titleEn : pr.titleKo) + '</a></strong><span>' + (en ? pr.summaryEn : pr.summaryKo) + '</span></td>' +
+          '<td style="font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;">' + (en ? pr.modalityEn : pr.modalityKo) + '</td>' +
+          '<td><span class="' + badgeClass(pr.status) + '">' + (en ? pr.statusEn : pr.statusKo) + '</span></td>' +
+          '<td style="white-space:nowrap;">' + linksHtml + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var lang = window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko';
+    renderPillars(lang);
+    renderLedger(lang);
+
+    document.querySelectorAll('#ledger-filters .filter-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentStatus = btn.dataset.status;
+        document.querySelectorAll('#ledger-filters .filter-tab').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderLedger(window.PAPERHWI_LANG || lang);
+      });
+    });
+
+    var search = document.getElementById('ledger-search');
+    if (search) {
+      search.addEventListener('input', function () {
+        currentQuery = search.value;
+        renderLedger(window.PAPERHWI_LANG || lang);
+      });
+    }
+  });
+
+  window.addEventListener('paperhwi:langchange', function (e) {
+    renderPillars(e.detail.lang);
+    renderLedger(e.detail.lang);
+  });
+})();
+</script>
+<script src="../assets/js/visuals.js"></script>
+</body>
+</html>

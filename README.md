@@ -1,29 +1,53 @@
-# MediBioDraft 
+# paperhwi.github.io — Jong-Hwi Kim (김종휘)
 
-임상 데이터와 spatial / single-cell / bulk RNA-seq 데이터를 받아 통계·바이오인포매틱스 분석을 대행하고, 논문 초안 및 투고 방향을 제안하는 연구 분석 대행 서비스 사이트입니다. 온라인 접수와 함께 현장 방문 컨설팅도 지원합니다. (Perturb, CITE, ATAC, VDJ seq 등 지원 가능)
+Personal research hub, project portfolio, publication index, Markdown thoughts archive, and **MediBioDraft** consulting page for **Jong-Hwi Kim** (School of Biological Sciences, Seoul National University).
 
-## 서비스 소개
+Built as a **zero-build static multi-page site** combining the warm-paper + deep-navy/teal editorial palette of the original `paperhwi.github.io` backbone with the minimalist hairline structure of `joonanlab.github.io`.
 
-- **임상 데이터 분석**: 코호트/후향적 임상 데이터 통계 분석, 생존분석, 다변량 회귀, 예후 모델링
-- **Single-cell RNA-seq 분석**: Raw FASTQ 또는 h5ad/h5 파일 기반 QC, 클러스터링, 세포유형 주석, batch correction
-- **Bulk RNA-seq 분석**: nf-core 기반 정렬·정량, 차등발현(DESeq2/edgeR), GSEA, Figure 및 논문 초안 작성
-- **온/오프라인 컨설팅**: 화상 미팅은 전국, 현장 방문은 서울/수도권 지역 대상 (분석 결과 설명, 랩미팅 참석, 투고 전략 자문)
+## Site Map
 
-## 진행 프로세스
+- `/` (`index.html`) — Home: Who I am, interactive 4-pillar research manifold, project/publication snapshot strip, 4 research pillars, recent milestones, and latest notes.
+- `/projects/` — Research Portfolio: 4 signature pillars with interactive HTML5 canvas visualizations (`Pause`/`Resume`) + complete filterable 9-project ledger.
+- `/publications/` — Peer-reviewed articles (2026) and active manuscripts under transfer/preparation, with category filters, live search, and expandable bilingual plain-language summaries.
+- `/notes/` — Markdown-powered thoughts & essays archive (`notes/posts/*.md`), individual essay reader (`notes/post.html`), and in-browser Markdown Draft Studio (`notes/write.html`).
+- `/about/` — Researcher profile, research philosophy, education/leadership/grants timeline, and wet-lab + dry-lab toolkit.
+- `/consulting/` — Preserved **MediBioDraft** clinical & omics consulting landing page (Services, Methods, Pricing, FAQ, and Formspree inquiry form).
 
-1. 온라인 접수 (데이터 종류, IRB 승인 여부, 연구 배경 입력)
-2. 무료 데이터 검토 및 견적 안내 (1~2 영업일)
-3. 계약 및 데이터 전달 (보안 채널, IRB 승인 확인)
-4. 분석 수행 (QC → 통계/바이오인포 분석, 중간 진행상황 공유)
-5. 논문 초안 및 방향 제안서 전달 (Figure, 초록, 타겟 저널 추천)
-6. 온라인 또는 현장 컨설팅 미팅
+## How to Write & Publish a New Note
 
-## 개인정보 및 IRB 안내
+1. Open `/notes/write.html` in your browser (or create a file directly in `notes/posts/YYYY-MM-DD-your-slug.md`).
+2. Add standard frontmatter at the top:
+   ```markdown
+   ---
+   slug: my-note-slug
+   date: 2026-12-30
+   category: Essay
+   titleKo: 한글 제목
+   titleEn: English Title
+   summaryKo: 한 줄 요약
+   summaryEn: One-line summary
+   tags: [Single-Cell, AI]
+   ---
+   ```
+   *(Optional: add `<!-- lang:en -->` inside the Markdown body to provide separate Korean and English versions; if omitted, the same body displays in both modes.)*
+3. Sync the index by running:
+   ```bash
+   node scripts/build-notes.mjs
+   ```
+   *(Or manually paste the JSON object into `notes/index.json` via GitHub Web UI.)*
+4. Commit and push to `main` — GitHub Pages updates automatically with no build pipeline needed.
 
-- 접수 폼에 개인정보 수집·이용 동의(필수 체크박스)가 포함되어 있습니다.
-- 임상 데이터/인체유래물을 다루는 경우 IRB(기관생명윤리위원회) 승인 여부를 접수 단계에서 확인하며, 승인 전이라도 프로토콜 자문 접수는 가능합니다.
+## Adding Your Profile Photo
 
-## 문의 
+Place a portrait image at `assets/img/profile.jpg`. Both `/about/` and `/consulting/` will automatically display it instead of the `JHK` architectural monogram fallback.
 
-- 홈페이지 주소: paperhwi.github.io
-- 이메일 : scott1506@naver.com 
+## Editing Projects or Publications
+
+All structured bilingual entries for `/`, `/projects/`, and `/publications/` live in one file: `assets/js/data.js`.
+
+## Local Preview
+
+```bash
+python -m http.server 8000
+```
+Then visit `http://localhost:8000/`.

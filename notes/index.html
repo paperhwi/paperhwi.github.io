@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Notes & Thoughts by Jong-Hwi Kim (김종휘) — Essays on wet/dry biology, statistical rigor in multi-omics, and AI agents in biomedical research.">
+  <title data-title-en="Notes &amp; Thoughts | Jong-Hwi Kim">생각 · 노트 | 김종휘 (Jong-Hwi Kim)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="../" class="brand-mark">
+      <span class="brand-glyph">JK</span>
+      <span>Jong-Hwi Kim</span>
+      <span class="sub">paperhwi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../projects/" data-en="Projects">Projects</a>
+      <a href="../publications/" data-en="Publications">Publications</a>
+      <a href="./" class="active" data-en="Notes">Notes</a>
+      <a href="../about/" data-en="About">About</a>
+      <a href="../consulting/" class="nav-consulting" data-en="MediBioDraft">MediBioDraft</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" data-lang="ko" class="active">KOR</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <div class="wrap">
+      <p class="eyebrow">Working Notebook · Essays &amp; Reflections</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+        <div>
+          <h1 data-en="Notes">Notes</h1>
+          <p class="page-lead" data-en="Working notes, essays, and methodological thoughts on biology, multi-omics statistics, and AI agents. Every post is written as a plain Markdown file under <code>notes/posts/</code>.">생물학, 멀티오믹스 통계, AI 에이전트, 그리고 연구 과정에서의 생각을 자유롭게 적는 공간입니다. 모든 글은 <code>notes/posts/</code> 폴더에 마크다운(<code>.md</code>) 파일로 저장됩니다.</p>
+        </div>
+        <a href="write.html" class="btn btn-primary btn-sm"><span data-en="Write / preview draft">새 글 작성 · 미리보기</span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-compact">
+    <div class="wrap">
+      <div class="filter-bar">
+        <div class="filter-tabs" id="notes-filters" role="tablist">
+          <button type="button" class="filter-tab active" data-cat="All" data-en="All">전체</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="notes-search" placeholder="제목, 요약, 태그 검색" data-en-placeholder="Search titles, summaries, tags">
+        </div>
+      </div>
+
+      <div class="notes-list" id="notes-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../" class="brand-mark">
+          <span class="brand-glyph">JK</span>
+          <span>Jong-Hwi Kim</span>
+        </a>
+        <p data-en="School of Biological Sciences, Seoul National University. Research across wet-lab biology, computational omics, and generative AI.">서울대학교 자연과학대학 생명과학부. Wet-lab 생물학, 계산 오믹스, 생성형 AI의 교차점에서 연구하고 기록합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Research">Research</h4>
+        <ul>
+          <li><a href="../projects/" data-en="Projects (9)">프로젝트 (9)</a></li>
+          <li><a href="../publications/" data-en="Publications">논문 목록</a></li>
+          <li><a href="./" data-en="Notes &amp; Thoughts">생각 · 노트</a></li>
+          <li><a href="write.html" data-en="Markdown Draft Studio">글쓰기 스튜디오</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Profile">Profile</h4>
+        <ul>
+          <li><a href="../about/" data-en="About &amp; CV">소개 · 약력</a></li>
+          <li><a href="../consulting/" data-en="MediBioDraft Consulting">MediBioDraft 컨설팅</a></li>
+          <li><a href="https://github.com/paperhwi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:paperhwi@snu.ac.kr">paperhwi@snu.ac.kr</a></li>
+          <li><a href="../consulting/#contact" data-en="Consulting inquiry →">분석 컨설팅 문의 →</a></li>
+          <li style="color:var(--muted);font-size:13px;" data-en="Seoul, Republic of Korea">서울특별시 관악구</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JONG-HWI KIM · PAPERHWI.GITHUB.IO</span>
+      <span>BUILT ON WARM PAPER · ZERO-BUILD STATIC ARCHITECTURE</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="posts-bundle.js"></script>
+<script>
+(function () {
+  var allPosts = [];
+  var activeCat = 'All';
+  var query = '';
+
+  function buildCategories(posts, lang) {
+    var en = lang === 'en';
+    var cats = ['All'];
+    posts.forEach(function (p) {
+      if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category);
+    });
+    var wrap = document.getElementById('notes-filters');
+    if (!wrap) return;
+    wrap.innerHTML = cats.map(function (c) {
+      var label = c === 'All' ? (en ? 'All' : '전체') : c;
+      var active = c === activeCat ? ' active' : '';
+      return '<button type="button" class="filter-tab' + active + '" data-cat="' + c + '">' + label + '</button>';
+    }).join('');
+    wrap.querySelectorAll('.filter-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCat = btn.dataset.cat;
+        buildCategories(allPosts, window.PAPERHWI_LANG || lang);
+        renderList(window.PAPERHWI_LANG || lang);
+      });
+    });
+  }
+
+  function renderList(lang) {
+    var en = lang === 'en';
+    var container = document.getElementById('notes-list');
+    if (!container) return;
+
+    var q = query.trim().toLowerCase();
+    var filtered = allPosts.filter(function (p) {
+      if (activeCat !== 'All' && p.category !== activeCat) return false;
+      if (q) {
+        var hay = [p.titleKo, p.titleEn, p.summaryKo, p.summaryEn, p.category, (p.tags || []).join(' ')].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = '<div class="empty-state">' + (en ? 'No matching notes found.' : '검색 조건에 맞는 글이 없습니다.') + '</div>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(function (p) {
+      var tagsHtml = (p.tags || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      return (
+        '<a class="note-row" href="post.html?slug=' + encodeURIComponent(p.slug) + '">' +
+          '<div class="nr-meta">' +
+            '<span>' + p.date + '</span>' +
+            '<span class="nr-cat">' + p.category + '</span>' +
+          '</div>' +
+          '<div>' +
+            '<h3>' + (en ? (p.titleEn || p.titleKo) : (p.titleKo || p.titleEn)) + '</h3>' +
+            '<p>' + (en ? (p.summaryEn || p.summaryKo) : (p.summaryKo || p.summaryEn)) + '</p>' +
+            (tagsHtml ? '<div class="nr-tags">' + tagsHtml + '</div>' : '') +
+          '</div>' +
+          '<div class="nr-time">' + p.readMin + (en ? ' min' : '분') + ' →</div>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  function init() {
+    var lang = window.PaperhwiSite ? window.PaperhwiSite.getLang() : 'ko';
+    fetch('index.json')
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .catch(function () { return (window.PAPERHWI_NOTES_BUNDLE && window.PAPERHWI_NOTES_BUNDLE.index) || []; })
+      .then(function (posts) {
+        allPosts = posts;
+        buildCategories(allPosts, window.PAPERHWI_LANG || lang);
+        renderList(window.PAPERHWI_LANG || lang);
+      });
+
+    var search = document.getElementById('notes-search');
+    if (search) {
+      search.addEventListener('input', function () {
+        query = search.value;
+        renderList(window.PAPERHWI_LANG || lang);
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('paperhwi:langchange', function (e) {
+    if (allPosts.length) {
+      buildCategories(allPosts, e.detail.lang);
+      renderList(e.detail.lang);
+    }
+  });
+})();
+</script>
+</body>
+</html>

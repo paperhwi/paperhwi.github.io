@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#0f2942"/>
+  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#1c8c7c" stroke-width="2.5"/>
+  <rect x="11" y="11" width="6" height="6" fill="#e8834a"/>
+  <text x="32" y="42" text-anchor="middle" font-family="ui-monospace, 'IBM Plex Mono', monospace" font-size="22" font-weight="600" fill="#f6f4ef" letter-spacing="-1">JK</text>
+</svg>
