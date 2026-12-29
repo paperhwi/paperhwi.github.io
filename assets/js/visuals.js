@@ -206,7 +206,7 @@
       // Top-left title tag
       ctx.fillStyle = 'rgba(255,255,255,0.52)';
       ctx.font = '500 10px "IBM Plex Mono", monospace';
-      ctx.fillText('RESEARCH MANIFOLD · 5 PILLARS · 11 PROJECTS', 54, 34);
+      ctx.fillText('RESEARCH MANIFOLD · 5 PILLARS · 13 PROJECTS', 54, 34);
     }, W, H);
   }
 
