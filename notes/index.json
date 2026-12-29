@@ -1,5 +1,22 @@
 [
   {
+    "slug": "pediatric-hgg-hr-confounding",
+    "file": "posts/2026-12-29-pediatric-hgg-hr-confounding.md",
+    "date": "2026-12-29",
+    "category": "Statistical Rigor",
+    "titleKo": "소아 뇌종양 343례 생존분석에서 HR 0.62가 0.76으로 바뀐 이유",
+    "titleEn": "Why an Adjusted HR of 0.62 Attenuated to 0.76 in 343 Pediatric High-Grade Gliomas",
+    "summaryKo": "출판된 Cancers(2026) 논문의 생존분석 비하인드: 생물학적 면역 상태는 견고했지만, 부검 검체와 RNA 라이브러리를 보정하자 예후 신호가 약화된 과정과 민감도 감사의 원칙을 정리했습니다.",
+    "summaryEn": "Behind our published Cancers (2026) study: why transcriptomic immune states remained biologically robust while the survival hazard ratio attenuated from 0.62 to 0.76 after accounting for autopsy specimens and RNA-library preparation.",
+    "tags": [
+      "Survival Analysis",
+      "Neuro-Oncology",
+      "Sensitivity Audit",
+      "Cancers 2026"
+    ],
+    "readMin": 6
+  },
+  {
     "slug": "wet-and-dry-biology",
     "file": "posts/2026-12-28-wet-and-dry-biology.md",
     "date": "2026-12-28",

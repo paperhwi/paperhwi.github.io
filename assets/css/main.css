@@ -1483,6 +1483,14 @@ h1, h2, h3, h4 {
   border-bottom: 1px solid rgba(28, 140, 124, 0.35);
 }
 
+.md-body img {
+  width: 100%;
+  height: auto;
+  margin: 28px 0;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
 .md-body table {
   width: 100%;
   border-collapse: collapse;
