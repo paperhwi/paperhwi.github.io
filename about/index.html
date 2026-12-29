@@ -81,7 +81,7 @@
               <a class="inline-action" href="https://www.linkedin.com/in/jong-hwi-kim-49a9b9224/" target="_blank" rel="noopener">LinkedIn ↗</a>
               <a class="inline-action secondary" href="#collaborate" data-en="Collaborate →">공동연구 →</a>
               <a class="inline-action secondary" href="../consulting/">MediBioDraft →</a>
-              <button type="button" class="inline-action secondary no-print" onclick="window.print()" data-en="Print / Save CV (PDF) ⎙">CV 인쇄 · PDF 저장 ⎙</button>
+              <a class="inline-action secondary" href="../assets/cv/Jong-Hwi_Kim_CV.pdf" download="Jong-Hwi_Kim_CV.pdf" target="_blank" rel="noopener" data-en="Download CV (PDF) ↓">CV 다운로드 (PDF) ↓</a>
             </div>
           </div>
         </div>
@@ -312,9 +312,66 @@
       <div class="collab-principles">
         <p data-en="<strong>How I collaborate:</strong> Start light with a 1–2 week pilot exploration or public-data check, share every notebook and environment transparently, and agree on scope and CRediT authorship before heavy analysis begins."><strong>협업 방식:</strong> 큰 부담 대신 1–2주 파일럿 탐색·공개 데이터 점검으로 가볍게 시작합니다. 모든 분석 노트북과 실행 환경을 투명하게 공유하며, 본격 착수 전 역할과 CRediT 기준 저자권을 명확히 합의합니다.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="mailto:paperhwi@snu.ac.kr?subject=%5BCollaboration%5D%20Research%20Proposal" class="btn btn-primary btn-sm"><span data-en="Propose a collaboration">공동연구 제안하기</span><span class="arr">↗</span></a>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-open-collab" aria-expanded="false" aria-controls="collaborate-form"><span data-en="Propose a collaboration">공동연구 제안하기</span><span class="arr">↓</span></button>
           <a href="../consulting/#contact" class="btn btn-ghost btn-sm" style="border-color:rgba(255,255,255,0.4);color:#fff;" data-en="Need paid consulting instead?">유료 분석 컨설팅 문의 →</a>
         </div>
+      </div>
+
+      <div class="collab-drawer" id="collaborate-form" hidden>
+        <div class="collab-direct-bar">
+          <div>
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;margin-bottom:2px;" data-en="DIRECT ACADEMIC EMAIL">학술 공동연구 직통 이메일</span>
+            <span class="collab-direct-email">paperhwi@snu.ac.kr</span>
+          </div>
+          <div class="collab-direct-actions">
+            <button type="button" class="btn btn-ink btn-sm" id="btn-copy-collab-email" data-en="Copy email">이메일 복사</button>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=paperhwi@snu.ac.kr&amp;su=%5BCollaboration%5D%20Research%20Proposal" target="_blank" rel="noopener" class="inline-action" data-en="Compose in Gmail ↗">Gmail 웹으로 쓰기 ↗</a>
+            <a href="mailto:paperhwi@snu.ac.kr?subject=%5BCollaboration%5D%20Research%20Proposal" class="inline-action secondary" data-en="Mail app ↗">메일 앱 열기 ↗</a>
+          </div>
+        </div>
+
+        <form action="https://formspree.io/f/xojoorpy" method="POST">
+          <input type="hidden" name="_subject" value="[Collaboration] 새로운 학술 공동연구 제안이 접수되었습니다">
+          <input type="hidden" name="inquiry_type" value="학술 공동연구 제안 (About Page)">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div class="collab-form-grid">
+            <div class="collab-field">
+              <label for="c-name" data-en="NAME / AFFILIATION">이름 / 소속 (연구실·기관)</label>
+              <input id="c-name" type="text" name="name" placeholder="김연구 / OO대학교 의과대학" data-en-placeholder="Dr. Jane Doe / Department of Biology" required>
+            </div>
+            <div class="collab-field">
+              <label for="c-email" data-en="EMAIL">회신받을 이메일</label>
+              <input id="c-email" type="email" name="email" placeholder="you@university.edu" required>
+            </div>
+          </div>
+
+          <div class="collab-field">
+            <label for="c-topic" data-en="COLLABORATION TRACK">관심 공동연구 주제</label>
+            <select id="c-topic" name="collaboration_track">
+              <option value="Clinical Multi-Omics & Neuro-Oncology" data-en="CALL 01 · Clinical Multi-Omics &amp; Neuro-Oncology">CALL 01 · 임상 멀티오믹스 · 신경종양 공동연구</option>
+              <option value="Generative Virtual Cell & Perturbation" data-en="CALL 02 · Generative Virtual Cell &amp; Perturbation Modeling">CALL 02 · 생성형 오믹스 · 가상세포 섭동 모델링</option>
+              <option value="Biology-Specific Benchmarks & Evaluation Toolkits" data-en="CALL 03 · Biology-Specific Benchmarks &amp; Evaluation Toolkits">CALL 03 · 생물학 특화 AI·오믹스 벤치마크 및 평가 도구 개발</option>
+              <option value="Small-n Auditing & Open Reanalysis" data-en="CALL 04 · Small-n Statistical Auditing &amp; Open Reanalysis">CALL 04 · 소표본 통계 감사 도구 · 공개 데이터 재분석</option>
+              <option value="Other Research Collaboration" data-en="Other Academic Collaboration Idea">기타 공동연구 아이디어</option>
+            </select>
+          </div>
+
+          <div class="collab-field">
+            <label for="c-msg" data-en="RESEARCH QUESTION &amp; COLLABORATION OUTLINE">연구 질문 · 보유 데이터/역량 · 협업 제안 요약</label>
+            <textarea id="c-msg" name="message" placeholder="예: 가상세포 perturbation 예측 모델의 생물학적 타당성 평가 벤치마크를 함께 구축하고 싶습니다. 15분 화상 미팅으로 아이디어를 맞춰보고 싶습니다." data-en-placeholder="e.g., We are building a biology-specific evaluation harness for perturbation models and would love to discuss a pilot collaboration or 15-minute intro call." required></textarea>
+          </div>
+
+          <label class="collab-consent">
+            <input type="checkbox" name="privacy_consent" value="동의함" required>
+            <span data-en="I agree to share the above contact details solely for responding to this collaboration inquiry. (Required)">공동연구 제안 회신을 위한 최소 연락처 수집·이용에 동의합니다. (필수)</span>
+          </label>
+
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary btn-sm"><span data-en="Send collaboration proposal">공동연구 제안 보내기</span><span class="arr">→</span></button>
+            <span style="font-size:12.5px;color:var(--muted);" data-en="Usually replied within 1–2 business days via paperhwi@snu.ac.kr.">보통 1–2 영업일 내 paperhwi@snu.ac.kr로 회신합니다.</span>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -366,5 +423,73 @@
 </footer>
 
 <script src="../assets/js/site.js"></script>
+<script>
+(function () {
+  function openCollabDrawer(scrollToDrawer) {
+    var drawer = document.getElementById('collaborate-form');
+    var btn = document.getElementById('btn-open-collab');
+    if (!drawer || !btn) return;
+    drawer.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    if (scrollToDrawer) {
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function copyText(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(function () {
+        fallbackCopy(text, onDone);
+      });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    onDone();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('btn-open-collab');
+    var drawer = document.getElementById('collaborate-form');
+    if (btn && drawer) {
+      btn.addEventListener('click', function () {
+        var willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    if (window.location.hash === '#collaborate-form') {
+      openCollabDrawer(true);
+    }
+
+    var copyBtn = document.getElementById('btn-copy-collab-email');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        copyText('paperhwi@snu.ac.kr', function () {
+          var en = window.PAPERHWI_LANG === 'en';
+          copyBtn.textContent = en ? 'Copied!' : '복사 완료!';
+          setTimeout(function () {
+            copyBtn.textContent = (window.PAPERHWI_LANG === 'en') ? 'Copy email' : '이메일 복사';
+          }, 1800);
+        });
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>

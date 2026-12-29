@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /notes/write.html
 Disallow: /notes/post.html
+Disallow: /scripts/
 
 Sitemap: https://paperhwi.github.io/sitemap.xml

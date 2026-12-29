@@ -228,7 +228,8 @@
     </div>
     <div class="score-actions">
       <button type="button" class="score-btn" id="btn-reset" data-en="Reset">초기화</button>
-      <button type="button" class="score-btn" onclick="window.print()" data-en="Print / Save PDF ⎙">PDF 저장 · 인쇄 ⎙</button>
+      <button type="button" class="score-btn" id="btn-export-md" data-en="Download (.md) ↓">체크 결과 (.md) ↓</button>
+      <button type="button" class="score-btn" onclick="window.print()" data-en="Print / PDF ⎙">PDF 인쇄 ⎙</button>
       <a href="../#contact" class="score-btn primary" data-en="Free Review →">무료 데이터 검토 →</a>
     </div>
   </div>
@@ -454,6 +455,35 @@
         checkedMap = {};
         saveState();
         renderAll(window.PAPERHWI_LANG || lang);
+      });
+    }
+
+    var exportBtn = document.getElementById('btn-export-md');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', function () {
+        var en = (window.PAPERHWI_LANG || lang) === 'en';
+        var lines = [
+          en ? '# MediBioDraft Reviewer Defense Checklist' : '# MediBioDraft 임상·오믹스 논문 리뷰어 방어 체크리스트',
+          '',
+          (en ? 'Score: ' : '점검 현황: ') + document.getElementById('score-label').textContent,
+          '',
+          en ? '## 01. 10 Omics Pitfalls' : '## 01. 오믹스 논문 특유의 함정 10선'
+        ];
+        PITFALLS.forEach(function (it) {
+          lines.push('- [' + (checkedMap[it.id] ? 'x' : ' ') + '] **' + it.code + ' ' + (en ? it.titleEn : it.titleKo) + '** — ' + (en ? it.defEn : it.defKo));
+        });
+        lines.push('', en ? '## 02. 15 Frequent Reviewer Critiques' : '## 02. 리뷰어가 가장 자주 지적하는 15가지');
+        CRITIQUES.forEach(function (it) {
+          lines.push('- [' + (checkedMap[it.id] ? 'x' : ' ') + '] **' + it.code + ' ' + (en ? it.titleEn : it.titleKo) + '** — ' + (en ? it.defEn : it.defKo));
+        });
+        lines.push('', 'Source: https://paperhwi.github.io/consulting/checklist/');
+        var blob = new Blob([lines.join('\n') + '\n'], { type: 'text/markdown;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'MediBioDraft_Reviewer_Checklist.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
       });
     }
   });
