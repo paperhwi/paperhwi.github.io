@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Essay & working note by Jong-Hwi Kim (김종휘).">
+  <meta name="description" content="Essay &amp; working note by Jong-Hwi Kim (김종휘).">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://paperhwi.github.io/assets/img/og-card.png">
+  <link rel="alternate" type="application/rss+xml" title="Jong-Hwi Kim — Notes RSS" href="https://paperhwi.github.io/notes/feed.xml">
   <title data-title-en="Note | Jong-Hwi Kim">노트 | 김종휘 (Jong-Hwi Kim)</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +55,17 @@
         </header>
         <div class="md-body" id="post-body"></div>
 
-        <nav id="post-nav" style="margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;"></nav>
+        <div id="share-bar" style="margin-top:44px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0.06em;" data-en="SHARE THIS NOTE">이 글 공유하기</span>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="inline-action" id="btn-copy-url" data-en="Copy link">링크 복사</button>
+            <a class="inline-action secondary" id="btn-share-li" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="inline-action secondary" id="btn-share-x" href="#" target="_blank" rel="noopener">X / Twitter ↗</a>
+            <a class="inline-action secondary" href="feed.xml" target="_blank" rel="noopener">RSS ↗</a>
+          </div>
+        </div>
+
+        <nav id="post-nav" style="margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;"></nav>
       </article>
 
       <aside class="toc-box" id="toc-box" aria-label="Table of contents">
@@ -173,6 +188,27 @@
       navHtml += '<a class="inline-action" href="post.html?slug=' + encodeURIComponent(next.slug) + '">' + (en ? next.titleEn : next.titleKo) + ' →</a>';
     }
     document.getElementById('post-nav').innerHTML = navHtml;
+
+    // Share bar links
+    var shareUrl = 'https://paperhwi.github.io/notes/post.html?slug=' + encodeURIComponent(currentEntry.slug);
+    var liBtn = document.getElementById('btn-share-li');
+    var xBtn = document.getElementById('btn-share-x');
+    var copyBtn = document.getElementById('btn-copy-url');
+    if (liBtn) liBtn.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl);
+    if (xBtn) xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title + ' — Jong-Hwi Kim') + '&url=' + encodeURIComponent(shareUrl);
+    if (copyBtn && !copyBtn.dataset.bound) {
+      copyBtn.dataset.bound = '1';
+      copyBtn.addEventListener('click', function () {
+        var urlToCopy = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToCopy).then(function () {
+            var old = copyBtn.textContent;
+            copyBtn.textContent = window.PAPERHWI_LANG === 'en' ? 'Copied!' : '복사 완료!';
+            setTimeout(function () { copyBtn.textContent = old; }, 1600);
+          });
+        }
+      });
+    }
   }
 
   function load() {

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Jong-Hwi Kim — Research Notes &amp; Thoughts</title>
+    <link>https://paperhwi.github.io/notes/</link>
+    <atom:link href="https://paperhwi.github.io/notes/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Working notes and essays on wet-lab biology, multi-omics statistics, and AI agents by Jong-Hwi Kim (Seoul National University).</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 29 Dec 2026 03:10:28 GMT</lastBuildDate>
+    <item>
+      <title>Why I Work Across Both the Wet Bench and the Terminal</title>
+      <link>https://paperhwi.github.io/notes/post.html?slug=wet-and-dry-biology</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/post.html?slug=wet-and-dry-biology</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>How hands-on experience with tissue dissociation, sorting, and primary culture exposes hidden assumptions in single-cell and multi-omics pipelines.</description>
+    </item>
+    <item>
+      <title>Statistical Discipline in Small-n Omics: Replicates Are Not Cells</title>
+      <link>https://paperhwi.github.io/notes/post.html?slug=small-n-omics-discipline</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/post.html?slug=small-n-omics-discipline</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Statistical Rigor</category>
+      <description>Five recurring statistical pitfalls in small-n single-cell and multi-organ omics — and the concrete auditing checklist I enforce before drafting any claim.</description>
+    </item>
+    <item>
+      <title>AI Agents in Biomedical Research: Accelerating Pipelines Without Outsourcing Judgment</title>
+      <link>https://paperhwi.github.io/notes/post.html?slug=ai-agents-in-biology</link>
+      <guid isPermaLink="true">https://paperhwi.github.io/notes/post.html?slug=ai-agents-in-biology</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Biology × AI</category>
+      <description>How coding agents and MCP-connected biomedical databases reshape day-to-day bioinformatics — and where human scientific judgment must stay strictly in the loop.</description>
+    </item>
+  </channel>
+</rss>

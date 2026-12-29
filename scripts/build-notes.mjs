@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
- * build-notes.mjs — Optional zero-dependency helper to sync notes/posts/*.md
- * into notes/index.json and notes/posts-bundle.js (offline file:// fallback).
+ * build-notes.mjs — Zero-dependency helper to sync notes/posts/*.md into:
+ *   1) notes/index.json
+ *   2) notes/posts-bundle.js (offline file:// fallback)
+ *   3) notes/feed.xml (RSS 2.0 feed for readers & aggregators)
+ *   4) sitemap.xml (XML sitemap for Google, Naver & AI search indexing)
  *
  * Usage: node scripts/build-notes.mjs
  */
@@ -14,6 +17,18 @@ const rootDir = path.resolve(__dirname, '..');
 const postsDir = path.join(rootDir, 'notes', 'posts');
 const indexPath = path.join(rootDir, 'notes', 'index.json');
 const bundlePath = path.join(rootDir, 'notes', 'posts-bundle.js');
+const feedPath = path.join(rootDir, 'notes', 'feed.xml');
+const sitemapPath = path.join(rootDir, 'sitemap.xml');
+const SITE = 'https://paperhwi.github.io';
+
+function xmlEsc(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
 
 function parseFrontmatter(raw) {
   const normalized = raw.replace(/\r\n/g, '\n');
@@ -77,4 +92,62 @@ fs.writeFileSync(
   'utf8'
 );
 
-console.log(`Synced ${index.length} note(s) -> notes/index.json & notes/posts-bundle.js`);
+// Build RSS 2.0 feed (notes/feed.xml)
+const rssItems = index.map(p => {
+  const link = `${SITE}/notes/post.html?slug=${encodeURIComponent(p.slug)}`;
+  const pubDate = new Date(`${p.date}T00:00:00Z`).toUTCString();
+  return `    <item>
+      <title>${xmlEsc(p.titleEn || p.titleKo)}</title>
+      <link>${xmlEsc(link)}</link>
+      <guid isPermaLink="true">${xmlEsc(link)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <category>${xmlEsc(p.category)}</category>
+      <description>${xmlEsc(p.summaryEn || p.summaryKo)}</description>
+    </item>`;
+}).join('\n');
+
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Jong-Hwi Kim — Research Notes &amp; Thoughts</title>
+    <link>${SITE}/notes/</link>
+    <atom:link href="${SITE}/notes/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Working notes and essays on wet-lab biology, multi-omics statistics, and AI agents by Jong-Hwi Kim (Seoul National University).</description>
+    <language>en-us</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${rssItems}
+  </channel>
+</rss>
+`;
+fs.writeFileSync(feedPath, rssXml, 'utf8');
+
+// Build sitemap.xml
+const today = new Date().toISOString().slice(0, 10);
+const corePages = [
+  { loc: `${SITE}/`, changefreq: 'weekly', priority: '1.0' },
+  { loc: `${SITE}/projects/`, changefreq: 'weekly', priority: '0.9' },
+  { loc: `${SITE}/publications/`, changefreq: 'monthly', priority: '0.9' },
+  { loc: `${SITE}/notes/`, changefreq: 'weekly', priority: '0.8' },
+  { loc: `${SITE}/about/`, changefreq: 'monthly', priority: '0.8' },
+  { loc: `${SITE}/consulting/`, changefreq: 'monthly', priority: '0.8' }
+];
+const noteUrls = index.map(p => ({
+  loc: `${SITE}/notes/post.html?slug=${encodeURIComponent(p.slug)}`,
+  lastmod: p.date,
+  changefreq: 'monthly',
+  priority: '0.7'
+}));
+const allUrls = [...corePages.map(u => ({ ...u, lastmod: today })), ...noteUrls];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allUrls.map(u => `  <url>
+    <loc>${xmlEsc(u.loc)}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
+
+console.log(`Synced ${index.length} note(s) -> index.json, posts-bundle.js, notes/feed.xml, sitemap.xml`);
