@@ -14,8 +14,8 @@ window.PAPERHWI_DATA = {
       descEn: 'Building generative diffusion and neural dynamical models that infer single-cell states from bulk transcriptomes and predict multiome trajectories under perturbation.',
       descKo: 'Bulk 전사체에서 단일세포 상태를 복원하는 확산 모델과, 섭동에 따른 크로마틴·전사체 동역학을 예측하는 신경망 모델을 개발합니다.',
       vizId: 'viz-generative',
-      vizCaptionEn: '<strong>Synthetic manifold illustration:</strong> Conditioning a latent diffusion process on bulk RNA-seq profiles to reconstruct cell-state structure across disease cohorts (PBISC-Diffusion concept).',
-      vizCaptionKo: '<strong>합성 매니폴드 개념도:</strong> Bulk RNA-seq 프로파일을 조건으로 잠재 확산 모델을 구동해 질환 코호트의 단일세포 상태를 복원하는 과정 (PBISC-Diffusion 개념).'
+      vizCaptionEn: '<strong>Synthetic manifold illustration:</strong> Conditioning a label-free sparse diffusion process on bulk RNA-seq profiles to reconstruct single-cell immune states (PBiSC concept).',
+      vizCaptionKo: '<strong>합성 매니폴드 개념도:</strong> Bulk 혈액 RNA-seq 프로파일을 조건으로 라벨 프리 희소 확산 모델을 구동해 단일세포 면역 상태를 복원하는 과정 (PBiSC 개념).'
     },
     {
       id: 'neuro-oncology',
@@ -60,15 +60,15 @@ window.PAPERHWI_DATA = {
       id: 'pbisc-diffusion',
       num: '01',
       pillar: 'generative-ai',
-      titleEn: 'PBISC-Diffusion: Bulk-to-Single-Cell Generative Modeling',
-      titleKo: 'PBISC-Diffusion: Bulk-to-Single-Cell 생성 확산 모델',
+      titleEn: 'PBiSC: Label-Free Sparse Diffusion for Bulk-to-Single-Cell Profiles',
+      titleKo: 'PBiSC: Bulk 혈액 RNA-seq 기반 단일세포 생성 희소 확산 모델',
       status: 'review',
       statusEn: 'Submitted · Science Advances',
       statusKo: '투고 진행 · Science Advances',
-      modalityEn: 'Generative AI · scRNA-seq',
-      modalityKo: '생성형 AI · scRNA-seq',
-      summaryEn: 'Developed with Virtual Human Lab — a diffusion-based generative framework that infers single-cell transcriptional profiles from patient bulk RNA-seq cohorts to sharpen disease discrimination and rare-population resolution across COVID-19 and sepsis benchmarks.',
-      summaryKo: 'Virtual Human Lab에서 진행 중인 연구로, 환자 bulk RNA-seq 코호트로부터 단일세포 수준의 전사체 프로파일을 생성해 COVID-19 및 패혈증 벤치마크에서 질환 변별력과 희귀 세포군 해상도를 높이는 확산 기반 생성 모델입니다.',
+      modalityEn: 'Sparse Diffusion · LoRA · scRNA-seq',
+      modalityKo: '희소 확산 모델 · LoRA · scRNA-seq',
+      summaryEn: 'Developed at Virtual Human Lab — a label-free, bulk-conditioned sparse diffusion model pretrained on 33.1M PBMCs and adapted via LoRA with as few as five paired donors per cohort, recovering 25/27 rare immune states and doubling severity-linked populations (9 → 18) in ESKD COVID-19.',
+      summaryKo: 'Virtual Human Lab에서 개발한 라벨 프리 조건부 희소 확산 모델입니다. 3,310만 PBMC로 사전학습하고 코호트당 최소 5명의 페어 도너만으로 LoRA 적응해, 사전 정의 희귀 면역상태 27개 중 25개를 복원하고 ESKD COVID-19 중증도 연관 세포군을 9개에서 18개로 확장했습니다.',
       links: [
         { labelEn: 'Virtual Human Lab ↗', labelKo: 'Virtual Human Lab ↗', url: 'https://www.virtualhumanlab.com/ko/' },
         { labelEn: 'PBISC Project Page ↗', labelKo: 'PBISC 프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
@@ -228,7 +228,7 @@ window.PAPERHWI_DATA = {
       statusEn: 'Published',
       statusKo: '출판',
       title: 'Transcriptomic Immune States and Survival in Pediatric Diffuse High-Grade Gliomas',
-      authorsHtml: 'Suhmi Chung, <strong>Jong Hwi Kim</strong>, Young Hyun Cho',
+      authorsHtml: 'Suhmi Chung, <strong>Jong Hwi Kim</strong>, Young Hyun Cho†',
       roleEn: '2nd Author',
       roleKo: '제2저자',
       links: [
@@ -256,7 +256,7 @@ window.PAPERHWI_DATA = {
       statusEn: 'Published',
       statusKo: '출판',
       title: 'ZIC3 expression identifies a developmental transcriptional axis in IDH-wildtype glioblastoma',
-      authorsHtml: 'Suhmi Chung*, Seungjoo Lee*, <strong>Jong Hwi Kim</strong>, Jeong Hoon Kim, Seok Ho Hong, Chang-Ki Hong, Young-Hoon Kim, Sang Woo Song, Sangjoon Chong, Young Hyun Cho',
+      authorsHtml: 'Suhmi Chung*, Seungjoo Lee*, <strong>Jong Hwi Kim</strong>, Jeong Hoon Kim, Seok Ho Hong, Chang-Ki Hong, Young-Hoon Kim, Sang Woo Song, Sangjoon Chong, Young Hyun Cho†',
       roleEn: '3rd Author',
       roleKo: '제3저자',
       links: [
@@ -280,25 +280,25 @@ window.PAPERHWI_DATA = {
       categoryLabelEn: 'Generative AI',
       categoryLabelKo: '생성형 AI',
       venue: 'Science Advances (Submitted)',
-      venueMeta: 'Manuscript under submission',
+      venueMeta: 'Research Article · Computational Immunology & Systems Biology',
       statusEn: 'Submitted',
       statusKo: '투고 진행',
-      title: 'PBISC-Diffusion: Bulk-to-Single-Cell Generative Diffusion Modeling for Clinical Disease Discrimination',
-      authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
-      roleEn: '1st Author',
-      roleKo: '제1저자',
+      title: 'PBiSC: a diffusion model for label-free generation of single-cell profiles from bulk blood RNA-seq',
+      authorsHtml: 'Seung Jun Lee*, <strong>Jong Hwi Kim*</strong>, Seongjun Yang, Gyubok Lee, Kyunghoon Hur, Lucy Eunju Lee†, Jason Jungsik Song†',
+      roleEn: 'Co-1st Author',
+      roleKo: '공동 제1저자',
       links: [
         { labelEn: 'Virtual Human Lab ↗', labelKo: 'Virtual Human Lab ↗', url: 'https://www.virtualhumanlab.com/ko/' },
-        { labelEn: 'PBISC Project Page ↗', labelKo: 'PBISC 프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
+        { labelEn: 'PBiSC Project Page ↗', labelKo: 'PBiSC 프로젝트 페이지 ↗', url: 'https://www.virtualhumanlab.com/research/pbisc-diffusion/ko/' },
         { labelEn: 'Code (GitHub) ↗', labelKo: '코드 (GitHub) ↗', url: 'https://github.com/paperhwi/PBISC_scRNAseq' }
       ],
       pls: {
-        questionEn: 'How can we unlock single-cell resolution from abundant, low-cost clinical bulk RNA-seq cohorts without losing subtle disease-discriminating cell states?',
-        questionKo: '비용이 낮고 대규모로 축적된 임상 bulk RNA-seq 코호트에서 질환을 가르는 미세한 단일세포 상태를 어떻게 복원할 수 있는가?',
-        bodyEn: 'PBISC-Diffusion trains a conditional generative diffusion architecture with LoRA adaptation to synthesize donor-specific single-cell expression distributions directly from bulk RNA-seq inputs. Benchmarked against real scRNA-seq and scSemiProfiler across COVID-19 and sepsis cohorts, PBISC improves downstream disease discrimination and reveals clinically relevant cellular compartments even when expanding cohorts with bulk-only patients.',
-        bodyKo: 'PBISC-Diffusion은 LoRA 기반 조건부 확산 생성 모델을 통해 bulk RNA-seq 입력만으로 환자별 단일세포 발현 분포를 합성합니다. COVID-19 및 패혈증 코호트에서 실제 scRNA-seq 및 scSemiProfiler와 비교한 결과, bulk-only 환자를 확장 통합할 때도 질환 변별력과 임상적으로 중요한 세포군 신호를 효과적으로 보존했습니다.',
-        takeawayEn: 'Key takeaway: Generative diffusion bridges bulk clinical archives and single-cell precision medicine.',
-        takeawayKo: '핵심 요약: 생성형 확산 모델로 임상 bulk RNA-seq 자산과 단일세포 정밀의학을 연결합니다.'
+        questionEn: 'Can a label-free sparse diffusion model reconstruct realistic single-cell immune profiles directly from bulk blood RNA-seq using only a handful of paired donors?',
+        questionKo: '사전 라벨이나 비율 제약 없이, 소수의 페어 도너만으로 bulk 혈액 RNA-seq에서 실제와 같은 단일세포 면역 프로파일을 생성할 수 있는가?',
+        bodyEn: 'PBiSC is a label-free, bulk-conditioned sparse diffusion model pretrained on 33.1 million peripheral blood mononuclear cells and adapted to measured bulk RNA-seq via low-rank adaptation (LoRA) using as few as five paired donors per cohort. By jointly modeling gene detection and expression, PBiSC preserves exact zeros and low-expression genes while sampling distinct cells from a single bulk profile. Across paired and bulk-only clinical cohorts, PBiSC outperformed existing generators in expression fidelity and disease-signal recovery, populated 25 of 27 prespecified rare immune states, and doubled severity-linked populations (9 to 18) when augmenting an end-stage kidney disease COVID-19 cohort — externally confirmed across four independent cohorts.',
+        bodyKo: 'PBiSC는 3,310만 개의 말초혈액 단핵구(PBMC)로 사전학습하고 코호트당 최소 5명의 페어 도너만으로 LoRA 적응하는 라벨 프리 조건부 희소 확산 모델입니다. 유전자 검출 여부와 발현량을 결합 모델링해 정확한 0(zero) 값과 저발현 유전자를 보존하면서 단일 bulk 프로파일에서 개별 세포를 샘플링합니다. 기존 생성 모델 대비 발현 충실도와 질환 신호 복원력이 뛰어났으며, 사전 정의한 27개 희귀 면역상태 중 25개를 채우고 말기신부전(ESKD) COVID-19 코호트 증강 시 중증도 연관 세포군을 9개에서 18개로 2배 확대했으며 이는 4개 독립 외부 코호트에서 재현되었습니다.',
+        takeawayEn: 'One-sentence summary: Label-free sparse diffusion generates single-cell immune profiles from bulk blood RNA-seq with five paired donors.',
+        takeawayKo: '한 줄 요약: 라벨 프리 희소 확산 모델로 단 5명의 페어 도너만으로 bulk 혈액 RNA-seq에서 단일세포 면역 프로파일을 생성합니다.'
       }
     },
     {
@@ -313,7 +313,7 @@ window.PAPERHWI_DATA = {
       statusEn: 'In Preparation',
       statusKo: '투고 준비',
       title: 'Axial HOX methylation and focal cranial ALX3 regionalization define positional programs in meningioma, with beyond-dosage anterior ALX3 silencing emerging downstream of 1p-loss progression',
-      authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
+      authorsHtml: '<strong>Jong Hwi Kim</strong>, Suhmi Chung, Young Hyun Cho†',
       roleEn: '1st Author',
       roleKo: '제1저자',
       links: [
@@ -340,7 +340,7 @@ window.PAPERHWI_DATA = {
       statusEn: 'In Preparation',
       statusKo: '투고 준비',
       title: 'Lineage and melanocytic state govern basal GPX4 dependency across IDH-wildtype glioblastoma and melanoma',
-      authorsHtml: '<strong>Jong Hwi Kim</strong> et al.',
+      authorsHtml: '<strong>Jong Hwi Kim</strong>, Suhmi Chung, Young Hyun Cho†',
       roleEn: '1st Author',
       roleKo: '제1저자',
       links: [
@@ -440,8 +440,8 @@ window.PAPERHWI_DATA = {
       kind: 'project',
       kindEn: 'SUBMISSION',
       kindKo: '논문 투고',
-      htmlEn: '<strong>PBISC-Diffusion</strong> bulk-to-single-cell generative diffusion manuscript (developed with <a class="text-link" href="https://www.virtualhumanlab.com/ko/" target="_blank" rel="noopener">Virtual Human Lab ↗</a>) was submitted to <em>Science Advances</em> (1st author). Code is public on <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>.',
-      htmlKo: '<a class="text-link" href="https://www.virtualhumanlab.com/ko/" target="_blank" rel="noopener">Virtual Human Lab ↗</a>에서 진행한 <strong>PBISC-Diffusion</strong> bulk-to-single-cell 생성 확산 모델 논문을 <em>Science Advances</em>에 투고했습니다 (제1저자). 코드는 <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>에 공개되어 있습니다.'
+      htmlEn: '<strong>PBiSC</strong> — a label-free sparse diffusion model for bulk-to-single-cell blood profiles (<a class="text-link" href="https://www.virtualhumanlab.com/ko/" target="_blank" rel="noopener">Virtual Human Lab ↗</a>) — was submitted to <em>Science Advances</em> (co-1st author). Code is public on <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>.',
+      htmlKo: '<a class="text-link" href="https://www.virtualhumanlab.com/ko/" target="_blank" rel="noopener">Virtual Human Lab ↗</a>에서 진행한 <strong>PBiSC</strong>(bulk 혈액 RNA-seq 기반 라벨 프리 단일세포 생성 희소 확산 모델) 논문을 <em>Science Advances</em>에 투고했습니다 (공동 제1저자). 코드는 <a class="text-link" href="https://github.com/paperhwi/PBISC_scRNAseq" target="_blank" rel="noopener">GitHub ↗</a>에 공개되어 있습니다.'
     },
     {
       date: 'Nov 17, 2026',

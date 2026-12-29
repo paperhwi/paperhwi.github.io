@@ -217,7 +217,7 @@
     var rand = seededRandom(101);
     var origin = { x: 86, y: 170 };
     var targets = [
-      { label: 'State A (PBISC)', x: 410, y: 84, color: '#2dd4bf', pts: [] },
+      { label: 'State A (PBiSC)', x: 410, y: 84, color: '#2dd4bf', pts: [] },
       { label: 'State B (Rare ASC)', x: 422, y: 174, color: '#e8834a', pts: [] },
       { label: 'State C (Myeloid)', x: 400, y: 258, color: '#7cb7e8', pts: [] }
     ];
