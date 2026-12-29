@@ -42,13 +42,25 @@ window.PAPERHWI_DATA = {
       vizCaptionKo: '<strong>다장기 축 개념도:</strong> 호르몬 결핍과 대사 스트레스 하에서 뼈·골격근·지방조직·간 사이의 전사체 및 대사체 연동 구조.'
     },
     {
-      id: 'stem-platform',
+      id: 'stem-cell',
       num: '04',
-      nameEn: 'Stem Cell Biology & Research Infrastructure',
-      nameKo: '줄기세포 생물학 · 연구 분석 플랫폼',
-      shortEn: 'STEM CELL & PLATFORM',
-      descEn: 'Combining hands-on murine stem cell bench research with reproducible bioinformatics pipelines and clinical–omics analytical consulting through MediBioDraft.',
-      descKo: '마우스 모델 기반의 wet-lab 줄기세포 연구와 더불어, 재현 가능한 바이오인포매틱스 파이프라인 및 MediBioDraft 연구 분석 플랫폼을 운영합니다.',
+      nameEn: 'Stem Cell Biology & Tissue Remodeling',
+      nameKo: '줄기세포 생물학 · 조직 리모델링',
+      shortEn: 'STEM CELL BIOLOGY',
+      descEn: 'Investigating non-haematopoietic roles of haematopoietic stem cells in physiological tissue remodeling, focal cell–cell interaction, and mitochondria transfer-mediated progenitor rejuvenation.',
+      descKo: '생리적 조직 리모델링 과정에서 조혈줄기세포의 비조혈 기능, 국소적 세포 간 상호작용, 그리고 미토콘드리아 전달 매개 전구세포 회춘 기전을 wet-lab 마우스 모델로 규명합니다.',
+      vizId: 'viz-stem',
+      vizCaptionEn: '<strong>Conceptual stem-cell remodeling schematic:</strong> Hormone-regulated recruitment, focal donor–progenitor interaction, and organelle-mediated progenitor rejuvenation.',
+      vizCaptionKo: '<strong>줄기세포 리모델링 개념도:</strong> 호르몬 조절 유입, 공여자–전구세포 국소 상호작용 및 세포소기관 전달을 통한 전구세포 활성화 과정.'
+    },
+    {
+      id: 'research-platform',
+      num: '05',
+      nameEn: 'Research Analysis Platform',
+      nameKo: '연구 분석 플랫폼',
+      shortEn: 'RESEARCH PLATFORM',
+      descEn: 'Building reproducible bioinformatics workflows, statistical auditing standards, and AI-agent–assisted consulting infrastructure through MediBioDraft to connect raw clinical and omics datasets with publishable manuscripts.',
+      descKo: '재현 가능한 바이오인포매틱스 파이프라인, 통계 감사 표준, 그리고 AI 에이전트 보조 검증 워크플로우를 MediBioDraft 플랫폼으로 구축해 임상·오믹스 데이터가 출판 가능한 논문으로 이어지도록 지원합니다.',
       vizId: 'viz-platform',
       vizCaptionEn: '<strong>Wet-to-dry feedback loop:</strong> Translating experimental designs into audited multi-omics pipelines, statistical sensitivity checks, and testable wet-lab hypotheses.',
       vizCaptionKo: '<strong>Wet-to-Dry 순환 구조:</strong> 실험 설계에서 감사된 멀티오믹스 파이프라인, 통계 민감도 검증, 후속 실험 가설로 이어지는 워크플로우.'
@@ -197,18 +209,52 @@ window.PAPERHWI_DATA = {
       ]
     },
     {
-      id: 'stem-crosstalk-platform',
+      id: 'devcell-alveologenesis',
       num: '09',
-      pillar: 'stem-platform',
-      titleEn: 'Hormone-Responsive Mammary Stem Cell Crosstalk & MediBioDraft Platform',
-      titleKo: '호르몬 반응성 유선 줄기세포 상호작용 연구 & MediBioDraft 플랫폼',
+      pillar: 'stem-cell',
+      titleEn: 'Lobulo-Alveologenesis Requires Focal Fusion with Haematopoietic Stem Cells',
+      titleKo: '조혈줄기세포 국소 융합에 의한 유선 소엽-폐포 형성',
+      status: 'prep',
+      statusEn: 'In Prep · Developmental Cell',
+      statusKo: '투고 준비 · Developmental Cell',
+      modalityEn: 'Murine Wet Lab · Lineage & Imaging',
+      modalityKo: '마우스 Wet Lab · 계통 추적 · 이미징',
+      summaryEn: 'Investigates the non-haematopoietic developmental role of hormone-recruited haematopoietic stem cells forming focal interactions with mammary luminal epithelial cells to drive lobulo-alveologenesis (2nd author; manuscript targeting Developmental Cell).',
+      summaryKo: '호르몬 조절 하에 유선으로 유입된 조혈줄기세포가 내강 상피세포와의 국소 융합을 통해 유선 분지와 소엽-폐포 형성을 이끄는 비조혈 발생 기능을 규명한 연구입니다 (제2저자 · Developmental Cell 투고 준비).',
+      links: [
+        { labelEn: 'Manuscript Summary →', labelKo: '원고 요약 보기 →', url: '../publications/#ms-devcell-alveologenesis' }
+      ]
+    },
+    {
+      id: 'mito-progenitor-rejuvenation',
+      num: '10',
+      pillar: 'stem-cell',
+      titleEn: 'Mitochondria Transfer-Mediated Progenitor Rejuvenation',
+      titleKo: '미토콘드리아 전달 매개 전구세포 회춘 연구',
+      status: 'active',
+      statusEn: 'In Progress · Wet Lab',
+      statusKo: '진행 중 · Wet Lab',
+      modalityEn: 'Primary Co-Culture · FACS · Live Imaging',
+      modalityKo: '일차 공배양 · FACS · 라이브 이미징',
+      summaryEn: 'Mechanistic wet-lab study examining how intercellular mitochondrial transfer from haematopoietic stem cells modulates progenitor cell proliferation, functional rejuvenation, and tissue remodeling potential (unpublished; mechanistic details embargoed).',
+      summaryKo: '세포 간 미토콘드리아 전달이 조직 전구세포의 증식, 기능적 회춘, 그리고 리모델링 잠재력을 어떻게 조절하는지 규명하는 wet-lab 기전 연구입니다 (미출판 · 세부 기전 비공개).',
+      links: [
+        { labelEn: 'Unpublished · Embargoed', labelKo: '미출판 · 세부 비공개', url: null }
+      ]
+    },
+    {
+      id: 'medibiodraft-platform',
+      num: '11',
+      pillar: 'research-platform',
+      titleEn: 'MediBioDraft — Clinical & Multi-Omics Research Analysis Platform',
+      titleKo: 'MediBioDraft — 임상·멀티오믹스 연구 분석 플랫폼',
       status: 'live',
-      statusEn: 'Active Lab + Live Platform',
-      statusKo: '연구 진행 + 플랫폼 운영',
-      modalityEn: 'Murine Wet Lab · Clinical & Omics Consulting',
-      modalityKo: '마우스 Wet Lab · 임상·오믹스 컨설팅',
-      summaryEn: 'Parallel wet-lab doctoral research on hormone-regulated hematopoietic–epithelial stem cell interactions during mammary tissue remodeling (details embargoed prior to publication), alongside MediBioDraft — an end-to-end clinical biostatistics, single-cell/spatial omics, and manuscript consulting service.',
-      summaryKo: '유선 조직 리모델링 과정에서의 호르몬 조절 조혈–상피 줄기세포 상호작용에 관한 박사 과정 실험 연구(출판 전 세부 내용 비공개)와 함께, 임상·오믹스 데이터 분석 및 논문 초안 컨설팅 플랫폼 MediBioDraft를 운영하고 있습니다.',
+      statusEn: 'Live Platform',
+      statusKo: '플랫폼 운영 중',
+      modalityEn: 'Clinical Biostatistics · Omics · AI-Verified QA',
+      modalityKo: '임상 생물통계 · 오믹스 · AI 검증 파이프라인',
+      summaryEn: 'End-to-end clinical biostatistics, spatial/single-cell/bulk RNA-seq pipelines, publication-ready vector figures, and reproducible manuscript consulting platform built for clinicians, graduate researchers, and academic labs.',
+      summaryKo: '임상의·대학원생·연구실을 위해 임상 생물통계, 공간·단일세포·Bulk RNA-seq 표준 파이프라인, 출판용 벡터 Figure, 논문 전략 자문을 원스톱으로 제공하는 연구 분석 플랫폼입니다.',
       links: [
         { labelEn: 'Open MediBioDraft →', labelKo: 'MediBioDraft 바로가기 →', url: '../consulting/' }
       ]

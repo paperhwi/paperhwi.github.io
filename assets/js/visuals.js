@@ -71,10 +71,11 @@
     var W = 540, H = 410;
     var rand = seededRandom(202612);
     var clusters = [
-      { label: 'Generative Omics', cx: 155, cy: 132, rx: 52, ry: 38, color: '#2dd4bf', n: 120 },
-      { label: 'Neuro-Oncology', cx: 365, cy: 126, rx: 58, ry: 42, color: '#e8834a', n: 135 },
-      { label: 'Multi-Organ & Immunity', cx: 378, cy: 274, rx: 54, ry: 38, color: '#7cb7e8', n: 115 },
-      { label: 'Stem Cell & Platform', cx: 175, cy: 282, rx: 46, ry: 34, color: '#d8cbb5', n: 95 }
+      { label: 'Generative Omics', cx: 146, cy: 118, rx: 46, ry: 32, color: '#2dd4bf', n: 100 },
+      { label: 'Neuro-Oncology', cx: 382, cy: 114, rx: 52, ry: 34, color: '#e8834a', n: 115 },
+      { label: 'Multi-Organ & Immunity', cx: 404, cy: 256, rx: 48, ry: 32, color: '#7cb7e8', n: 100 },
+      { label: 'Stem Cell Biology', cx: 252, cy: 294, rx: 48, ry: 30, color: '#86efac', n: 95 },
+      { label: 'Research Platform', cx: 126, cy: 232, rx: 40, ry: 28, color: '#d8cbb5', n: 75 }
     ];
 
     var bgPts = [];
@@ -143,7 +144,7 @@
       });
 
       // Connecting manifold bridges
-      var bridges = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]];
+      var bridges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2], [3, 1]];
       ctx.strokeStyle = 'rgba(255,255,255,0.09)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 4]);
@@ -195,9 +196,9 @@
       // Cluster labels
       clusters.forEach(function (c, ci) {
         var isHov = hovered === ci;
-        ctx.font = (isHov ? '600 11.5px' : '500 11px') + ' "IBM Plex Mono", monospace';
+        ctx.font = (isHov ? '600 11px' : '500 10.5px') + ' "IBM Plex Mono", monospace';
         ctx.fillStyle = isHov ? '#ffffff' : 'rgba(246,244,239,0.88)';
-        var ly = ci < 2 ? c.cy - c.ry - 16 : c.cy + c.ry + 22;
+        var ly = ci < 2 ? c.cy - c.ry - 14 : c.cy + c.ry + 18;
         var tw = ctx.measureText(c.label).width;
         ctx.fillText(c.label, c.cx - tw / 2, ly);
       });
@@ -205,7 +206,7 @@
       // Top-left title tag
       ctx.fillStyle = 'rgba(255,255,255,0.52)';
       ctx.font = '500 10px "IBM Plex Mono", monospace';
-      ctx.fillText('RESEARCH MANIFOLD · 4 PILLARS · 9 PROJECTS', 54, 34);
+      ctx.fillText('RESEARCH MANIFOLD · 5 PILLARS · 11 PROJECTS', 54, 34);
     }, W, H);
   }
 
@@ -503,7 +504,116 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Pillar 04: Wet-to-Dry Reproducible Feedback Loop
+     5. Pillar 04: Stem Cell Biology & Progenitor Rejuvenation
+     ------------------------------------------------------------------------ */
+  function initStemViz(canvas) {
+    var W = 520, H = 330;
+    var donor = { x: 118, y: 162, r: 44 };
+    var recipient = { x: 356, y: 162, r: 54 };
+    var progenies = [
+      { x: 452, y: 98, r: 16 },
+      { x: 468, y: 162, r: 16 },
+      { x: 452, y: 226, r: 16 }
+    ];
+
+    attachController(canvas, function (ctx, w, h, t) {
+      ctx.fillStyle = '#0a1c30';
+      ctx.fillRect(0, 0, w, h);
+
+      // Focal bridge between donor HSC and progenitor
+      ctx.strokeStyle = 'rgba(134,239,172,0.38)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(donor.x + donor.r, donor.y);
+      ctx.lineTo(recipient.x - recipient.r, recipient.y);
+      ctx.stroke();
+
+      // Animated transferred organelle packets
+      for (var k = 0; k < 3; k++) {
+        var u = (t * 0.34 + k * 0.33) % 1;
+        var px = (donor.x + donor.r + 6) + (recipient.x - recipient.r - donor.x - donor.r - 12) * u;
+        var py = donor.y + Math.sin(u * Math.PI * 2 + k) * 4;
+        ctx.fillStyle = k % 2 === 0 ? '#86efac' : '#e8834a';
+        ctx.beginPath();
+        ctx.ellipse(px, py, 5.5, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Expansion rays from rejuvenated progenitor
+      progenies.forEach(function (pr, idx) {
+        ctx.strokeStyle = 'rgba(45,212,191,0.28)';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(recipient.x + recipient.r - 4, recipient.y);
+        ctx.lineTo(pr.x - pr.r, pr.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        var scale = 1 + Math.sin(t * 1.8 + idx) * 0.06;
+        ctx.fillStyle = '#0f2942';
+        ctx.strokeStyle = '#2dd4bf';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(pr.x, pr.y, pr.r * scale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Donor cell (HSC)
+      ctx.fillStyle = '#0f2942';
+      ctx.strokeStyle = '#e8834a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(donor.x, donor.y, donor.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(232,131,74,0.18)';
+      ctx.beginPath();
+      ctx.arc(donor.x, donor.y, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Recipient progenitor cell
+      var glow = 1 + Math.sin(t * 2.1) * 0.05;
+      ctx.strokeStyle = 'rgba(134,239,172,0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(recipient.x, recipient.y, (recipient.r + 10) * glow, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f2942';
+      ctx.strokeStyle = '#86efac';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(recipient.x, recipient.y, recipient.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(134,239,172,0.16)';
+      ctx.beginPath();
+      ctx.arc(recipient.x, recipient.y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Labels (100% English)
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 10.5px "IBM Plex Mono", monospace';
+      ctx.fillText('DONOR HSC', donor.x - 32, donor.y + 4);
+      ctx.fillText('PROGENITOR', recipient.x - 34, recipient.y + 4);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.62)';
+      ctx.font = '400 9.5px "IBM Plex Mono", monospace';
+      ctx.fillText('Focal Interaction', 182, donor.y - 16);
+      ctx.fillText('& Organelle Transfer', 176, donor.y + 24);
+      ctx.fillText('REJUVENATION', 416, 68);
+      ctx.fillText('& EXPANSION', 420, 81);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.font = '500 10px "IBM Plex Mono", monospace';
+      ctx.fillText('STEM CELL REMODELING & PROGENITOR REJUVENATION · SCHEMATIC', 20, h - 14);
+    }, W, H);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Pillar 05: Wet-to-Dry Reproducible Platform Feedback Loop
      ------------------------------------------------------------------------ */
   function initPlatformViz(canvas) {
     var W = 520, H = 330;
@@ -568,6 +678,7 @@
       'viz-generative': initGenerativeViz,
       'viz-neuro': initNeuroViz,
       'viz-multiorgan': initMultiOrganViz,
+      'viz-stem': initStemViz,
       'viz-platform': initPlatformViz
     };
     Object.keys(map).forEach(function (id) {
