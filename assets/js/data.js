@@ -381,6 +381,56 @@ window.PAPERHWI_DATA = {
         takeawayEn: 'Key takeaway: Forensic statistical auditing transforms noisy small-n multi-organ data into transparent, falsifiable physiological hypotheses.',
         takeawayKo: '핵심 요약: 철저한 통계·정량 범위 감사는 소표본 다장기 데이터를 투명하고 검증 가능한 생리학적 가설로 바꿉니다.'
       }
+    },
+    {
+      id: 'ms-devcell-alveologenesis',
+      year: 'In Submission / Prep',
+      group: 'preprint',
+      category: 'stem-dev',
+      categoryLabelEn: 'Stem Cell & Dev.',
+      categoryLabelKo: '줄기세포 · 발생',
+      venue: 'Target: Developmental Cell',
+      venueMeta: 'Manuscript in preparation',
+      statusEn: 'In Preparation',
+      statusKo: '투고 준비',
+      title: 'Lobulo-alveologenesis requires focal fusion with haematopoietic stem cells',
+      authorsHtml: 'In-Wook Song, <strong>Jong-Hwi Kim</strong>, Hyun-Young Woo, Kyusang Yoo, Ji-Hoon Kim, Young-Yun Kong†',
+      roleEn: '2nd Author',
+      roleKo: '제2저자',
+      links: [],
+      pls: {
+        questionEn: 'Do haematopoietic stem cells play a direct non-haematopoietic role in hormone-regulated mammary gland remodeling and lobulo-alveologenesis?',
+        questionKo: '조혈줄기세포(HSC)가 조혈 기능을 넘어, 호르몬에 의해 조절되는 유선 조직의 소엽-폐포 형성(lobulo-alveologenesis)에 직접 기여하는가?',
+        bodyEn: 'This collaborative study from the Laboratory of Development and Disease Modeling (SNU) investigates how hormone-regulated recruitment and focal interaction of haematopoietic stem cells with mammary luminal epithelial cells drive physiological mammary branching and lobulo-alveologenesis. Detailed mechanistic data remain embargoed prior to publication.',
+        bodyKo: '서울대학교 발생및질환모델연구실에서 진행한 연구로, 호르몬 조절 하에 유선으로 유입된 조혈줄기세포가 유선 내강 상피세포와의 국소적 상호작용·융합을 통해 유선 분지 및 소엽-폐포 형성에 기여하는 비조혈 기능을 규명합니다. 세부 기전 데이터는 출판 전 비공개로 유지합니다.',
+        takeawayEn: 'Key takeaway: Reveals a non-haematopoietic, hormone-responsive developmental function of haematopoietic stem cells in mammary gland remodeling.',
+        takeawayKo: '핵심 요약: 유선 조직 리모델링 과정에서 조혈줄기세포가 수행하는 새로운 비조혈·발생학적 기능을 제시합니다.'
+      }
+    },
+    {
+      id: 'ms-natchembio-lysosome',
+      year: 'In Submission / Prep',
+      group: 'preprint',
+      category: 'chemical-biology',
+      categoryLabelEn: 'Chemical Biology',
+      categoryLabelKo: '화학생물학',
+      venue: 'Target: Nature Chemical Biology',
+      venueMeta: 'Manuscript in preparation',
+      statusEn: 'In Preparation',
+      statusKo: '투고 준비',
+      title: 'Lysosomal fate is governed by the rate of oxidative damage relative to membrane repair',
+      authorsHtml: 'Seongeon Jin*, Gyudong Kim*, Soyeong Jin*, <strong>Jonghwi Kim</strong>, Ji-hoon Kim†, Youngdo Jeong†',
+      roleEn: '2nd Author',
+      roleKo: '제2저자',
+      links: [],
+      pls: {
+        questionEn: 'How do cells decide whether lysosomal oxidative stress resolves via compensatory membrane repair or crosses into irreversible collapse and cell death?',
+        questionKo: '세포는 리소좀의 산화적 손상이 보상적 막 수선으로 회복될지, 아니면 비가역적 붕괴와 세포 사멸로 이어질지를 어떤 기준으로 결정하는가?',
+        bodyEn: 'Using a lysosome-targeted catalytic system that repurposes endogenous glutathione to tune localized reactive oxygen species generation, this collaborative study with KIST shows that lysosomal fate is governed by kinetic competition between the rate of oxidative damage and ESCRT-mediated membrane repair — even when total oxidative input is matched. Cancer cells with accelerated redox turnover preferentially cross this rate threshold toward irreversible collapse.',
+        bodyKo: 'KIST 연구진과의 공동연구로, 내인성 글루타티온(GSH)을 활용해 국소 활성산소(ROS) 생성 속도를 정밀 제어하는 리소좀 표적 촉매 시스템을 구축했습니다. 총 산화 자극량이 같더라도 산화 손상 속도가 ESCRT 매개 막 수선 역량을 초과할 때 리소좀이 비가역적 붕괴로 전환되며, 산화·환원 회전율이 빠른 암세포가 이 속도 임계점을 우선적으로 넘어서 세포 사멸에 취약해짐을 규명했습니다.',
+        takeawayEn: 'Key takeaway: Lysosomal membrane collapse follows a kinetic rate threshold against ESCRT repair rather than cumulative oxidative dose alone.',
+        takeawayKo: '핵심 요약: 리소좀의 운명은 누적 산화량이 아닌 ESCRT 막 수선 대비 산화 손상 속도의 동역학적 경쟁에 의해 결정됩니다.'
+      }
     }
   ],
 

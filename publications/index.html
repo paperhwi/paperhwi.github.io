@@ -43,7 +43,7 @@
     <div class="wrap">
       <p class="eyebrow">Peer-Reviewed Articles &amp; Manuscripts</p>
       <h1 data-en="Publications">Publications</h1>
-      <p class="page-lead" data-en="Peer-reviewed articles (2 published in 2026) and active manuscripts under submission or preparation (4, all as 1st author), each paired with a plain-language summary and reproducible code links where public.">출판 완료된 동료심사 논문(2026년 2편)과 제1저자로 투고·준비 중인 원고(4편)를 구분하여 정리했습니다. 각 항목에서 <strong>쉬운 요약(Plain-language summary)</strong>과 공개 코드 저장소를 바로 확인할 수 있습니다.</p>
+      <p class="page-lead" data-en="Peer-reviewed articles (2 published in 2026) and active manuscripts under submission or preparation (6: four 1st-author, two 2nd-author), each paired with a plain-language summary and reproducible code links where public.">출판 완료된 동료심사 논문(2026년 2편)과 투고·준비 중인 원고(6편: 제1저자 4편 · 제2저자 2편)를 구분하여 정리했습니다. 각 항목에서 <strong>쉬운 요약(Plain-language summary)</strong>과 공개 코드 저장소를 바로 확인할 수 있습니다.</p>
     </div>
   </section>
 
@@ -51,11 +51,13 @@
     <div class="wrap">
       <div class="filter-bar">
         <div class="filter-tabs" id="pub-filters" role="tablist">
-          <button type="button" class="filter-tab active" data-filter="all" data-en="All (6)">전체 (6)</button>
+          <button type="button" class="filter-tab active" data-filter="all" data-en="All (8)">전체 (8)</button>
           <button type="button" class="filter-tab" data-filter="published" data-en="Peer-Reviewed (2)">출판 논문 (2)</button>
-          <button type="button" class="filter-tab" data-filter="preprint" data-en="Submitted / In Prep (4)">투고 · 준비 중 (4)</button>
+          <button type="button" class="filter-tab" data-filter="preprint" data-en="Submitted / In Prep (6)">투고 · 준비 중 (6)</button>
           <button type="button" class="filter-tab" data-filter="neuro-oncology" data-en="Neuro-Oncology">신경종양학</button>
           <button type="button" class="filter-tab" data-filter="generative-ai" data-en="Generative AI">생성형 AI</button>
+          <button type="button" class="filter-tab" data-filter="stem-dev" data-en="Stem Cell &amp; Dev.">줄기세포 · 발생</button>
+          <button type="button" class="filter-tab" data-filter="chemical-biology" data-en="Chemical Biology">화학생물학</button>
           <button type="button" class="filter-tab" data-filter="multi-organ" data-en="Multi-Organ">다장기 생리학</button>
         </div>
         <div class="search-box">
@@ -65,7 +67,7 @@
 
       <div id="pub-root"></div>
 
-      <p style="margin-top:24px;font-family:var(--mono);font-size:11.5px;color:var(--muted);" data-en="* Denotes co-first authorship. Manuscripts listed under 'Submitted / In Prep' are ongoing 1st-author works clearly separated from peer-reviewed publications.">* 공동 제1저자를 표시합니다. '투고 · 준비 중' 항목은 동료심사가 완료된 출판 논문과 명확히 구분하여 표기했습니다.</p>
+      <p style="margin-top:24px;font-family:var(--mono);font-size:11.5px;color:var(--muted);" data-en="* Co-first author · † Corresponding author. Manuscripts listed under 'Submitted / In Prep' are ongoing works clearly separated from peer-reviewed publications.">* 공동 제1저자 · † 교신저자를 표시합니다. '투고 · 준비 중' 항목은 동료심사가 완료된 출판 논문과 명확히 구분하여 표기했습니다.</p>
     </div>
   </section>
 </main>
@@ -151,7 +153,7 @@
 
     var groups = [
       { key: 'published', titleEn: '2026', titleKo: '2026', subEn: 'Peer-Reviewed', subKo: '동료심사 출판' },
-      { key: 'preprint', titleEn: 'Manuscripts', titleKo: '투고 · 준비 중', subEn: 'Submitted & In Prep · 1st Author', subKo: '투고 및 원고 준비 · 제1저자' }
+      { key: 'preprint', titleEn: 'Manuscripts', titleKo: '투고 · 준비 중', subEn: '1st Author (4) · 2nd Author (2)', subKo: '1저자(4) · 2저자(2)' }
     ];
 
     root.innerHTML = groups.map(function (g) {
