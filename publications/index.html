@@ -84,7 +84,7 @@
     <div class="wrap">
       <p class="eyebrow">Peer-Reviewed Articles &amp; Manuscripts</p>
       <h1 data-en="Publications">Publications</h1>
-      <p class="page-lead" data-en="Peer-reviewed articles (2 published in 2026), submitted manuscripts (6: four 1st-author, two 2nd-author), and active ongoing research studies (5), each paired with a plain-language summary and reproducible code links where public.">출판 완료된 동료심사 논문(2026년 2편), 투고 진행 중인 원고(6편: 제1저자 4편 · 제2저자 2편), 그리고 현재 수행 중인 연구(5편)를 구분하여 정리했습니다. 각 항목에서 <strong>쉬운 요약(Plain-language summary)</strong>과 공개 코드 저장소를 바로 확인할 수 있습니다.</p>
+      <p class="page-lead" data-en="Peer-reviewed articles (2 published in 2026), submitted manuscripts (4 first-author) and manuscripts in preparation (2 second-author), plus 5 ongoing research studies — each paired with a plain-language summary and reproducible code links where public.">출판 완료된 동료심사 논문(2026년 2편), 투고 진행(제1저자 4편)·투고 준비 중(제2저자 2편) 원고, 그리고 현재 수행 중인 연구(5편)를 구분하여 정리했습니다. 각 항목에서 <strong>쉬운 요약(Plain-language summary)</strong>과 공개 코드 저장소를 바로 확인할 수 있습니다.</p>
     </div>
   </section>
 
@@ -94,7 +94,7 @@
         <div class="filter-tabs" id="pub-filters" role="tablist">
           <button type="button" class="filter-tab active" data-filter="all" data-en="All (13)">전체 (13)</button>
           <button type="button" class="filter-tab" data-filter="published" data-en="Peer-Reviewed (2)">출판 논문 (2)</button>
-          <button type="button" class="filter-tab" data-filter="preprint" data-en="Submitted (6)">투고 진행 (6)</button>
+          <button type="button" class="filter-tab" data-filter="preprint" data-en="Submitted / In Prep (6)">투고 · 준비 중 (6)</button>
           <button type="button" class="filter-tab" data-filter="ongoing" data-en="In Progress (5)">연구 진행 중 (5)</button>
           <button type="button" class="filter-tab" data-filter="neuro-oncology" data-en="Neuro-Oncology">신경종양학</button>
           <button type="button" class="filter-tab" data-filter="generative-ai" data-en="Generative AI">생성형 AI</button>
@@ -111,7 +111,7 @@
 
       <div id="pub-root"></div>
 
-      <p style="margin-top:24px;font-family:var(--mono);font-size:11.5px;color:var(--muted);" data-en="* Co-first author · † Corresponding author. Manuscripts under 'Submitted' and studies under 'In Progress' are clearly separated from peer-reviewed publications.">* 공동 제1저자 · † 교신저자를 표시합니다. '투고 진행' 원고와 '연구 진행 중' 프로젝트는 동료심사가 완료된 출판 논문과 명확히 구분하여 표기했습니다.</p>
+      <p style="margin-top:24px;font-family:var(--mono);font-size:11.5px;color:var(--muted);" data-en="* Co-first author · † Corresponding author. Manuscripts under 'Submitted / In Prep' and studies under 'In Progress' are clearly separated from peer-reviewed publications.">* 공동 제1저자 · † 교신저자를 표시합니다. '투고 · 준비 중' 원고와 '연구 진행 중' 프로젝트는 동료심사가 완료된 출판 논문과 명확히 구분하여 표기했습니다.</p>
     </div>
   </section>
 </main>
@@ -198,7 +198,7 @@
 
     var groups = [
       { key: 'published', titleEn: '2026', titleKo: '2026', subEn: 'Peer-Reviewed', subKo: '동료심사 출판' },
-      { key: 'preprint', titleEn: 'Submitted', titleKo: '투고 진행', subEn: '1st Author (4) · 2nd Author (2)', subKo: '1저자(4) · 2저자(2)' },
+      { key: 'preprint', titleEn: 'Submitted / In Prep', titleKo: '투고 · 준비 중', subEn: '1st Author Submitted (4) · 2nd In Prep (2)', subKo: '1저자 투고(4) · 2저자 준비(2)' },
       { key: 'ongoing', titleEn: 'In Progress', titleKo: '연구 진행 중', subEn: 'Active Research · 1st Author', subKo: '진행 중인 연구 · 제1저자' }
     ];
 
