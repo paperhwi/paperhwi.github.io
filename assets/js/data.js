@@ -91,16 +91,17 @@ window.PAPERHWI_DATA = {
       id: 'seq-atac2scrna',
       num: '02',
       pillar: 'generative-ai',
-      titleEn: 'SeqATAC2scRNA: Monotonic Sequence-Conditioned Zero-Shot ATAC-to-scRNA Decoding',
-      titleKo: 'SeqATAC2scRNA: 서열 조건부 단조 크로마틴 디코딩 기반 제로샷 ATAC→scRNA 번역',
+      titleEn: 'SeqATAC2scRNA: Monotonic Sequence-Conditioned Zero-Shot ATAC-to-scRNA & Chromatin Opening',
+      titleKo: 'SeqATAC2scRNA: 서열 조건부 단조 크로마틴 디코딩 · OSKM 크로마틴 개방 예측',
       status: 'active',
       statusEn: 'In Progress',
       statusKo: '연구 진행 중',
-      modalityEn: 'ChromBPNet · Peak-Free Cis-Head · Zero-Shot OOD',
-      modalityKo: 'ChromBPNet · Peak-Free 시스 디코더 · 제로샷 OOD',
-      summaryEn: 'Peak-vocabulary-free and gene-ID-free neural architecture pairing ENCODE 4 ChromBPNet embeddings with a strictly non-decreasing 8-channel MonotoneCisHead and bounded non-negative attention to eliminate OOD sign inversion across unseen tissues (Blood 69k → Skin 21k, 100% native peaks) and held-out chromosomes (chr18/19).',
-      summaryKo: '고정 피크 어휘와 유전자 ID를 제거하고 ENCODE 4 ChromBPNet 서열 임베딩과 8채널 단조 시스 헤드·비음수 제한 어텐션을 결합해, 미관측 조직(혈액 6.9만→피부 2.1만, 100% 네이티브 피크)과 홀드아웃 염색체(chr18/19)에서 제로샷 ATAC→scRNA 번역을 달성하는 모델입니다.',
+      modalityEn: 'ChromBPNet · Peak-Free Cis-Head · OSKMChromatinOpener',
+      modalityKo: 'ChromBPNet · Peak-Free 시스 디코더 · OSKM 크로마틴 개방',
+      summaryEn: 'Peak-vocabulary-free and gene-ID-free architecture pairing ENCODE 4 ChromBPNet embeddings with an 8-channel MonotoneCisHead and bounded non-negative attention for zero-shot cross-tissue translation (Blood 69k → Skin 21k, 100% native peaks) plus OSKMChromatinOpener (GSE242421, 75k peaks; Double-OOD De Novo Closed-D0 AUROC 0.564 → 0.815, 35/35 audited claims, 8 FP16 bundles).',
+      summaryKo: '고정 피크 어휘·유전자 ID를 제거하고 ENCODE 4 ChromBPNet 서열 임베딩과 8채널 단조 시스 헤드를 결합해 혈액(6.9만)→피부(2.1만, 100% 네이티브 피크) 제로샷 번역을 달성했으며, OSKMChromatinOpener(GSE242421 7.5만 피크, Double-OOD De Novo AUROC 0.564→0.815) 및 8종 FP16 추론 번들(35/35 수치 검증)까지 통합 구축했습니다.',
       links: [
+        { labelEn: 'GitHub (Private) ↗', labelKo: 'GitHub (비공개) ↗', url: 'https://github.com/paperhwi/SeqATAC2scRNA' },
         { labelEn: 'Study Summary →', labelKo: '연구 요약 보기 →', url: '../publications/#ms-seq-atac2scrna' }
       ]
     },
@@ -115,9 +116,10 @@ window.PAPERHWI_DATA = {
       statusKo: '연구 진행 중',
       modalityEn: '10x Multiome (HDF + NHEK) · Neural SDE · Dual-RL',
       modalityKo: '멀티오믹스 (HDF + NHEK) · Neural SDE · Dual-RL',
-      summaryEn: 'Dual-compartment human skin (HDF + NHEK, 196k-cell harmonized atlas) partial reprogramming World Model combining multi-horizon 5-ensemble FiLM Coupled Neural SDE dynamics, manifold-aware OOD uncertainty calibration, and Dual-RL (GRPO + CMDP/MOPO) safety control.',
-      summaryKo: '인간 피부 진피(HDF)·표피(NHEK) 19.6만 세포 통합 멀티오믹스 아틀라스 위에서 다중 시점 5-앙상블 FiLM 결합 Neural SDE 동역학, 매니폴드 기반 불확실성 보정, 그리고 안전 제약 Dual-RL(GRPO + CMDP/MOPO)을 결합한 부분 역분화 월드 모델입니다.',
+      summaryEn: 'Dual-compartment human skin (HDF + NHEK, 196k-cell harmonized atlas) partial reprogramming World Model combining multi-horizon 5-ensemble FiLM Coupled Neural SDE dynamics (Sliced W2 −22.8% vs W-OT), manifold-aware OOD uncertainty calibration, and Dual-RL (GRPO + CMDP/MOPO; 12.6× lower pluripotency tail risk).',
+      summaryKo: '인간 피부 진피(HDF)·표피(NHEK) 19.6만 세포 통합 멀티오믹스 아틀라스 위에서 다중 시점 5-앙상블 FiLM 결합 Neural SDE(W-OT 대비 Sliced W2 −22.8%), 매니폴드 불확실성 보정, 안전 제약 Dual-RL(전분화능 CVaR95 12.6× 절감)을 통합한 부분 역분화 월드 모델입니다.',
       links: [
+        { labelEn: 'GitHub (Private) ↗', labelKo: 'GitHub (비공개) ↗', url: 'https://github.com/paperhwi/SeqATAC2scRNA' },
         { labelEn: 'Study Summary →', labelKo: '연구 요약 보기 →', url: '../publications/#ms-skinoskm-multiworld' }
       ]
     },
@@ -125,16 +127,17 @@ window.PAPERHWI_DATA = {
       id: 'dna2autocrine',
       num: '04',
       pillar: 'generative-ai',
-      titleEn: 'DNA2Autocrine: Strict DNA-Only Prediction of Cancer Growth-Factor Autonomy',
-      titleKo: 'DNA2Autocrine: DNA 정보 단독 기반 암세포 성장인자 자립성·변이 예측 모델',
+      titleEn: 'DNA2Autocrine: Strict DNA-Only Prediction of Cancer Growth-Factor Autonomy & Hitchhikers',
+      titleKo: 'DNA2Autocrine: DNA 단독 기반 암세포 성장인자 자립성·앰플리콘 히치하이커 예측 모델',
       status: 'active',
       statusEn: 'In Progress',
       statusKo: '연구 진행 중',
-      modalityEn: 'Somatic SNV/CNA · DNA Methylation · Cis-Sequence',
-      modalityKo: '체세포 변이/CNA · DNA 메틸화 · 시스 서열 모델링',
-      summaryEn: 'Strict DNA-only multi-modal framework integrating somatic mutations, focal amplicon context, promoter methylation, and cis-sequence embeddings across TCGA, DepMap/CCLE, and premalignant organoids to predict cancer autocrine growth-factor independence (EGF/WNT axes) and separate functional drivers from silent amplicon hitchhikers.',
-      summaryKo: 'RNA 입력 없이 체세포 변이·국소 복제수(CNA)·프로모터 메틸화·시스 서열 정보만으로 암세포의 자율 성장인자 발현(EGF/WNT 축)을 예측하고, 기능적 드라이버와 전사 침묵 앰플리콘 히치하이커를 구분하는 다중 모달 DNA 예측 모델입니다.',
+      modalityEn: 'MonotoneCisDNA · Methylation · ChromBPNet · 4.02 MB FP16',
+      modalityKo: '단조 Cis-DNA · 메틸화 · ChromBPNet · 4.02 MB FP16',
+      summaryEn: 'Strict DNA-only (0% RNA at inference) monotonic cis-DNA and epigenetic framework (46/46 audited claims) integrating 51 drivers, PureCN CNA amplicon context, CIMP-disentangled HM450 methylation, and ChromBPNet syntax — achieving Core-5 autocrine ρ = 0.681 (+LightGBM 0.705) across 774 pure solid lines, genome-wide hitchhiker LOGO AUROC 0.89–0.91 (15,527 genes), TCGA Pan-GI validation (n=1,104), and a 4.02 MB FP16 CLI.',
+      summaryKo: '추론 시 RNA 0%의 엄격한 DNA 단독 단조 프레임워크(46/46 수치 감사 완료)로, 51개 드라이버·PureCN CNA 문맥·CIMP 보정 메틸화·ChromBPNet 서열을 결합해 774개 순수 고형암 세포주 Core-5 자립성 ρ = 0.681(+LightGBM 0.705), 전유전체 15,527유전자 히치하이커 LOGO AUROC 0.89–0.91, TCGA Pan-GI(1,104례) 검증 및 4.02 MB FP16 CLI를 구축했습니다.',
       links: [
+        { labelEn: 'GitHub (Private) ↗', labelKo: 'GitHub (비공개) ↗', url: 'https://github.com/paperhwi/DNA2Autocrine' },
         { labelEn: 'Study Summary →', labelKo: '연구 요약 보기 →', url: '../publications/#ms-dna2autocrine' }
       ]
     },
@@ -520,21 +523,23 @@ window.PAPERHWI_DATA = {
       categoryLabelEn: 'Generative AI · ATAC→scRNA',
       categoryLabelKo: '생성형 AI · ATAC→scRNA',
       venue: 'Working Manuscript · Track A-1',
-      venueMeta: 'ChromBPNet · Peak-Free Cis-Decoding · Zero-Shot OOD',
+      venueMeta: 'ChromBPNet · Peak-Free Cis-Decoding · OSKMChromatinOpener',
       statusEn: 'In Progress',
       statusKo: '연구 진행 중',
-      title: 'SeqATAC2scRNA: Monotonic Sequence-Conditioned Chromatin Decoding Enables Zero-Shot Cross-Tissue ATAC-to-scRNA Translation',
+      title: 'SeqATAC2scRNA: Monotonic Sequence-Conditioned Chromatin Decoding Enables Zero-Shot Cross-Tissue ATAC-to-scRNA Translation and Peak-Level OSKM Opening Prediction',
       authorsHtml: '<strong>Jong Hwi Kim</strong>',
       roleEn: '1st Author',
       roleKo: '제1저자',
-      links: [],
+      links: [
+        { labelEn: 'Code (GitHub · Private) ↗', labelKo: '코드 (GitHub · 비공개) ↗', url: 'https://github.com/paperhwi/SeqATAC2scRNA' }
+      ],
       pls: {
-        questionEn: 'Why do standard ATAC-to-scRNA models collapse across unseen organs and chromosomes, and can chromatin monotonicity with sequence embeddings unlock true zero-shot translation?',
-        questionKo: '기존 ATAC→scRNA 모델은 왜 미관측 조직과 염색체에서 붕괴하는가? 크로마틴 단조성 원리와 DNA 서열 임베딩으로 진정한 제로샷 번역을 구현할 수 있는가?',
-        bodyEn: 'Diagnosing fixed peak-vocabulary lock-in and signed-attention OOD sign inversion across five zero-leakage OOD regimes, we developed SeqATAC2scRNA: a peak-vocabulary-free and gene-ID-free architecture combining pure-PyTorch ENCODE 4 ChromBPNet embeddings (six germ-layer models), an 8-channel strictly non-decreasing MonotoneCisHead (GENCODE v47 + HOCOMOCO v12), a static DNA basal head, and bounded non-negative attention. Trained solely on 69,249 human BMMC cells (excluding chr18/19), it ingests 100% native human skin peaks (0% projection) and predicts differential expression across 2,522 shared genes (5-seed log2FC R = 0.5056), 4,459 unseen skin-only genes (R = 0.5157), and 16/16 canonical skin markers with exact directionality across all five seeds, compressed to a 1.80 MB FP16 inference bundle.',
-        bodyKo: '5단계 무누수 OOD 벤치마크를 통해 고정 피크 어휘와 양방향 부호 어텐션이 미관측 세포 상태에서 크로마틴-발현 부호를 반전시킴을 규명하고, 피크 어휘·유전자 ID가 필요 없는 SeqATAC2scRNA를 개발했습니다. 순수 PyTorch ENCODE 4 ChromBPNet 서열 임베딩, 8채널 단조 시스 헤드, 정적 DNA 기저 헤드, 비음수 제한 어텐션을 결합해 혈액(69,249세포, chr18/19 제외) 단독 학습만으로 인간 피부의 100% 네이티브 피크에서 2,522개 공유 유전자(5-seed log2FC R = 0.5056), 혈액에 없는 4,459개 피부 전용 유전자(R = 0.5157), 대표 피부 마커 16/16의 방향을 전 시드에서 정확히 예측하며 1.80 MB FP16 추론 패키지로 검증했습니다.',
-        takeawayEn: 'Key takeaway: Strict chromatin monotonicity paired with ChromBPNet DNA syntax enables compact, zero-shot cross-tissue ATAC-to-scRNA decoding.',
-        takeawayKo: '핵심 요약: 엄격한 크로마틴 단조성 원리와 ChromBPNet 서열 표현을 결합해 미관측 조직·유전자·염색체까지 일반화하는 경량 ATAC→scRNA 디코더를 구축했습니다.'
+        questionEn: 'Why do standard ATAC-to-scRNA models collapse across unseen organs and chromosomes, and can chromatin monotonicity with sequence embeddings unlock both zero-shot translation and peak-level chromatin opening prediction?',
+        questionKo: '기존 ATAC→scRNA 모델은 왜 미관측 조직과 염색체에서 붕괴하는가? 크로마틴 단조성 원리와 DNA 서열 임베딩으로 제로샷 번역과 피크 단위 크로마틴 개방 예측까지 구현할 수 있는가?',
+        bodyEn: 'Diagnosing fixed peak-vocabulary lock-in and signed-attention OOD sign inversion across five zero-leakage OOD regimes, we developed SeqATAC2scRNA: a peak-vocabulary-free and gene-ID-free architecture combining pure-PyTorch ENCODE 4 ChromBPNet embeddings (six germ-layer models), an 8-channel MonotoneCisHead, a static DNA basal head, and bounded non-negative attention. Trained solely on 69,249 human BMMC cells (excluding chr18/19), it ingests 100% native human skin peaks and predicts differential expression across 2,522 shared genes (5-seed log2FC R = 0.5056), 4,459 unseen skin-only genes (R = 0.5157), and 16/16 canonical skin markers across all 5 seeds. Extending to continuous-time chromatin opening on GSE242421 (88,415 cells, 75,000 peaks), OSKMChromatinOpener boosts Double-OOD (chr18/19 × held-out D4/D8/D14/iPSC) De Novo Closed-D0 AUROC from 0.5642 to 0.8149 (BH q = 2.95e-6) and achieves D14 R = 0.8981, powering an end-to-end D0+DNA+OSKM → ΔATAC → ΔscRNA cascade (35/35 manuscript claims programmatically verified; 8 FP16 bundles totaling 139.43 MB).',
+        bodyKo: '5단계 무누수 OOD 벤치마크로 고정 피크 어휘와 양방향 부호 어텐션의 OOD 부호 반전 결함을 규명하고, ENCODE 4 ChromBPNet 서열 임베딩·8채널 단조 시스 헤드·정적 DNA 기저 헤드·비음수 제한 어텐션을 결합한 SeqATAC2scRNA를 구축했습니다. 혈액(69,249세포, chr18/19 제외) 단독 학습만으로 인간 피부 100% 네이티브 피크에서 2,522개 공유 유전자(5-seed log2FC R = 0.5056), 4,459개 피부 전용 미관측 유전자(R = 0.5157), 16/16 마커 방향을 전 시드에서 맞췄습니다. 나아가 GSE242421(88,415세포·75,000피크) 기반 OSKMChromatinOpener로 Double-OOD(chr18/19 × 미관측 시점) De Novo 폐쇄→개방 AUROC를 0.5642→0.8149(BH q = 2.95e-6), D14 외삽 R = 0.8981까지 끌어올려 D0+DNA+OSKM → ΔATAC → ΔscRNA 인과 연쇄와 8종 FP16 번들(35/35 수치 검증)을 완성했습니다.',
+        takeawayEn: 'Key takeaway: Strict chromatin monotonicity paired with ChromBPNet DNA syntax enables compact, zero-shot cross-tissue ATAC-to-scRNA decoding and peak-level OSKM chromatin-opening prediction.',
+        takeawayKo: '핵심 요약: 엄격한 크로마틴 단조성 원리와 ChromBPNet 서열 표현으로 미관측 조직·유전자·염색체 ATAC→scRNA 번역과 피크 단위 OSKM 크로마틴 개방 예측을 통합 구현했습니다.'
       }
     },
     {
@@ -552,7 +557,9 @@ window.PAPERHWI_DATA = {
       authorsHtml: '<strong>Jong Hwi Kim</strong>',
       roleEn: '1st Author',
       roleKo: '제1저자',
-      links: [],
+      links: [
+        { labelEn: 'Code (GitHub · Private) ↗', labelKo: '코드 (GitHub · 비공개) ↗', url: 'https://github.com/paperhwi/SeqATAC2scRNA' }
+      ],
       pls: {
         questionEn: 'How can we model asynchronous OSKM chromatin-to-RNA dynamics across human epidermal (NHEK) and dermal (HDF) compartments and optimize rejuvenation without pluripotency escape?',
         questionKo: '반응 속도가 다른 인간 피부 표피(NHEK)와 진피(HDF)의 OSKM 크로마틴→전사체 동역학을 동시에 모델링하고, 전분화능 이탈 없이 안전한 부분 리프로그래밍 프로토콜을 최적화할 수 있는가?',
@@ -569,22 +576,24 @@ window.PAPERHWI_DATA = {
       category: 'cancer-genomics',
       categoryLabelEn: 'Cancer Genomics · AI',
       categoryLabelKo: '암 유전체 · AI',
-      venue: 'Active Study · Track B',
-      venueMeta: 'Strict DNA-Only Multi-Modal Model · TCGA · DepMap · Organoids',
+      venue: 'Working Manuscript · Track B',
+      venueMeta: 'Strict DNA-Only MonotoneCisDNA · 46/46 Audited · 4.02 MB FP16 CLI',
       statusEn: 'In Progress',
       statusKo: '연구 진행 중',
-      title: 'DNA2Autocrine: Strict DNA-Only Multi-Modal Prediction of Growth-Factor Autonomy and Functional Amplicon Drivers in Cancer',
+      title: 'DNA2Autocrine: Strict DNA-Only Monotonic Cis-DNA and Epigenetic Modeling of Cancer Growth-Factor Autonomy, Genome-Wide Amplicon Hitchhikers, and Targeted Dependencies',
       authorsHtml: '<strong>Jong Hwi Kim</strong>',
       roleEn: '1st Author',
       roleKo: '제1저자',
-      links: [],
+      links: [
+        { labelEn: 'Code (GitHub · Private) ↗', labelKo: '코드 (GitHub · 비공개) ↗', url: 'https://github.com/paperhwi/DNA2Autocrine' }
+      ],
       pls: {
-        questionEn: 'Can tumor-intrinsic growth-factor autonomy and silent amplicon hitchhikers be predicted strictly from DNA alterations, methylation, and cis-sequence context without RNA input?',
-        questionKo: 'RNA 측정 없이 종양 DNA의 변이·복제수·메틸화·시스 서열 정보만으로 암세포의 성장인자 자율 발현(Niche Independence)과 전사 침묵 히치하이커 증폭을 구분해 예측할 수 있는가?',
-        bodyEn: 'Grounded in a 10-cohort dissection of gastric cancer and premalignant Correa cascade progression (TCGA-STAD, GSE183904 scRNA-seq, DepMap/CCLE pure epithelial lines, and 7 premalignant/organoid cohorts), this study establishes why naive CNA-to-expression models fail — notably silent co-amplified hitchhikers (such as 8q23–24 RSPO2 and 11q13 FGF19) and stromal CAF confounding. DNA2Autocrine is a strict DNA-only multi-modal architecture integrating driver SNVs, focal amplicon context, CIMP-adjusted promoter methylation, and cis-sequence impact scores to predict cancer-intrinsic EGF/WNT autocrine autonomy, separate functional drivers from hitchhikers, and map predicted autonomy onto DepMap CRISPR and drug dependencies.',
-        bodyKo: '10개 독립 인간 코호트(TCGA-STAD, 단일세포 GSE183904, 순수 상피 CCLE/DepMap, 전암·오가노이드 7개 코호트) 분석을 통해 단순 CNA→발현 모델이 8q23–24 RSPO2·11q13 FGF19 같은 침묵 히치하이커 증폭과 기질 CAF 교란 때문에 실패함을 규명했습니다. 이를 바탕으로 RNA 입력을 완전히 배제한 채 체세포 변이·앰플리콘 컨텍스트·CIMP 보정 프로모터 메틸화·시스 서열 점수를 통합해 암세포 고유의 EGF/WNT 자립성과 기능적 드라이버·약물 의존성을 예측하는 DNA2Autocrine 모델을 개발 중입니다.',
-        takeawayEn: 'Key takeaway: Integrating somatic mutations, amplicon context, DNA methylation, and cis-sequence syntax separates true growth-factor autonomy from silent copy-number hitchhikers.',
-        takeawayKo: '핵심 요약: 변이·앰플리콘 문맥·DNA 메틸화·시스 서열을 통합해 침묵 복제수 히치하이커를 걸러내고 암세포의 성장인자 자립성과 표적 취약성을 DNA만으로 예측합니다.'
+        questionEn: 'Can tumor-intrinsic growth-factor autonomy, silent genome-wide amplicon hitchhikers, and targeted drug/CRISPR dependencies be predicted strictly from DNA alterations, methylation, and cis-sequence syntax with zero RNA input?',
+        questionKo: '추론 시 RNA 없이 종양 DNA의 변이·복제수 문맥·CIMP 보정 메틸화·시스 서열 정보만으로 암세포의 성장인자 자립성, 전유전체 침묵 앰플리콘 히치하이커, 그리고 표적 약물/CRISPR 의존성을 예측할 수 있는가?',
+        bodyEn: 'Extending the Chromatin Monotonicity Principle to oncology, DNA2Autocrine integrates 51 curated somatic drivers, PureCN focal CNA and ±2.5 Mb amplicon context, CIMP-disentangled HM450 promoter methylation, and pure-PyTorch GRCh38 ENCODE 4 ChromBPNet + HOCOMOCO v12 motifs through an autograd-verified globally monotone MonotoneCisDNAHead (46/46 claims audited). Across 774 pure solid cell lines (5-fold patient-grouped CV), DNA2Autocrine achieves Core-5 autocrine ρ = 0.6807 (+LightGBM ensemble 0.7052, 24/24 BH q < 0.05) and ranks #1 across all three unseen GI organs under strict leave-one-lineage-out evaluation. It elevates amplicon hitchhiker discrimination from CNA-only AUROC 0.520 (RSPO2 FPR 100%) to 0.973–0.975 (RSPO2/FGF19 FPR 0.0–0.3%) and generalizes genome-wide across 15,527 genes × 2.66M amplified pairs (unseen-gene LOGO & Double-OOD AUROC 0.89–0.91). Zero-shot external validation holds across TCGA Pan-GI (n = 1,104; 23/24 genes BH q < 0.05), premalignant methylation-only cohorts (IM WNT-Brake AUROC = 0.8938; baseline DNA predicts 4-day −Wnt-3A EGF/ADAM17 surge ρ = +0.830), and Sanger+Broad CRISPR / CCLE drugs (EGFR ρ = −0.5066, Afatinib −0.4784, all BH q < 1e-4), distilled into a 4.02 MB FP16 CLI retaining 95.3%–97.9% performance on targeted clinical panels.',
+        bodyKo: '크로마틴 단조성 원리를 암 유전체로 확장해 51개 드라이버 변이, PureCN 국소 CNA·±2.5 Mb 앰플리콘 문맥, CIMP 분리 HM450 프로모터 메틸화, ENCODE 4 ChromBPNet·HOCOMOCO v12 시스 서열을 전역 단조 MonotoneCisDNAHead로 통합했습니다(46/46 수치 자동 감사). 774개 순수 고형암 세포주 5-fold 환자군 교차검증에서 Core-5 자율 성장인자 ρ = 0.6807(+LightGBM 0.7052, 24/24 BH q < 0.05) 및 미관측 소화기 3개 장기 LOLO 전 부문 1위를 달성했습니다. 앰플리콘 히치하이커 판별 AUROC를 CNA 단독 0.520(RSPO2 FPR 100%)에서 0.973–0.975(FPR 0.0–0.3%)로 끌어올렸으며, 전유전체 15,527유전자×266만 증폭 쌍에서도 미관측 유전자·염색체 Double-OOD AUROC 0.89–0.91을 검증했습니다. 외부 TCGA Pan-GI(1,104례, 23/24 BH q < 0.05), 전암 메틸화 단독 제로샷(장상피화생 WNT-Brake AUROC 0.8938, −Wnt-3A EGF 급증 ρ = +0.830), CRISPR·약물 검증(EGFR ρ = −0.5066, Afatinib −0.4784, BH q < 1e-4)을 통과했고, 표적 임상 패널 증류(95.3%–97.9% 유지) 기반 4.02 MB FP16 CLI까지 패키징했습니다.',
+        takeawayEn: 'Key takeaway: Globally monotone cis-DNA + epigenetic modeling predicts cancer growth-factor autonomy, genome-wide amplicon hitchhikers, and targeted drug/CRISPR vulnerabilities strictly from DNA.',
+        takeawayKo: '핵심 요약: 전역 단조 시스-DNA·후성유전 모델링으로 RNA 없이 암세포의 성장인자 자립성, 전유전체 침묵 앰플리콘 히치하이커, 그리고 표적 약물·CRISPR 취약성을 정밀 예측합니다.'
       }
     },
     {
